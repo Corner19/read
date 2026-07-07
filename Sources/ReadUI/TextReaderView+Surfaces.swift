@@ -1497,8 +1497,13 @@ extension TextReaderView {
 
     @ViewBuilder
     func readerImage(_ image: ReaderDisplayedImage) -> some View {
-        let openImageURL = readerOpenImageURL(for: image)
-        let action = imageClickPolicy.singleTapAction(mode: imageClickMode, canOpenURL: openImageURL != nil)
+        let clickURL = readerOpenImageClickURL(for: image)
+        let legacyImageURL = readerOpenImageURL(from: image.urlString)
+        let action = imageClickPolicy.singleTapAction(
+            mode: imageClickMode,
+            hasClickURL: clickURL != nil,
+            canOpenLegacyImageURL: legacyImageURL != nil
+        )
         if action == .passThrough {
             readerImageContent(urlString: image.urlString, index: image.index)
         } else {
@@ -1561,10 +1566,26 @@ extension TextReaderView {
         ReaderChapterLink.webURL(from: urlString, bases: [currentBookURL])
     }
 
+    func readerOpenImageClickURL(for image: ReaderDisplayedImage) -> URL? {
+        guard let clickURLString = image.clickURLString else {
+            return nil
+        }
+        return readerOpenImageURL(from: clickURLString)
+    }
+
     func readerOpenImageURL(for image: ReaderDisplayedImage) -> URL? {
-        if let clickURLString = image.clickURLString,
-           let url = readerOpenImageURL(from: clickURLString) {
+        if let url = readerOpenImageClickURL(for: image) {
             return url
+        }
+        return readerOpenImageURL(from: image.urlString)
+    }
+
+    func readerOpenImageActionURL(for image: ReaderDisplayedImage) -> URL? {
+        if let clickURL = readerOpenImageClickURL(for: image) {
+            return clickURL
+        }
+        guard imageClickMode == .compatibleLegacy else {
+            return nil
         }
         return readerOpenImageURL(from: image.urlString)
     }
@@ -1623,7 +1644,8 @@ extension TextReaderView {
         }
         switch imageClickPolicy.singleTapAction(
             mode: imageClickMode,
-            canOpenURL: readerOpenImageURL(for: image) != nil
+            hasClickURL: readerOpenImageClickURL(for: image) != nil,
+            canOpenLegacyImageURL: readerOpenImageURL(from: image.urlString) != nil
         ) {
         case .preview:
             imagePreview = ReaderImagePreview(
@@ -1632,27 +1654,32 @@ extension TextReaderView {
             )
             lastImageTap = nil
         case .openURL:
-            if let url = readerOpenImageURL(for: image) {
+            if let url = readerOpenImageActionURL(for: image) {
                 openURL(url)
             }
             lastImageTap = nil
         case .consumeOnly:
-            handleReaderImageDoubleTapCandidate(urlString: image.urlString)
+            handleReaderImageDoubleTapCandidate(image)
         case .passThrough:
             break
         }
     }
 
-    func handleReaderImageDoubleTapCandidate(urlString: String) {
+    func handleReaderImageDoubleTapCandidate(_ image: ReaderDisplayedImage) {
         let now = Date()
         if let lastImageTap,
-           lastImageTap.urlString == urlString,
+           lastImageTap.imageID == image.id,
            now.timeIntervalSince(lastImageTap.date) <= 0.35,
-           imageClickPolicy.doubleTapAction(mode: imageClickMode) == .preview {
-            imagePreview = ReaderImagePreview(urlString: urlString, url: readerDisplayImageURL(from: urlString))
+           imageClickPolicy.doubleTapAction(
+               mode: imageClickMode,
+               hasClickURL: readerOpenImageClickURL(for: image) != nil
+           ) == .openURL {
+            if let url = readerOpenImageClickURL(for: image) {
+                openURL(url)
+            }
             self.lastImageTap = nil
         } else {
-            lastImageTap = ReaderImageTap(urlString: urlString, date: now)
+            lastImageTap = ReaderImageTap(imageID: image.id, date: now)
         }
     }
 

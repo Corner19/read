@@ -3658,11 +3658,27 @@ func testReaderInteractionMapper() throws {
         "Reader image preview click mode should preview on single tap"
     )
     try expect(
-        imageClickPolicy.singleTapAction(mode: .compatibleLegacy, canOpenURL: true) == .openURL,
-        "Reader image compatible click mode should open a usable image URL"
+        imageClickPolicy.singleTapAction(mode: .default, hasClickURL: true) == .openURL,
+        "Reader Android default image click mode should open image click target"
     )
     try expect(
-        imageClickPolicy.singleTapAction(mode: .compatibleLegacy, canOpenURL: false) == .passThrough,
+        imageClickPolicy.singleTapAction(mode: .default, hasClickURL: false) == .passThrough,
+        "Reader Android default image click mode should pass through images without click targets"
+    )
+    try expect(
+        imageClickPolicy.singleTapAction(
+            mode: .compatibleLegacy,
+            hasClickURL: false,
+            canOpenLegacyImageURL: true
+        ) == .openURL,
+        "Reader image compatible click mode should open a usable legacy image URL"
+    )
+    try expect(
+        imageClickPolicy.singleTapAction(
+            mode: .compatibleLegacy,
+            hasClickURL: false,
+            canOpenLegacyImageURL: false
+        ) == .passThrough,
         "Reader image compatible click mode should pass through without a usable URL"
     )
     try expect(
@@ -3671,8 +3687,9 @@ func testReaderInteractionMapper() throws {
     )
     try expect(
         imageClickPolicy.singleTapAction(mode: .doubleTap) == .consumeOnly
-            && imageClickPolicy.doubleTapAction(mode: .doubleTap) == .preview,
-        "Reader image double-tap mode should consume single taps and preview on double tap"
+            && imageClickPolicy.doubleTapAction(mode: .doubleTap, hasClickURL: true) == .openURL
+            && imageClickPolicy.doubleTapAction(mode: .doubleTap, hasClickURL: false) == .passThrough,
+        "Reader image double-tap mode should consume single taps and open click targets on double tap"
     )
     let scrollPageAnimationPolicy = ReaderScrollPageAnimationPolicy()
     try expect(

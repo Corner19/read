@@ -45,7 +45,7 @@ struct ReaderDisplayedImage: Equatable, Identifiable {
 }
 
 struct ReaderImageTap: Equatable {
-    var urlString: String
+    var imageID: String
     var date: Date
 }
 
