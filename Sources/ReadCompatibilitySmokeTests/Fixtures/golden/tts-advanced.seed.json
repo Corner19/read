@@ -1,0 +1,169 @@
+{
+  "input": {
+    "playbackQueue": {
+      "utterances": [
+        {
+          "id": "c1",
+          "title": "Chapter 1",
+          "text": "hello synthetic",
+          "voice": "seed",
+          "speed": 1,
+          "pitch": 1,
+          "volume": 1
+        },
+        {
+          "id": "c2",
+          "title": "Chapter 2",
+          "text": "next synthetic",
+          "speed": 1.2,
+          "pitch": 1,
+          "volume": 1
+        }
+      ],
+      "progressOffset": 5,
+      "backgroundPolicy": {
+        "allowsBackgroundPlayback": true,
+        "pausesOnInterruption": true
+      }
+    },
+    "systemSpeech": {
+      "config": {
+        "voiceIdentifier": "com.apple.synthetic.voice",
+        "languageCode": "zh-Hans",
+        "rate": 4,
+        "pitch": 0.1,
+        "volume": 2
+      },
+      "utterance": {
+        "id": "u1",
+        "title": "Chapter 1",
+        "text": "synthetic text"
+      },
+      "overrideUtterance": {
+        "id": "u2",
+        "text": "next text",
+        "voiceIdentifier": "override.voice",
+        "rate": 0.05
+      },
+      "beforeDeadlineSeconds": 29,
+      "deadlineSeconds": 30
+    },
+    "nowPlaying": {
+      "bookTitle": "Synthetic Book",
+      "progressOffset": 5,
+      "backgroundPolicy": {
+        "allowsBackgroundPlayback": true,
+        "pausesOnInterruption": true
+      },
+      "utterances": [
+        {
+          "id": "u1",
+          "title": "Chapter 1",
+          "text": "hello synthetic",
+          "voice": "voice.one",
+          "speed": 1.2
+        },
+        {
+          "id": "u2",
+          "title": "Chapter 2",
+          "text": "next synthetic",
+          "voice": "voice.two"
+        }
+      ],
+      "foregroundOnlyUtterances": [
+        {
+          "id": "u3",
+          "title": "Foreground",
+          "text": "foreground"
+        }
+      ]
+    },
+    "management": {
+      "engines": [
+        {
+          "name": "Synthetic TTS",
+          "url": "https://tts.example.invalid/speak",
+          "method": "POST",
+          "headers": {
+            "X-Test": "compat"
+          },
+          "body": "{\"text\":\"{{text}}\",\"voice\":\"{{voice}}\"}",
+          "contentType": "application/json",
+          "charset": "utf-8",
+          "voice": "seed",
+          "speed": 1,
+          "pitch": 1,
+          "enabled": true,
+          "unknownCompatibilityField": "preserve-me"
+        },
+        {
+          "name": "Android Alias TTS",
+          "requestUrl": "https://tts.example.invalid/alias?voice={voiceName}&q={encodedText}",
+          "requestMethod": "post",
+          "header": "X-Voice: {voiceName}\nX-Speed: {speechRate}",
+          "requestBody": "{\"text\":\"{{speakText}}\",\"rate\":\"{{speechRate}}\",\"pitch\":\"{{speechPitch}}\",\"volume\":\"{{speechVolume}}\"}",
+          "content_type": "application/json",
+          "encoding": "utf-8",
+          "voiceName": "aliasVoice",
+          "speechRate": 1.25,
+          "speechPitch": 0.9,
+          "speechVolume": 0.8,
+          "enable": true,
+          "unknownCompatibilityField": "preserve-me"
+        }
+      ],
+      "searchText": "Alias",
+      "toggle": {
+        "id": "Synthetic TTS",
+        "enabled": false
+      },
+      "test": {
+        "id": "Android Alias TTS",
+        "text": "hello synthetic"
+      },
+      "edit": {
+        "id": "Android Alias TTS",
+        "name": "Android Alias TTS Edited",
+        "url": "https://tts.example.invalid/edited?q={encodedText}&voice={voiceName}",
+        "method": "GET",
+        "body": "{\"edited\":\"{{speakText}}\"}",
+        "voice": "editedVoice",
+        "speed": 1.5,
+        "pitch": 0.75,
+        "volume": 0.9
+      },
+      "debugText": "hello synthetic",
+      "conflicts": [
+        {
+          "name": "Android Alias TTS",
+          "requestUrl": "https://tts.example.invalid/conflict",
+          "requestMethod": "GET",
+          "enable": true
+        },
+        {
+          "name": "New Synthetic TTS",
+          "url": "https://tts.example.invalid/new",
+          "method": "POST",
+          "enabled": true
+        }
+      ],
+      "deleteID": "Android Alias TTS",
+      "singleDocumentEngine": {
+        "name": "Android Alias TTS",
+        "requestUrl": "https://tts.example.invalid/alias?voice={voiceName}&q={encodedText}",
+        "requestMethod": "post",
+        "header": "X-Voice: {voiceName}\nX-Speed: {speechRate}",
+        "requestBody": "{\"text\":\"{{speakText}}\",\"rate\":\"{{speechRate}}\",\"pitch\":\"{{speechPitch}}\",\"volume\":\"{{speechVolume}}\"}",
+        "content_type": "application/json",
+        "encoding": "utf-8",
+        "voiceName": "aliasVoice",
+        "speechRate": 1.25,
+        "speechPitch": 0.9,
+        "speechVolume": 0.8,
+        "enable": true,
+        "unknownCompatibilityField": "preserve-me"
+      }
+    }
+  },
+  "androidExpected": {"management":{"conflicts":[{"existingName":"Android Alias TTS Edited","id":"Android Alias TTS","incomingName":"Android Alias TTS","resolution":"overwrite"},{"existingName":null,"id":"New Synthetic TTS","incomingName":"New Synthetic TTS","resolution":"create"}],"countAfterDelete":1,"countAfterDocumentImport":2,"debug":{"request":{"body":"{\"edited\":\"hello synthetic\"}","charset":"utf-8","headers":{"Content-Type":"application/json; charset=utf-8","X-Speed":"1.5","X-Voice":"editedVoice"},"method":"GET","url":"https://tts.example.invalid/edited?q=hello%20synthetic&voice=editedVoice"},"trace":["method=GET","urlLength=72","headerCount=3","bodyBytes=28","charset=utf-8"]},"edited":{"method":"GET","name":"Android Alias TTS Edited","pitch":0.75,"speed":1.5,"unknownCompatibilityField":"preserve-me","url":"https://tts.example.invalid/edited?q={encodedText}&voice={voiceName}","voice":"editedVoice","volume":0.9},"engineRows":[{"id":"Android Alias TTS","isEnabled":true,"method":"POST","name":"Android Alias TTS","url":"https://tts.example.invalid/alias?voice={voiceName}&q={encodedText}","voice":"aliasVoice"},{"id":"Synthetic TTS","isEnabled":false,"method":"POST","name":"Synthetic TTS","url":"https://tts.example.invalid/speak","voice":"seed"}],"exportedCount":2,"filteredRows":[{"id":"Android Alias TTS","isEnabled":true,"method":"POST","name":"Android Alias TTS","url":"https://tts.example.invalid/alias?voice={voiceName}&q={encodedText}","voice":"aliasVoice"}],"importedCount":2,"invalidImportHasError":true,"testRequest":{"body":"{\"text\":\"hello synthetic\",\"rate\":\"1.25\",\"pitch\":\"0.9\",\"volume\":\"0.8\"}","charset":"utf-8","headers":{"Content-Type":"application/json; charset=utf-8","X-Speed":"1.25","X-Voice":"aliasVoice"},"method":"POST","url":"https://tts.example.invalid/alias?voice=aliasVoice&q=hello%20synthetic"},"toggledEnabled":false},"nowPlaying":{"foregroundOnly":{"disabledCommands":["play","previous","next"],"enabledCommands":["pause","stop","seekBackward","seekForward"],"metadata":{"chapterTitle":"Foreground","elapsedCharacterOffset":0,"playbackRate":1,"progress":0,"queueCount":1,"queueIndex":0,"title":"Foreground","totalCharacterCount":10,"utteranceID":"u3","voice":null},"shouldActivateBackgroundAudio":false},"paused":{"disabledCommands":["pause","previous"],"enabledCommands":["play","stop","next","seekBackward","seekForward"],"metadata":{"chapterTitle":"Chapter 1","elapsedCharacterOffset":5,"playbackRate":0,"progress":0.3333333333333333,"queueCount":2,"queueIndex":0,"title":"Synthetic Book","totalCharacterCount":15,"utteranceID":"u1","voice":"voice.one"},"shouldActivateBackgroundAudio":true},"playing":{"disabledCommands":["play","previous"],"enabledCommands":["pause","stop","next","seekBackward","seekForward"],"metadata":{"chapterTitle":"Chapter 1","elapsedCharacterOffset":5,"playbackRate":1.2,"progress":0.3333333333333333,"queueCount":2,"queueIndex":0,"title":"Synthetic Book","totalCharacterCount":15,"utteranceID":"u1","voice":"voice.one"},"shouldActivateBackgroundAudio":true}},"playbackQueue":{"next":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":1,"currentUtterance":{"id":"c2","pitch":1,"speed":1.2,"text":"next synthetic","title":"Chapter 2","voice":null,"volume":1},"progress":0,"status":"playing"},"paused":{"allowsBackgroundPlayback":true,"characterOffset":5,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0.3333333333333333,"status":"paused"},"previous":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0,"status":"playing"},"progressed":{"allowsBackgroundPlayback":true,"characterOffset":5,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0.3333333333333333,"status":"playing"},"resumed":{"allowsBackgroundPlayback":true,"characterOffset":5,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0.3333333333333333,"status":"playing"},"started":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0,"status":"playing"},"stopped":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":0,"currentUtterance":{"id":"c1","pitch":1,"speed":1,"text":"hello synthetic","title":"Chapter 1","voice":"seed","volume":1},"progress":0,"status":"idle"}},"systemSpeech":{"actions":{"afterUtterances":{"type":"stop"},"atDeadline":{"type":"stop"},"beforeDeadline":{"toIndex":1,"type":"advance"},"disabled":{"toIndex":1,"type":"advance"},"finish":{"type":"finishQueue"}},"afterUtteranceStop":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":0,"currentUtterance":{"id":"u1","pitch":0.5,"speed":3,"text":"synthetic text","title":"Chapter 1","voice":"com.apple.synthetic.voice","volume":1},"progress":0,"status":"idle"},"finishedState":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":null,"currentUtterance":null,"progress":0,"status":"finished"},"overrideState":{"allowsBackgroundPlayback":true,"characterOffset":0,"currentIndex":1,"currentUtterance":{"id":"u2","pitch":0.5,"speed":0.1,"text":"next text","title":null,"voice":"override.voice","volume":1},"progress":0,"status":"playing"},"overrideUtterance":{"id":"u2","pitch":0.5,"speed":0.1,"text":"next text","title":null,"voice":"override.voice","volume":1},"utterance":{"id":"u1","pitch":0.5,"speed":3,"text":"synthetic text","title":"Chapter 1","voice":"com.apple.synthetic.voice","volume":1}}}
+}

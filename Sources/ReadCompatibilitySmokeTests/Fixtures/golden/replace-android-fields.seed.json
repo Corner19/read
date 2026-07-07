@@ -1,0 +1,37 @@
+{
+  "input": {
+    "text": "A1",
+    "scope": "content",
+    "rules": [
+      {
+        "replaceSummary": "Android sort order first",
+        "replaceRule": "A",
+        "replacement": "B",
+        "regex": false,
+        "isEnabled": true,
+        "scope": "content",
+        "sortOrder": 20,
+        "unknownCompatibilityField": "preserve-me"
+      },
+      {
+        "replaceSummary": "Android regex sort order second",
+        "pattern": "B(\\d+)",
+        "replaceWith": "C$1",
+        "regex": true,
+        "isEnabled": true,
+        "scope": "content",
+        "sortOrder": 30
+      },
+      {
+        "replaceSummary": "Disabled Android alias rule",
+        "replaceRule": "C1",
+        "replaceTo": "disabled",
+        "regex": false,
+        "isEnabled": false,
+        "scope": "content",
+        "sortOrder": 40
+      }
+    ]
+  },
+  "androidExpected": "C1"
+}

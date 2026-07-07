@@ -1,0 +1,36 @@
+{
+  "input": {
+    "json": {
+      "meta": {
+        "marker": "chapter-42"
+      },
+      "items": [
+        {
+          "title": "Synthetic Book"
+        }
+      ]
+    }
+  },
+  "androidExpected": {
+    "rules": [
+      {
+        "rule": "@put:{\"marker\":\"$.meta.marker\"}@get:{marker}&&-cached",
+        "values": [
+          "chapter-42-cached"
+        ]
+      },
+      {
+        "rule": "@put:{\"title\":\"$.items[0].title\"}@get:title",
+        "values": [
+          "Synthetic Book"
+        ]
+      },
+      {
+        "rule": "prefix-{{marker}}",
+        "values": [
+          "prefix-chapter-42"
+        ]
+      }
+    ]
+  }
+}

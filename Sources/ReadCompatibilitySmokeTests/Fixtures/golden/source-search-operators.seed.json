@@ -1,0 +1,22 @@
+{
+  "input": {
+    "keyword": "synthetic",
+    "mockResponse": {
+      "items": [
+        {
+          "fallbackTitle": "Fallback Synthetic Book",
+          "author": "Fixture Writer"
+        }
+      ]
+    }
+  },
+  "androidExpected": {
+    "results": [
+      {
+        "name": "Fallback Synthetic Book",
+        "author": "bySeed Writer",
+        "kind": "synthetic"
+      }
+    ]
+  }
+}

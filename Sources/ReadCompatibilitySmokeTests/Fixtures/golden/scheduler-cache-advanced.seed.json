@@ -1,0 +1,470 @@
+{
+  "kind": "reader",
+  "input": {
+    "bookUpdates": {
+      "enqueue": [
+        {
+          "bookID": "book-low",
+          "priority": 1,
+          "enqueuedAt": "2026-07-03T10:00:00Z"
+        },
+        {
+          "bookID": "book-high-old",
+          "priority": 10,
+          "enqueuedAt": "2026-07-03T09:00:00Z"
+        },
+        {
+          "bookID": "book-high-new",
+          "priority": 10,
+          "enqueuedAt": "2026-07-03T11:00:00Z"
+        }
+      ],
+      "claimStartedAt": "2026-07-03T12:00:00Z",
+      "finish": [
+        {
+          "bookID": "book-high-old",
+          "status": "succeeded",
+          "finishedAt": "2026-07-03T12:01:00Z",
+          "message": "latest chapter unchanged"
+        },
+        {
+          "bookID": "book-low",
+          "status": "failed",
+          "finishedAt": "2026-07-03T12:02:00Z",
+          "message": "synthetic network failure"
+        }
+      ],
+      "cancel": {
+        "bookID": "book-high-new",
+        "message": "scheduler stale cancellation"
+      },
+      "logs": [
+        {
+          "id": "log-1",
+          "bookID": "book-high-old",
+          "status": "succeeded",
+          "oldLatestChapterTitle": "Chapter 9",
+          "newLatestChapterTitle": "Chapter 10",
+          "checkedAt": "2026-07-03T12:01:00Z",
+          "message": "new synthetic chapter"
+        },
+        {
+          "id": "log-2",
+          "bookID": "book-low",
+          "status": "failed",
+          "checkedAt": "2026-07-03T12:02:00Z",
+          "message": "synthetic network failure"
+        }
+      ],
+      "logFilterBookID": "book-high-old"
+    },
+    "chapterCache": {
+      "enqueue": [
+        {
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/1",
+          "chapterTitle": "Chapter 1",
+          "priority": 1,
+          "enqueuedAt": "2026-07-03T09:00:00Z"
+        },
+        {
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/2",
+          "chapterTitle": "Chapter 2",
+          "priority": 10,
+          "enqueuedAt": "2026-07-03T10:00:00Z"
+        }
+      ],
+      "pauseChapterURL": "https://cache.example.invalid/chapter/2",
+      "pauseMessage": "manual pause",
+      "resumeChapterURL": "https://cache.example.invalid/chapter/2",
+      "resumeEnqueuedAt": "2026-07-03T10:01:00Z",
+      "claimStartedAt": "2026-07-03T10:02:00Z",
+      "finish": [
+        {
+          "chapterURL": "https://cache.example.invalid/chapter/2",
+          "status": "failed",
+          "finishedAt": "2026-07-03T10:03:00Z",
+          "message": "synthetic cache failure"
+        }
+      ],
+      "retryChapterURL": "https://cache.example.invalid/chapter/2",
+      "retryEnqueuedAt": "2026-07-03T10:04:00Z",
+      "cancelChapterURL": "https://cache.example.invalid/chapter/1",
+      "cancelMessage": "scheduler cancellation",
+      "cachedChapters": [
+        {
+          "id": "cache-1",
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/1",
+          "chapterTitle": "Chapter 1",
+          "contentType": "mixed",
+          "text": "Offline line one\nOffline line two",
+          "imageURLs": ["https://cache.example.invalid/image-1.jpg"],
+          "cachedAt": "2026-07-03T11:00:00Z",
+          "byteCount": 120
+        },
+        {
+          "id": "cache-2",
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/2",
+          "chapterTitle": "Chapter 2",
+          "contentType": "text",
+          "text": "Offline chapter two",
+          "imageURLs": [],
+          "cachedAt": "2026-07-03T12:00:00Z",
+          "byteCount": 80
+        },
+        {
+          "id": "cache-3",
+          "bookID": "book-other",
+          "sourceID": "source-other",
+          "chapterURL": "https://cache-other.example.invalid/chapter/1",
+          "chapterTitle": "Other Chapter",
+          "contentType": "text",
+          "text": "Old offline chapter",
+          "imageURLs": [],
+          "cachedAt": "2026-07-02T12:00:00Z",
+          "byteCount": 60
+        }
+      ],
+      "lookup": {
+        "bookID": "book-cache",
+        "chapterURL": "https://cache.example.invalid/chapter/1"
+      },
+      "cachedBookID": "book-cache",
+      "cleanup": {
+        "sourceID": "source-other",
+        "cachedBefore": "2026-07-03T00:00:00Z"
+      },
+      "pruneMaxBytes": 100
+    },
+    "scheduler": {
+      "now": "2026-07-03T12:30:00Z",
+      "policy": {
+        "maxConcurrentBookUpdates": 2,
+        "maxConcurrentChapterCaches": 2,
+        "maxConcurrentSubscriptionRefreshes": 2,
+        "maxChapterCacheRetries": 3,
+        "chapterCacheRetryBaseDelaySeconds": 60,
+        "staleRunningSeconds": 600
+      },
+      "bookUpdates": [
+        {
+          "id": "book-low",
+          "bookID": "book-low",
+          "priority": 1,
+          "status": "pending",
+          "enqueuedAt": "2026-07-03T12:10:00Z"
+        },
+        {
+          "id": "book-high",
+          "bookID": "book-high",
+          "priority": 10,
+          "status": "pending",
+          "enqueuedAt": "2026-07-03T12:20:00Z"
+        },
+        {
+          "id": "book-running",
+          "bookID": "book-running",
+          "priority": 0,
+          "status": "running",
+          "enqueuedAt": "2026-07-03T12:00:00Z",
+          "startedAt": "2026-07-03T12:25:00Z"
+        },
+        {
+          "id": "book-stale",
+          "bookID": "book-stale",
+          "priority": 0,
+          "status": "running",
+          "enqueuedAt": "2026-07-03T11:00:00Z",
+          "startedAt": "2026-07-03T12:00:00Z"
+        }
+      ],
+      "chapterCaches": [
+        {
+          "id": "chapter-low",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/low",
+          "priority": 1,
+          "status": "pending",
+          "retryCount": 0,
+          "enqueuedAt": "2026-07-03T12:10:00Z"
+        },
+        {
+          "id": "chapter-high",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/high",
+          "priority": 10,
+          "status": "pending",
+          "retryCount": 0,
+          "enqueuedAt": "2026-07-03T12:20:00Z"
+        },
+        {
+          "id": "chapter-running",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/running",
+          "priority": 0,
+          "status": "running",
+          "retryCount": 0,
+          "enqueuedAt": "2026-07-03T12:00:00Z",
+          "startedAt": "2026-07-03T12:25:00Z"
+        },
+        {
+          "id": "chapter-stale",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/stale",
+          "priority": 0,
+          "status": "running",
+          "retryCount": 0,
+          "enqueuedAt": "2026-07-03T11:00:00Z",
+          "startedAt": "2026-07-03T12:00:00Z"
+        },
+        {
+          "id": "chapter-retry",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/retry",
+          "priority": 8,
+          "status": "failed",
+          "retryCount": 1,
+          "enqueuedAt": "2026-07-03T12:00:00Z",
+          "finishedAt": "2026-07-03T12:27:00Z"
+        },
+        {
+          "id": "chapter-max-retry",
+          "bookID": "book-cache",
+          "chapterURL": "https://cache.example.invalid/max-retry",
+          "priority": 9,
+          "status": "failed",
+          "retryCount": 3,
+          "enqueuedAt": "2026-07-03T12:00:00Z",
+          "finishedAt": "2026-07-03T12:20:00Z"
+        }
+      ],
+      "subscriptionRefreshes": []
+    },
+    "management": {
+      "enqueue": [
+        {
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/1",
+          "chapterTitle": "Chapter 1",
+          "priority": 1,
+          "enqueuedAt": "2026-07-03T09:00:00Z"
+        },
+        {
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/2",
+          "chapterTitle": "Chapter 2",
+          "priority": 10,
+          "enqueuedAt": "2026-07-03T10:00:00Z"
+        }
+      ],
+      "cachedChapters": [
+        {
+          "id": "cache-1",
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/1",
+          "chapterTitle": "Chapter 1",
+          "contentType": "text",
+          "text": "Old offline text",
+          "imageURLs": [],
+          "cachedAt": "2026-07-03T11:00:00Z",
+          "byteCount": 120
+        },
+        {
+          "id": "cache-2",
+          "bookID": "book-cache",
+          "sourceID": "source-cache",
+          "chapterURL": "https://cache.example.invalid/chapter/2",
+          "chapterTitle": "Chapter 2",
+          "contentType": "text",
+          "text": "New offline text",
+          "imageURLs": [],
+          "cachedAt": "2026-07-03T12:00:00Z",
+          "byteCount": 80
+        },
+        {
+          "id": "cache-3",
+          "bookID": "book-other",
+          "sourceID": "source-other",
+          "chapterURL": "https://cache-other.example.invalid/chapter/1",
+          "chapterTitle": "Other Chapter",
+          "contentType": "text",
+          "text": "Other offline text",
+          "imageURLs": [],
+          "cachedAt": "2026-07-02T12:00:00Z",
+          "byteCount": 60
+        }
+      ],
+      "searchText": "Chapter 2",
+      "pauseChapterURL": "https://cache.example.invalid/chapter/2",
+      "pauseMessage": "manual pause",
+      "resumeEnqueuedAt": "2026-07-03T10:01:00Z",
+      "retryEnqueuedAt": "2026-07-03T10:02:00Z",
+      "cancelChapterURL": "https://cache.example.invalid/chapter/1",
+      "cancelMessage": "manual cancel",
+      "editCachedChapter": {
+        "id": "cache-1",
+        "text": "Edited offline text",
+        "contentType": "mixed",
+        "imageURLs": ["https://cache.example.invalid/image-a.jpg"]
+      },
+      "deleteCachedIDs": ["cache-3"],
+      "pruneMaxBytes": 90
+    }
+  },
+  "androidExpected": {
+    "bookUpdates": {
+      "pendingBookIDs": ["book-high-old", "book-high-new", "book-low"],
+      "claimed": {
+        "id": "book-high-old:2026-07-03T09:00:00Z",
+        "bookID": "book-high-old",
+        "priority": 10,
+        "status": "running",
+        "enqueuedAt": "2026-07-03T09:00:00Z",
+        "startedAt": "2026-07-03T12:00:00Z",
+        "finishedAt": null,
+        "message": null
+      },
+      "succeededBookIDs": ["book-high-old"],
+      "failedBookIDs": ["book-low"],
+      "cancelledBookIDs": ["book-high-new"],
+      "failedMessages": ["synthetic network failure"],
+      "allLogs": [
+        {
+          "id": "log-2",
+          "bookID": "book-low",
+          "status": "failed",
+          "oldLatestChapterTitle": null,
+          "newLatestChapterTitle": null,
+          "checkedAt": "2026-07-03T12:02:00Z",
+          "message": "synthetic network failure"
+        },
+        {
+          "id": "log-1",
+          "bookID": "book-high-old",
+          "status": "succeeded",
+          "oldLatestChapterTitle": "Chapter 9",
+          "newLatestChapterTitle": "Chapter 10",
+          "checkedAt": "2026-07-03T12:01:00Z",
+          "message": "new synthetic chapter"
+        }
+      ],
+      "filteredLogs": [
+        {
+          "id": "log-1",
+          "bookID": "book-high-old",
+          "status": "succeeded",
+          "oldLatestChapterTitle": "Chapter 9",
+          "newLatestChapterTitle": "Chapter 10",
+          "checkedAt": "2026-07-03T12:01:00Z",
+          "message": "new synthetic chapter"
+        }
+      ]
+    },
+    "chapterCache": {
+      "pendingAfterPauseURLs": ["https://cache.example.invalid/chapter/1"],
+      "claimed": {
+        "id": "book-cache:https://cache.example.invalid/chapter/2",
+        "bookID": "book-cache",
+        "sourceID": "source-cache",
+        "chapterURL": "https://cache.example.invalid/chapter/2",
+        "chapterTitle": "Chapter 2",
+        "priority": 10,
+        "status": "running",
+        "retryCount": 0,
+        "enqueuedAt": "2026-07-03T10:01:00Z",
+        "startedAt": "2026-07-03T10:02:00Z",
+        "finishedAt": null,
+        "message": null
+      },
+      "retried": {
+        "id": "book-cache:https://cache.example.invalid/chapter/2",
+        "bookID": "book-cache",
+        "sourceID": "source-cache",
+        "chapterURL": "https://cache.example.invalid/chapter/2",
+        "chapterTitle": "Chapter 2",
+        "priority": 10,
+        "status": "pending",
+        "retryCount": 1,
+        "enqueuedAt": "2026-07-03T10:04:00Z",
+        "startedAt": null,
+        "finishedAt": null,
+        "message": null
+      },
+      "cancelledURLs": ["https://cache.example.invalid/chapter/1"],
+      "offlineLookup": {
+        "id": "cache-1",
+        "bookID": "book-cache",
+        "sourceID": "source-cache",
+        "chapterURL": "https://cache.example.invalid/chapter/1",
+        "chapterTitle": "Chapter 1",
+        "contentType": "mixed",
+        "text": "Offline line one\nOffline line two",
+        "imageURLs": ["https://cache.example.invalid/image-1.jpg"],
+        "cachedAt": "2026-07-03T11:00:00Z",
+        "byteCount": 120
+      },
+      "cachedForBookURLs": [
+        "https://cache.example.invalid/chapter/2",
+        "https://cache.example.invalid/chapter/1"
+      ],
+      "totalByteCountBeforeCleanup": 260,
+      "deletedOldCount": 1,
+      "prunedCount": 1,
+      "remainingCachedIDs": ["cache-2"]
+    },
+    "scheduler": {
+      "bookUpdateClaims": ["book-high"],
+      "chapterCacheClaims": ["chapter-high"],
+      "subscriptionRefreshClaims": [],
+      "chapterCacheRetries": [
+        {
+          "id": "chapter-retry",
+          "enqueuedAt": "2026-07-03T12:30:00Z",
+          "delaySeconds": 120
+        }
+      ],
+      "cancelledBookUpdates": ["book-stale"],
+      "cancelledChapterCaches": ["chapter-stale"],
+      "cancelledSubscriptionRefreshes": []
+    },
+    "management": {
+      "initialQueueURLs": [
+        "https://cache.example.invalid/chapter/2",
+        "https://cache.example.invalid/chapter/1"
+      ],
+      "initialCachedIDs": ["cache-2", "cache-1", "cache-3"],
+      "pendingSummaryCount": 2,
+      "filteredQueueURLs": ["https://cache.example.invalid/chapter/2"],
+      "filteredCachedIDs": ["cache-2"],
+      "statusAfterPause": "paused",
+      "statusAfterResume": "pending",
+      "retryCountAfterRetry": 1,
+      "statusAfterCancel": "cancelled",
+      "editedChapter": {
+        "id": "cache-1",
+        "bookID": "book-cache",
+        "sourceID": "source-cache",
+        "chapterURL": "https://cache.example.invalid/chapter/1",
+        "chapterTitle": "Chapter 1",
+        "contentType": "mixed",
+        "text": "Edited offline text",
+        "imageURLs": ["https://cache.example.invalid/image-a.jpg"],
+        "cachedAt": "2026-07-03T11:00:00Z",
+        "byteCount": 60
+      },
+      "deletedCount": 1,
+      "prunedCount": 1,
+      "remainingCachedIDs": ["cache-2"]
+    }
+  }
+}

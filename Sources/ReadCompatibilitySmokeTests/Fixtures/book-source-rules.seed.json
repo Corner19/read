@@ -1,0 +1,16 @@
+{
+  "bookSourceName": "Synthetic Operator Source",
+  "bookSourceUrl": "https://operators.example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "searchUrl": "https://operators.example.invalid/search?q={{key}}",
+  "ruleSearch": {
+    "bookList": "$.items[*]",
+    "name": "$.title||$.fallbackTitle",
+    "author": "by&&$.author##Fixture##Seed",
+    "kind": "{{keyword}}"
+  },
+  "unknownCompatibilityField": {
+    "mustPreserve": true
+  }
+}

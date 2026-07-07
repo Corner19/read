@@ -1,0 +1,210 @@
+{
+  "input": {
+    "keyword": "synthetic",
+    "options": {
+      "page": 2,
+      "enabledOnly": true,
+      "groups": [
+        "primary"
+      ],
+      "deduplicatesResults": true,
+      "sortMode": "sourceOrder"
+    },
+    "sources": [
+      {
+        "bookSourceName": "Lower Priority",
+        "bookSourceUrl": "https://priority-low.example.invalid/source",
+        "bookSourceGroup": "primary",
+        "customOrder": 20,
+        "enabled": true,
+        "searchUrl": "https://priority-low.example.invalid/search?q={keyword}&page={pageNo}",
+        "ruleSearch": {
+          "bookList": "$.items[*]",
+          "name": "$.title",
+          "author": "$.author",
+          "kind": "$.kind",
+          "bookUrl": "$.url"
+        }
+      },
+      {
+        "bookSourceName": "Higher Priority",
+        "bookSourceUrl": "https://priority-high.example.invalid/source",
+        "bookSourceGroup": "primary",
+        "customOrder": 10,
+        "enabled": true,
+        "searchUrl": "https://priority-high.example.invalid/search?q={keyword}&page={pageNo}",
+        "ruleSearch": {
+          "bookList": "$.items[*]",
+          "name": "$.title",
+          "author": "$.author",
+          "kind": "$.kind",
+          "bookUrl": "$.url"
+        }
+      },
+      {
+        "bookSourceName": "Failing Primary",
+        "bookSourceUrl": "https://failing-primary.example.invalid/source",
+        "bookSourceGroup": "primary",
+        "customOrder": 30,
+        "enabled": true,
+        "searchUrl": "https://failing-primary.example.invalid/search?q={keyword}&page={pageNo}",
+        "ruleSearch": {
+          "bookList": "$.items[*]",
+          "name": "$.title"
+        }
+      },
+      {
+        "bookSourceName": "Other Group",
+        "bookSourceUrl": "https://other-group.example.invalid/source",
+        "bookSourceGroup": "secondary",
+        "customOrder": 1,
+        "enabled": true,
+        "searchUrl": "https://other-group.example.invalid/search?q={keyword}&page={pageNo}",
+        "ruleSearch": {
+          "bookList": "$.items[*]",
+          "name": "$.title"
+        }
+      },
+      {
+        "bookSourceName": "Disabled Search",
+        "bookSourceUrl": "https://disabled-search.example.invalid/source",
+        "bookSourceGroup": "primary",
+        "customOrder": 0,
+        "enabled": false,
+        "searchUrl": "https://disabled-search.example.invalid/search?q={keyword}&page={pageNo}",
+        "ruleSearch": {
+          "bookList": "$.items[*]",
+          "name": "$.title"
+        }
+      }
+    ],
+    "mockResponses": {
+      "https://priority-low.example.invalid/search?q=synthetic&page=2": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "title": "Shared Book",
+              "author": "Same Author",
+              "kind": "Novel",
+              "url": "https://priority-low.example.invalid/book/shared"
+            },
+            {
+              "title": "Zeta Book",
+              "author": "Author Z",
+              "kind": "Novel",
+              "url": "https://priority-low.example.invalid/book/zeta"
+            }
+          ]
+        }
+      },
+      "https://priority-high.example.invalid/search?q=synthetic&page=2": {
+        "statusCode": 200,
+        "body": {
+          "items": [
+            {
+              "title": "Shared Book",
+              "author": "Same Author",
+              "kind": "Novel",
+              "url": "https://priority-high.example.invalid/book/shared"
+            },
+            {
+              "title": "Alpha Book",
+              "author": "Author A",
+              "kind": "Novel",
+              "url": "https://priority-high.example.invalid/book/alpha"
+            }
+          ]
+        }
+      },
+      "https://failing-primary.example.invalid/search?q=synthetic&page=2": {
+        "statusCode": 503,
+        "body": {}
+      }
+    }
+  },
+  "androidExpected": {
+    "hits": [
+      {
+        "sourceID": "https://priority-high.example.invalid/source",
+        "sourceName": "Higher Priority",
+        "sourceGroup": "primary",
+        "sourceOrder": 10,
+        "resultOrder": 0,
+        "name": "Shared Book",
+        "author": "Same Author",
+        "kind": "Novel",
+        "bookURL": "https://priority-high.example.invalid/book/shared"
+      },
+      {
+        "sourceID": "https://priority-high.example.invalid/source",
+        "sourceName": "Higher Priority",
+        "sourceGroup": "primary",
+        "sourceOrder": 10,
+        "resultOrder": 1,
+        "name": "Alpha Book",
+        "author": "Author A",
+        "kind": "Novel",
+        "bookURL": "https://priority-high.example.invalid/book/alpha"
+      },
+      {
+        "sourceID": "https://priority-low.example.invalid/source",
+        "sourceName": "Lower Priority",
+        "sourceGroup": "primary",
+        "sourceOrder": 20,
+        "resultOrder": 0,
+        "name": "Shared Book",
+        "author": "Same Author",
+        "kind": "Novel",
+        "bookURL": "https://priority-low.example.invalid/book/shared"
+      },
+      {
+        "sourceID": "https://priority-low.example.invalid/source",
+        "sourceName": "Lower Priority",
+        "sourceGroup": "primary",
+        "sourceOrder": 20,
+        "resultOrder": 1,
+        "name": "Zeta Book",
+        "author": "Author Z",
+        "kind": "Novel",
+        "bookURL": "https://priority-low.example.invalid/book/zeta"
+      }
+    ],
+    "failures": [
+      {
+        "sourceID": "https://failing-primary.example.invalid/source",
+        "sourceName": "Failing Primary",
+        "message": "httpStatus",
+        "statusCode": 503,
+        "kind": "httpStatus"
+      }
+    ],
+    "skippedSourceIDs": [
+      "https://other-group.example.invalid/source",
+      "https://disabled-search.example.invalid/source"
+    ],
+    "capturedRequests": [
+      {
+        "method": "GET",
+        "url": "https://priority-low.example.invalid/search?q=synthetic&page=2",
+        "headers": {},
+        "body": null,
+        "charset": "utf-8"
+      },
+      {
+        "method": "GET",
+        "url": "https://priority-high.example.invalid/search?q=synthetic&page=2",
+        "headers": {},
+        "body": null,
+        "charset": "utf-8"
+      },
+      {
+        "method": "GET",
+        "url": "https://failing-primary.example.invalid/search?q=synthetic&page=2",
+        "headers": {},
+        "body": null,
+        "charset": "utf-8"
+      }
+    ]
+  }
+}

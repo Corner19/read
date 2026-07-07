@@ -1,0 +1,342 @@
+{
+  "input": {
+    "source": {
+      "bookSourceName": "Synthetic Advanced Pipeline Source",
+      "bookSourceUrl": "https://advanced-pipeline.example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "bookUrl": "{{bookUrl}}?detail=1",
+      "tocUrl": "{{bookUrl}}/toc?page={page}",
+      "contentUrl": "{{chapterUrl}}?page={page}",
+      "ruleBookInfo": {
+        "name": "$.title",
+        "author": "$.author",
+        "kind": "$.category",
+        "coverUrl": "$.cover",
+        "intro": "$.intro##\\s+## ",
+        "latestChapterTitle": "$.latest",
+        "updateTime": "$.updated"
+      },
+      "ruleToc": {
+        "chapterList": "$.chapters[*]",
+        "chapterName": "$.title",
+        "chapterUrl": "$.url",
+        "nextTocUrl": "$.next"
+      },
+      "ruleContent": {
+        "content": "$.paragraphs[*]",
+        "nextContentUrl": "$.next",
+        "imageUrls": "$.images[*]"
+      },
+      "unknownCompatibilityField": {
+        "mustPreserve": true
+      }
+    },
+    "requestPipeline": {
+      "bookURL": "https://advanced-pipeline.example.invalid/book/1",
+      "chapterURL": "https://advanced-pipeline.example.invalid/book/1/chapter/1",
+      "tocPage": 2,
+      "mockResponses": {
+        "https://advanced-pipeline.example.invalid/book/1?detail=1": {
+          "statusCode": 200,
+          "body": {
+            "title": "Advanced Detail Book",
+            "author": "Advanced Author",
+            "category": "Synthetic",
+            "cover": "https://advanced-pipeline.example.invalid/cover.jpg",
+            "intro": "Advanced   intro",
+            "latest": "Chapter 2",
+            "updated": "2026-07-04"
+          }
+        },
+        "https://advanced-pipeline.example.invalid/book/1/toc?page=2": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "Chapter 1",
+                "url": "https://advanced-pipeline.example.invalid/book/1/chapter/1"
+              },
+              {
+                "title": "Chapter 2",
+                "url": "https://advanced-pipeline.example.invalid/book/1/chapter/2"
+              }
+            ]
+          }
+        },
+        "https://advanced-pipeline.example.invalid/book/1/chapter/1?page=1": {
+          "statusCode": 200,
+          "body": {
+            "paragraphs": [
+              "Line one",
+              "Line two"
+            ],
+            "next": "https://advanced-pipeline.example.invalid/book/1/chapter/1?page=2",
+            "images": [
+              "https://advanced-pipeline.example.invalid/image-1.jpg"
+            ]
+          }
+        }
+      }
+    },
+    "readingLoad": {
+      "bookURL": "https://advanced-reading.example.invalid/book/1",
+      "mockResponses": {
+        "https://advanced-reading.example.invalid/book/1?detail=1": {
+          "statusCode": 200,
+          "body": {
+            "title": "Reading Load Book",
+            "author": "Reading Author",
+            "category": "Synthetic",
+            "cover": "https://advanced-reading.example.invalid/cover.jpg",
+            "intro": "Reading intro",
+            "latest": "Chapter 2",
+            "updated": "2026-07-04"
+          }
+        },
+        "https://advanced-reading.example.invalid/book/1/toc?page=1": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "Chapter 1",
+                "url": "https://advanced-reading.example.invalid/book/1/chapter/1"
+              },
+              {
+                "title": "Chapter 2",
+                "url": "https://advanced-reading.example.invalid/book/1/chapter/2"
+              }
+            ]
+          }
+        },
+        "https://advanced-reading.example.invalid/book/1/chapter/1?page=1": {
+          "statusCode": 200,
+          "body": {
+            "paragraphs": [
+              "Reading line one",
+              "Reading line two"
+            ],
+            "images": []
+          }
+        }
+      }
+    },
+    "tocMerge": {
+      "bookURL": "https://advanced-toc.example.invalid/book/1",
+      "maxPages": 5,
+      "reverseMaxPages": 2,
+      "mockResponses": {
+        "https://advanced-toc.example.invalid/book/1/toc?page=1": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "Chapter 1",
+                "url": "https://advanced-toc.example.invalid/book/1/chapter/1"
+              }
+            ],
+            "next": "https://advanced-toc.example.invalid/book/1/toc?page=2"
+          }
+        },
+        "https://advanced-toc.example.invalid/book/1/toc?page=2": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "Chapter 2",
+                "url": "https://advanced-toc.example.invalid/book/1/chapter/2"
+              },
+              {
+                "title": "Chapter 3",
+                "url": "https://advanced-toc.example.invalid/book/1/chapter/3"
+              }
+            ],
+            "next": "https://advanced-toc.example.invalid/book/1/toc?page=3"
+          }
+        },
+        "https://advanced-toc.example.invalid/book/1/toc?page=3": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "Chapter 4",
+                "url": "https://advanced-toc.example.invalid/book/1/chapter/4"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "contentMerge": {
+      "chapterURL": "https://advanced-content.example.invalid/book/1/chapter/1",
+      "maxPages": 5,
+      "limitedMaxPages": 1,
+      "mockResponses": {
+        "https://advanced-content.example.invalid/book/1/chapter/1?page=1": {
+          "statusCode": 200,
+          "body": {
+            "paragraphs": [
+              "Page one"
+            ],
+            "next": "https://advanced-content.example.invalid/book/1/chapter/1?page=2",
+            "images": [
+              "https://advanced-content.example.invalid/image-1.jpg"
+            ]
+          }
+        },
+        "https://advanced-content.example.invalid/book/1/chapter/1?page=2": {
+          "statusCode": 200,
+          "body": {
+            "paragraphs": [
+              "Page two"
+            ],
+            "next": "https://advanced-content.example.invalid/book/1/chapter/1?page=3",
+            "images": [
+              "https://advanced-content.example.invalid/image-2.jpg"
+            ]
+          }
+        },
+        "https://advanced-content.example.invalid/book/1/chapter/1?page=3": {
+          "statusCode": 200,
+          "body": {
+            "paragraphs": [
+              "Page three"
+            ],
+            "images": []
+          }
+        }
+      }
+    },
+    "imageChapter": [
+      {
+        "id": "image-only",
+        "text": "   ",
+        "nextPageURL": "https://image.example.invalid/chapter/1?page=2",
+        "imageURLs": [
+          "https://image.example.invalid/page-1.jpg",
+          "https://image.example.invalid/page-2.jpg"
+        ]
+      },
+      {
+        "id": "mixed",
+        "text": "Caption",
+        "imageURLs": [
+          "https://image.example.invalid/page-3.jpg"
+        ]
+      },
+      {
+        "id": "empty",
+        "text": "",
+        "imageURLs": []
+      }
+    ],
+    "failures": [
+      {
+        "id": "http-status",
+        "operation": "bookInfo",
+        "bookURL": "https://advanced-errors.example.invalid/book/http",
+        "mockResponses": {
+          "https://advanced-errors.example.invalid/book/http?detail=1": {
+            "statusCode": 503,
+            "body": {}
+          }
+        }
+      },
+      {
+        "id": "decoding",
+        "operation": "bookInfo",
+        "bookURL": "https://advanced-errors.example.invalid/book/decoding",
+        "mockResponses": {
+        "https://advanced-errors.example.invalid/book/decoding?detail=1": {
+          "statusCode": 200,
+          "rawBody": "{"
+        }
+      }
+      },
+      {
+        "id": "transport",
+        "operation": "transportBookInfo",
+        "bookURL": "https://advanced-errors.example.invalid/book/transport"
+      },
+      {
+        "id": "empty-content",
+        "operation": "validatedContent",
+        "chapterURL": "https://advanced-errors.example.invalid/chapter/empty",
+        "mockResponses": {
+          "https://advanced-errors.example.invalid/chapter/empty?page=1": {
+            "statusCode": 200,
+            "body": {
+              "paragraphs": [],
+              "images": []
+            }
+          }
+        }
+      },
+      {
+        "id": "missing-rule",
+        "operation": "chapters",
+        "bookURL": "https://advanced-errors.example.invalid/book/missing-rule",
+        "source": {
+          "bookSourceName": "Missing Rule Source",
+          "bookSourceUrl": "https://missing-rule.example.invalid/source",
+          "enabled": true
+        },
+        "mockResponses": {
+          "https://advanced-errors.example.invalid/book/missing-rule": {
+            "statusCode": 200,
+            "body": {
+              "chapters": []
+            }
+          }
+        }
+      },
+      {
+        "id": "unsupported-rule",
+        "operation": "content",
+        "chapterURL": "https://advanced-errors.example.invalid/chapter/unsupported-rule",
+        "source": {
+          "bookSourceName": "Unsupported Rule Source",
+          "bookSourceUrl": "https://unsupported-rule.example.invalid/source",
+          "enabled": true,
+          "contentUrl": "{{chapterUrl}}?page={page}",
+          "ruleContent": {
+            "content": "$."
+          }
+        },
+        "mockResponses": {
+          "https://advanced-errors.example.invalid/chapter/unsupported-rule?page=1": {
+            "statusCode": 200,
+            "body": {
+              "content": "Synthetic"
+            }
+          }
+        }
+      }
+    ],
+    "keepBothImport": {
+      "sources": [
+        {
+          "bookSourceName": "Duplicate Source One",
+          "bookSourceUrl": "https://duplicate-source.example.invalid/source",
+          "enabled": true,
+          "searchUrl": "https://duplicate-source.example.invalid/search?q={keyword}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title"
+          }
+        },
+        {
+          "bookSourceName": "Duplicate Source Two",
+          "bookSourceUrl": "https://duplicate-source-2.example.invalid/source",
+          "enabled": true,
+          "searchUrl": "https://duplicate-source-2.example.invalid/search?q={keyword}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title"
+          }
+        }
+      ]
+    }
+  },
+  "androidExpected": {"contentMerge":{"capturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-content.example.invalid/book/1/chapter/1?page=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-content.example.invalid/book/1/chapter/1?page=2"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-content.example.invalid/book/1/chapter/1?page=3"}],"content":{"imageChapter":{"contentKind":"mixed","nextPageURL":null,"pages":[{"index":0,"url":"https://advanced-content.example.invalid/image-1.jpg"},{"index":1,"url":"https://advanced-content.example.invalid/image-2.jpg"}]},"imageURLs":["https://advanced-content.example.invalid/image-1.jpg","https://advanced-content.example.invalid/image-2.jpg"],"kind":"mixed","nextPageURL":null,"text":"Page one\nPage two\nPage three"},"limitedCapturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-content.example.invalid/book/1/chapter/1?page=1"}],"limitedContent":{"imageChapter":{"contentKind":"mixed","nextPageURL":"https://advanced-content.example.invalid/book/1/chapter/1?page=2","pages":[{"index":0,"url":"https://advanced-content.example.invalid/image-1.jpg"}]},"imageURLs":["https://advanced-content.example.invalid/image-1.jpg"],"kind":"mixed","nextPageURL":"https://advanced-content.example.invalid/book/1/chapter/1?page=2","text":"Page one"}},"failures":[{"id":"http-status","kind":"httpStatus","message":"httpStatus","statusCode":503,"traceErrorMessages":["httpStatus"]},{"id":"decoding","kind":"decoding","message":"json","statusCode":null,"traceErrorMessages":["decoding"]},{"id":"transport","kind":"transport","message":"network","statusCode":null,"traceErrorMessages":["transport"]},{"id":"empty-content","kind":"emptyContent","message":"emptyContent","statusCode":null,"traceErrorMessages":["emptyContent"]},{"id":"missing-rule","kind":"missingRule","message":"ruleToc","statusCode":null,"traceErrorMessages":[]},{"id":"unsupported-rule","kind":"unsupportedRuleSyntax","message":"$.","statusCode":null,"traceErrorMessages":[]}],"imageChapter":[{"content":{"imageChapter":{"contentKind":"image","nextPageURL":"https://image.example.invalid/chapter/1?page=2","pages":[{"index":0,"url":"https://image.example.invalid/page-1.jpg"},{"index":1,"url":"https://image.example.invalid/page-2.jpg"}]},"imageURLs":["https://image.example.invalid/page-1.jpg","https://image.example.invalid/page-2.jpg"],"kind":"image","nextPageURL":"https://image.example.invalid/chapter/1?page=2","text":"   "},"id":"image-only"},{"content":{"imageChapter":{"contentKind":"mixed","nextPageURL":null,"pages":[{"index":0,"url":"https://image.example.invalid/page-3.jpg"}]},"imageURLs":["https://image.example.invalid/page-3.jpg"],"kind":"mixed","nextPageURL":null,"text":"Caption"},"id":"mixed"},{"content":{"imageChapter":null,"imageURLs":[],"kind":"empty","nextPageURL":null,"text":""},"id":"empty"}],"keepBothImport":{"diffEntries":[{"actual":"kept both as https://duplicate-source.example.invalid/source#import-copy-2","expected":"overwrite existing item","kind":"migration","path":"bookSources[https://duplicate-source.example.invalid/source]"},{"actual":"kept both as https://duplicate-source-2.example.invalid/source#import-copy-2","expected":"overwrite existing item","kind":"migration","path":"bookSources[https://duplicate-source-2.example.invalid/source]"}],"exportedSourceURLs":["https://duplicate-source-2.example.invalid/source","https://duplicate-source-2.example.invalid/source","https://duplicate-source.example.invalid/source","https://duplicate-source.example.invalid/source"],"initialImportedBookSourceCount":2,"keepBothImportedBookSourceCount":2,"previewConflictCount":2,"storageIDs":["https://duplicate-source-2.example.invalid/source","https://duplicate-source-2.example.invalid/source#import-copy-2","https://duplicate-source.example.invalid/source","https://duplicate-source.example.invalid/source#import-copy-2"]},"readingLoad":{"bookInfo":{"author":"Reading Author","coverURL":"https://advanced-reading.example.invalid/cover.jpg","intro":"Reading intro","kind":"Synthetic","latestChapterTitle":"Chapter 2","name":"Reading Load Book","sourceName":"Synthetic Advanced Pipeline Source","updateTime":"2026-07-04"},"capturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-reading.example.invalid/book/1?detail=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-reading.example.invalid/book/1/toc?page=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-reading.example.invalid/book/1/chapter/1?page=1"}],"chapters":[{"order":0,"title":"Chapter 1","url":"https://advanced-reading.example.invalid/book/1/chapter/1"},{"order":1,"title":"Chapter 2","url":"https://advanced-reading.example.invalid/book/1/chapter/2"}],"content":{"imageChapter":null,"imageURLs":[],"kind":"text","nextPageURL":null,"text":"Reading line one\nReading line two"},"selectedChapter":{"order":0,"title":"Chapter 1","url":"https://advanced-reading.example.invalid/book/1/chapter/1"}},"requestPipeline":{"bookInfo":{"author":"Advanced Author","coverURL":"https://advanced-pipeline.example.invalid/cover.jpg","intro":"Advanced intro","kind":"Synthetic","latestChapterTitle":"Chapter 2","name":"Advanced Detail Book","sourceName":"Synthetic Advanced Pipeline Source","updateTime":"2026-07-04"},"capturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-pipeline.example.invalid/book/1?detail=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-pipeline.example.invalid/book/1/toc?page=2"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-pipeline.example.invalid/book/1/chapter/1?page=1"}],"chapters":[{"order":0,"title":"Chapter 1","url":"https://advanced-pipeline.example.invalid/book/1/chapter/1"},{"order":1,"title":"Chapter 2","url":"https://advanced-pipeline.example.invalid/book/1/chapter/2"}],"content":{"imageChapter":{"contentKind":"mixed","nextPageURL":"https://advanced-pipeline.example.invalid/book/1/chapter/1?page=2","pages":[{"index":0,"url":"https://advanced-pipeline.example.invalid/image-1.jpg"}]},"imageURLs":["https://advanced-pipeline.example.invalid/image-1.jpg"],"kind":"mixed","nextPageURL":"https://advanced-pipeline.example.invalid/book/1/chapter/1?page=2","text":"Line one\nLine two"}},"tocMerge":{"capturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-toc.example.invalid/book/1/toc?page=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-toc.example.invalid/book/1/toc?page=2"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-toc.example.invalid/book/1/toc?page=3"}],"chapters":[{"order":0,"title":"Chapter 1","url":"https://advanced-toc.example.invalid/book/1/chapter/1"},{"order":1,"title":"Chapter 2","url":"https://advanced-toc.example.invalid/book/1/chapter/2"},{"order":2,"title":"Chapter 3","url":"https://advanced-toc.example.invalid/book/1/chapter/3"},{"order":3,"title":"Chapter 4","url":"https://advanced-toc.example.invalid/book/1/chapter/4"}],"reverseCapturedRequests":[{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-toc.example.invalid/book/1/toc?page=1"},{"body":null,"charset":"utf-8","headers":{},"method":"GET","url":"https://advanced-toc.example.invalid/book/1/toc?page=2"}],"reversedChapters":[{"order":0,"title":"Chapter 3","url":"https://advanced-toc.example.invalid/book/1/chapter/3"},{"order":1,"title":"Chapter 2","url":"https://advanced-toc.example.invalid/book/1/chapter/2"},{"order":2,"title":"Chapter 1","url":"https://advanced-toc.example.invalid/book/1/chapter/1"}]}}
+}

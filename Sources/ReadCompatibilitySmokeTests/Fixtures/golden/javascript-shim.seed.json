@@ -1,0 +1,41 @@
+{
+  "kind": "source",
+  "input": {
+    "json": {
+      "title": "Synthetic JS",
+      "items": [
+        {"title": "JS First"},
+        {"title": "JS Second"}
+      ]
+    },
+    "variables": {
+      "suffix": "Shim"
+    }
+  },
+  "androidExpected": {
+    "rules": [
+      {
+        "rule": "js:input.title + ' ' + get('suffix')",
+        "values": ["Synthetic JS Shim"]
+      },
+      {
+        "rule": "@js:output = input.items.map(function(item) { return item.title; });",
+        "values": ["JS First", "JS Second"]
+      },
+      {
+        "rule": "@js:put('suffix', 'Updated'); output = get('suffix');",
+        "values": ["Updated"]
+      },
+      {
+        "rule": "@get:suffix",
+        "values": ["Updated"]
+      }
+    ],
+    "storedVariables": {
+      "suffix": "Updated"
+    },
+    "blockedRules": [
+      "js:java.ajax('https://network.example.invalid')"
+    ]
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Android 功能审计和 parity matrix",
+        "description": "实施 PRD 启动计划任务：Android 功能审计和 parity matrix。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.528Z"
+      },
+      {
+        "id": "2",
+        "title": "法务、许可证、品牌和 App Store 合规 Spike",
+        "description": "实施 PRD 启动计划任务：法务、许可证、品牌和 App Store 合规 Spike。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.536Z"
+      },
+      {
+        "id": "3",
+        "title": "创建 iOS 工程和基础导航",
+        "description": "实施 PRD 启动计划任务：创建 iOS 工程和基础导航。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "2"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.536Z"
+      },
+      {
+        "id": "4",
+        "title": "建立数据 schema 和 repository 协议",
+        "description": "实施 PRD 启动计划任务：建立数据 schema 和 repository 协议。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "3"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.537Z"
+      },
+      {
+        "id": "5",
+        "title": "Android 书源、TTS、净化替换 schema 审计",
+        "description": "实施 PRD 启动计划任务：Android 书源、TTS、净化替换 schema 审计。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "4"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.538Z"
+      },
+      {
+        "id": "6",
+        "title": "CompatibilityGoldenSuite fixture schema 和 diff reporter",
+        "description": "实施 PRD 启动计划任务：CompatibilityGoldenSuite fixture schema 和 diff reporter。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "5"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:08:48.539Z"
+      },
+      {
+        "id": "7",
+        "title": "用户验收：parity matrix、兼容契约和工程骨架",
+        "description": "用户验收检查点：parity matrix、兼容契约和工程骨架。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "6"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.332Z"
+      },
+      {
+        "id": "8",
+        "title": "Android 备份 parser",
+        "description": "实施 PRD 启动计划任务：Android 备份 parser。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "7"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.339Z"
+      },
+      {
+        "id": "9",
+        "title": "迁移映射和恢复报告",
+        "description": "实施 PRD 启动计划任务：迁移映射和恢复报告。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "8"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.339Z"
+      },
+      {
+        "id": "10",
+        "title": "Android 备份 round-trip 测试",
+        "description": "实施 PRD 启动计划任务：Android 备份 round-trip 测试。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "9"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.340Z"
+      },
+      {
+        "id": "11",
+        "title": "书源模型完整导入导出",
+        "description": "实施 PRD 启动计划任务：书源模型完整导入导出。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "10"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.341Z"
+      },
+      {
+        "id": "12",
+        "title": "书源 round-trip 字段保真测试",
+        "description": "实施 PRD 启动计划任务：书源 round-trip 字段保真测试。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "11"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:18:42.342Z"
+      },
+      {
+        "id": "13",
+        "title": "书源管理 UI",
+        "description": "实施 PRD 启动计划任务：书源管理 UI。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "12"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:26:11.196Z"
+      },
+      {
+        "id": "14",
+        "title": "用户验收：Android 备份和书源无缝导入",
+        "description": "用户验收检查点：Android 备份和书源无缝导入。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "13"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:26:12.638Z"
+      },
+      {
+        "id": "15",
+        "title": "Rule tokenizer/AST",
+        "description": "实施 PRD 启动计划任务：Rule tokenizer/AST。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "14"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:31:33.260Z"
+      },
+      {
+        "id": "16",
+        "title": "Default/CSS/XPath/JSONPath/Regex 解析器",
+        "description": "实施 PRD 启动计划任务：Default/CSS/XPath/JSONPath/Regex 解析器。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "15"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:37:58.857Z"
+      },
+      {
+        "id": "17",
+        "title": "JavaScriptCore 沙盒和 Android shim",
+        "description": "实施 PRD 启动计划任务：JavaScriptCore 沙盒和 Android shim。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "16"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:40:59.732Z"
+      },
+      {
+        "id": "18",
+        "title": "规则变量、替换、拼接、备用、分页",
+        "description": "实施 PRD 启动计划任务：规则变量、替换、拼接、备用、分页。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "17"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:43:08.493Z"
+      },
+      {
+        "id": "19",
+        "title": "书源 golden output 差异测试",
+        "description": "实施 PRD 启动计划任务：书源 golden output 差异测试。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "18"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:45:48.485Z"
+      },
+      {
+        "id": "20",
+        "title": "用户验收：规则 fixtures 第一阶段",
+        "description": "用户验收检查点：规则 fixtures 第一阶段。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "19"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:47:42.792Z"
+      },
+      {
+        "id": "21",
+        "title": "网络请求、headers、POST、charset",
+        "description": "实施 PRD 启动计划任务：网络请求、headers、POST、charset。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "20"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:52:51.619Z"
+      },
+      {
+        "id": "22",
+        "title": "Cookie 隔离和持久化",
+        "description": "实施 PRD 启动计划任务：Cookie 隔离和持久化。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "21"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:54:27.964Z"
+      },
+      {
+        "id": "23",
+        "title": "WKWebView 登录和 Cookie bridge",
+        "description": "实施 PRD 启动计划任务：WKWebView 登录和 Cookie bridge。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "22"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T11:58:37.569Z"
+      },
+      {
+        "id": "24",
+        "title": "规则调试日志和 trace viewer",
+        "description": "实施 PRD 启动计划任务：规则调试日志和 trace viewer。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "23"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:03:48.595Z"
+      },
+      {
+        "id": "25",
+        "title": "用户验收：高级规则和 WebView",
+        "description": "用户验收检查点：高级规则和 WebView。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "24"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:06:24.718Z"
+      },
+      {
+        "id": "26",
+        "title": "搜索 pipeline",
+        "description": "实施 PRD 启动计划任务：搜索 pipeline。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "25"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:10:38.482Z"
+      },
+      {
+        "id": "27",
+        "title": "发现 pipeline",
+        "description": "实施 PRD 启动计划任务：发现 pipeline。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "26"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:13:33.105Z"
+      },
+      {
+        "id": "28",
+        "title": "详情、目录、正文 pipeline",
+        "description": "实施 PRD 启动计划任务：详情、目录、正文 pipeline。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "27"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:16:31.389Z"
+      },
+      {
+        "id": "29",
+        "title": "图片章节输出",
+        "description": "实施 PRD 启动计划任务：图片章节输出。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "28"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:18:57.134Z"
+      },
+      {
+        "id": "30",
+        "title": "用户验收：搜索/发现/阅读链路",
+        "description": "用户验收检查点：搜索/发现/阅读链路。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "29"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:20:53.835Z"
+      },
+      {
+        "id": "31",
+        "title": "书架分组、排序、置顶、批量操作",
+        "description": "实施 PRD 启动计划任务：书架分组、排序、置顶、批量操作。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "30"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:24:15.600Z"
+      },
+      {
+        "id": "32",
+        "title": "更新队列和更新日志",
+        "description": "实施 PRD 启动计划任务：更新队列和更新日志。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "31"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:28:49.056Z"
+      },
+      {
+        "id": "33",
+        "title": "换源和章节匹配",
+        "description": "实施 PRD 启动计划任务：换源和章节匹配。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "32"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:36:23.266Z"
+      },
+      {
+        "id": "34",
+        "title": "缓存队列和离线阅读",
+        "description": "实施 PRD 启动计划任务：缓存队列和离线阅读。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "33"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:36:06.249Z"
+      },
+      {
+        "id": "35",
+        "title": "用户验收：书架、更新、换源、缓存",
+        "description": "用户验收检查点：书架、更新、换源、缓存。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "34"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:38:23.918Z"
+      },
+      {
+        "id": "36",
+        "title": "文字阅读器渲染",
+        "description": "实施 PRD 启动计划任务：文字阅读器渲染。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "35"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:46:44.927Z"
+      },
+      {
+        "id": "37",
+        "title": "翻页、滚动、手势、点击区域",
+        "description": "实施 PRD 启动计划任务：翻页、滚动、手势、点击区域。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "36"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:46:46.312Z"
+      },
+      {
+        "id": "38",
+        "title": "主题、字体、排版导入",
+        "description": "实施 PRD 启动计划任务：主题、字体、排版导入。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "37"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:46:47.657Z"
+      },
+      {
+        "id": "39",
+        "title": "替换净化引擎和简繁转换",
+        "description": "实施 PRD 启动计划任务：替换净化引擎和简繁转换。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "38"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:46:49.096Z"
+      },
+      {
+        "id": "40",
+        "title": "净化替换导入导出、作用范围和 golden 输出测试",
+        "description": "实施 PRD 启动计划任务：净化替换导入导出、作用范围和 golden 输出测试。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "39"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:46:50.487Z"
+      },
+      {
+        "id": "41",
+        "title": "用户验收：阅读器和净化替换 parity",
+        "description": "用户验收检查点：阅读器和净化替换 parity。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "40"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:48:57.879Z"
+      },
+      {
+        "id": "42",
+        "title": "TXT 导入和切章",
+        "description": "实施 PRD 启动计划任务：TXT 导入和切章。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "41"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:58:41.974Z"
+      },
+      {
+        "id": "43",
+        "title": "EPUB 导入",
+        "description": "实施 PRD 启动计划任务：EPUB 导入。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "42"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:58:43.464Z"
+      },
+      {
+        "id": "44",
+        "title": "漫画 reader 和图片缓存",
+        "description": "实施 PRD 启动计划任务：漫画 reader 和图片缓存。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "43"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:58:44.849Z"
+      },
+      {
+        "id": "45",
+        "title": "订阅源",
+        "description": "实施 PRD 启动计划任务：订阅源。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "44"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T12:58:46.242Z"
+      },
+      {
+        "id": "46",
+        "title": "用户验收：本地书、漫画、订阅源",
+        "description": "用户验收检查点：本地书、漫画、订阅源。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "45"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:01:29.850Z"
+      },
+      {
+        "id": "47",
+        "title": "TTS 和后台音频",
+        "description": "实施 PRD 启动计划任务：TTS 和后台音频。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "46"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:10:32.850Z"
+      },
+      {
+        "id": "48",
+        "title": "在线朗读引擎配置",
+        "description": "实施 PRD 启动计划任务：在线朗读引擎配置。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "47"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:10:34.248Z"
+      },
+      {
+        "id": "49",
+        "title": "TTS round-trip 和 mock server 请求 golden 测试",
+        "description": "实施 PRD 启动计划任务：TTS round-trip 和 mock server 请求 golden 测试。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "48"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:10:35.612Z"
+      },
+      {
+        "id": "50",
+        "title": "WebDAV",
+        "description": "实施 PRD 启动计划任务：WebDAV。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "49"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:10:36.958Z"
+      },
+      {
+        "id": "51",
+        "title": "完整备份导出恢复",
+        "description": "实施 PRD 启动计划任务：完整备份导出恢复。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "50"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:10:38.359Z"
+      },
+      {
+        "id": "52",
+        "title": "用户验收：TTS、WebDAV、备份",
+        "description": "用户验收检查点：TTS、WebDAV、备份。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "51"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:13:35.730Z"
+      },
+      {
+        "id": "53",
+        "title": "设置项全量对齐",
+        "description": "实施 PRD 启动计划任务：设置项全量对齐。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "52"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:19:52.642Z"
+      },
+      {
+        "id": "54",
+        "title": "iPad、无障碍和性能优化",
+        "description": "实施 PRD 启动计划任务：iPad、无障碍和性能优化。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "53"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:19:54.051Z"
+      },
+      {
+        "id": "55",
+        "title": "隐私政策、免责声明、审核说明",
+        "description": "实施 PRD 启动计划任务：隐私政策、免责声明、审核说明。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "54"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:19:55.625Z"
+      },
+      {
+        "id": "56",
+        "title": "TestFlight 发布",
+        "description": "实施 PRD 启动计划任务：TestFlight 发布。",
+        "details": "按 .taskmaster/docs/prd.md 和 PRD 实施启动计划执行；优先保持 KISS/YAGNI，避免引入未要求的产品能力。",
+        "testStrategy": "补充或运行对应 Swift 单元测试、round-trip 测试或文档校验。",
+        "status": "done",
+        "dependencies": [
+          "55"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:19:57.062Z"
+      },
+      {
+        "id": "57",
+        "title": "全量 parity matrix 回归",
+        "description": "用户验收检查点：全量 parity matrix 回归。",
+        "details": "停止自动推进，核对相关 parity matrix、round-trip 测试、golden 输出和 PRD 验收标准。",
+        "testStrategy": "人工验收 + 相关自动化测试全部通过。",
+        "status": "done",
+        "dependencies": [
+          "56"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-07-03T13:22:01.186Z"
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2026-07-03T13:22:01.187Z",
+      "taskCount": 57,
+      "completedCount": 57,
+      "tags": [
+        "master"
+      ]
+    }
+  }
+}

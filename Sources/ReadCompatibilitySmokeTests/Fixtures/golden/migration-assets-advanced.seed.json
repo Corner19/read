@@ -1,0 +1,517 @@
+{
+  "kind": "backup",
+  "input": {
+    "backup": {
+      "backupVersion": 2,
+      "bookSources": [
+        {
+          "bookSourceName": "Migration Source",
+          "bookSourceUrl": "https://migration-source.example.invalid/source",
+          "enabled": true,
+          "customOrder": 1,
+          "unknownCompatibilityField": "preserve-source"
+        }
+      ],
+      "ttsEngines": [
+        {
+          "name": "Migration TTS",
+          "url": "https://tts.example.invalid/speak",
+          "method": "POST",
+          "unknownCompatibilityField": "preserve-tts"
+        }
+      ],
+      "replaceRules": [
+        {
+          "replaceSummary": "Migration Replace",
+          "replaceRule": "BAD",
+          "replaceWith": "",
+          "regex": false,
+          "isEnabled": true,
+          "sortOrder": 1,
+          "unknownCompatibilityField": "preserve-replace"
+        }
+      ],
+      "directLinkUploadRules": [
+        {
+          "uploadUrl": "https://upload.example.invalid/file?name={{fileName}}&page={{page}}",
+          "method": "POST",
+          "body": "name={{fileName}}&size={{size}}&type={{mimeType}}&content={{content}}",
+          "headers": {
+            "X-Compress": "{{compress}}",
+            "X-File": "{{fileName}}",
+            "X-Size": "{{size}}"
+          },
+          "charset": "utf-8",
+          "downloadUrlRule": "$.download",
+          "summary": "Migration Upload",
+          "compress": true,
+          "unknownCompatibilityField": "preserve-upload"
+        }
+      ],
+      "coverRules": [
+        {
+          "enable": true,
+          "searchUrl": "https://cover.example.invalid/search?name={{name}}&author={{author}}&page={{page}}",
+          "method": "POST",
+          "body": "name={{name}}&author={{author}}&page={{pageNo}}",
+          "headers": {
+            "X-Author": "{{bookAuthor}}",
+            "X-Book": "{{bookName}}",
+            "X-Page": "{{pageIndex}}"
+          },
+          "charset": "gbk",
+          "coverRule": "$.items[*].cover",
+          "unknownCompatibilityField": "preserve-cover"
+        }
+      ],
+      "keyboardAssists": [
+        {
+          "type": 1,
+          "key": "Space",
+          "value": "nextPage",
+          "serialNo": 2,
+          "enabled": true,
+          "unknownCompatibilityField": "preserve-keyboard"
+        }
+      ],
+      "bookmarks": [
+        {
+          "bookName": "Migration Book",
+          "bookAuthor": "Migration Author",
+          "chapterIndex": 1,
+          "chapterPos": 11,
+          "chapterName": "Chapter Two",
+          "bookText": "imported selection",
+          "content": "imported note",
+          "time": "1720010000000",
+          "unknownCompatibilityField": "preserve-bookmark"
+        }
+      ],
+      "readProgressRecords": [
+        {
+          "bookName": "Migration Book",
+          "author": "Migration Author",
+          "durChapterIndex": 1,
+          "durChapterPos": 5,
+          "durChapterTitle": "Chapter Two",
+          "durChapterTime": "1720011000000",
+          "pageIndex": 0,
+          "pageCount": 2,
+          "progress": 0.5,
+          "unknownCompatibilityField": "preserve-progress"
+        }
+      ],
+      "searchHistories": [
+        {
+          "keyword": "migration keyword",
+          "sourceName": "Migration Source",
+          "time": "1720012000000",
+          "unknownCompatibilityField": "preserve-search"
+        }
+      ],
+      "readerAppearances": [
+        {
+          "id": "theme.migration",
+          "kind": "theme",
+          "themeName": "Migration Theme",
+          "fontName": "System",
+          "fontSize": 18,
+          "backgroundColor": "#FFFFFF",
+          "textColor": "#111111",
+          "unknownCompatibilityField": "preserve-theme"
+        },
+        {
+          "id": "layout.migration",
+          "kind": "layout",
+          "layoutName": "Migration Layout",
+          "charactersPerLine": 8,
+          "linesPerPage": 4,
+          "pagePadding": 12,
+          "unknownCompatibilityField": "preserve-layout"
+        }
+      ],
+      "androidPreferenceFiles": [
+        {
+          "fileName": "config.xml",
+          "rawXML": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n  <boolean name=\"hideStatusBar\" value=\"true\" />\n  <int name=\"readStyleSelect\" value=\"2\" />\n</map>\n",
+          "entries": [
+            {
+              "key": "hideStatusBar",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "key": "readStyleSelect",
+              "type": "int",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "unknownBackupField": {
+        "mustPreserve": true
+      }
+    },
+    "coverSearch": {
+      "rule": {
+        "enable": true,
+        "searchUrl": "https://cover.example.invalid/search?name={{name}}&author={{author}}&page={{page}}",
+        "method": "POST",
+        "body": "name={{name}}&author={{author}}&page={{pageNo}}",
+        "headers": {
+          "X-Author": "{{bookAuthor}}",
+          "X-Book": "{{bookName}}",
+          "X-Page": "{{pageIndex}}"
+        },
+        "charset": "gbk",
+        "coverRule": "$.items[*].cover"
+      },
+      "bookName": "Migration Book",
+      "author": "Migration Author",
+      "page": 2,
+      "response": {
+        "items": [
+          {
+            "cover": "https://cover.example.invalid/migration-a.jpg"
+          },
+          {
+            "cover": "https://cover.example.invalid/migration-b.jpg"
+          }
+        ]
+      }
+    },
+    "directLinkUpload": {
+      "rule": {
+        "uploadUrl": "https://upload.example.invalid/file?name={{fileName}}&page={{page}}",
+        "method": "POST",
+        "body": "name={{fileName}}&size={{size}}&type={{mimeType}}&content={{content}}",
+        "headers": {
+          "X-Compress": "{{compress}}",
+          "X-File": "{{fileName}}",
+          "X-Size": "{{size}}"
+        },
+        "charset": "utf-8",
+        "downloadUrlRule": "$.download",
+        "summary": "Migration Upload",
+        "compress": true
+      },
+      "upload": {
+        "fileName": "migration.txt",
+        "mimeType": "text/plain",
+        "payloadByteCount": 14,
+        "content": "Migration body",
+        "page": 4
+      },
+      "mockResponse": {
+        "download": "https://download.example.invalid/file/migration.txt"
+      }
+    },
+    "keyboard": {
+      "query": {
+        "type": 1,
+        "key": "Space"
+      }
+    },
+    "bookmarkCreation": {
+      "bookTitle": "Migration Book",
+      "bookAuthor": "Migration Author",
+      "chapterTitle": "Chapter Two",
+      "chapterIndex": 1,
+      "pageIndex": 1,
+      "pageCount": 2,
+      "chapterPosition": 12,
+      "progress": 1,
+      "readAt": "2026-07-04T15:00:00Z",
+      "bookURL": "https://reader.example.invalid/migration-book",
+      "selectedText": "created selection",
+      "note": "created note",
+      "createdAt": "1720013000000"
+    },
+    "progressPlan": {
+      "bookTitle": "Migration Book",
+      "author": "Migration Author",
+      "chapters": [
+        {
+          "title": "Chapter One",
+          "url": "https://reader.example.invalid/chapter/1",
+          "order": 0
+        },
+        {
+          "title": "Chapter Two",
+          "url": "https://reader.example.invalid/chapter/2",
+          "order": 1
+        },
+        {
+          "title": "Chapter Three",
+          "url": "https://reader.example.invalid/chapter/3",
+          "order": 2
+        }
+      ],
+      "render": {
+        "bookTitle": "Migration Book",
+        "chapterTitle": "Chapter Two",
+        "content": "ABCDEFGHIJ\nKLMNOP",
+        "charactersPerLine": 5,
+        "linesPerPage": 2
+      }
+    },
+    "sourceCookieStore": {
+      "sourceID": "https://migration-source.example.invalid/source",
+      "values": [
+        {
+          "name": "sid",
+          "value": "synthetic-session"
+        }
+      ]
+    },
+    "fontAsset": {
+      "path": "Fonts/MigrationFont.ttf",
+      "contentType": "font/ttf",
+      "displayName": "Migration Font",
+      "bytes": [0, 1, 0, 0, 2],
+      "raw": {
+        "unknownCompatibilityField": "preserve-font"
+      }
+    }
+  },
+  "androidExpected": {
+    "backup": {
+      "rawPreserved": true,
+      "counts": {
+        "bookSources": 1,
+        "ttsEngines": 1,
+        "replaceRules": 1,
+        "readerAppearances": 2,
+        "bookmarks": 1,
+        "readProgressRecords": 1,
+        "searchHistories": 1,
+        "directLinkUploadRules": 1,
+        "coverRules": 1,
+        "androidPreferenceFiles": 1,
+        "androidPreferenceEntries": 2,
+        "keyboardAssists": 1,
+        "diffEntries": 0
+      },
+      "preservedTopLevelKeys": [
+        "androidPreferenceFiles",
+        "backupVersion",
+        "bookSources",
+        "bookmarks",
+        "coverRules",
+        "directLinkUploadRules",
+        "keyboardAssists",
+        "readProgressRecords",
+        "readerAppearances",
+        "replaceRules",
+        "searchHistories",
+        "ttsEngines",
+        "unknownBackupField"
+      ]
+    },
+    "router": {
+      "initialPreview": {
+        "kind": "androidBackupEnvelope",
+        "incomingCount": 3,
+        "conflictCount": 0,
+        "assets": [
+          {
+            "label": "Book Sources",
+            "incomingCount": 1,
+            "existingCount": 0,
+            "createCount": 1,
+            "conflictCount": 0
+          },
+          {
+            "label": "TTS Engines",
+            "incomingCount": 1,
+            "existingCount": 0,
+            "createCount": 1,
+            "conflictCount": 0
+          },
+          {
+            "label": "Replace Rules",
+            "incomingCount": 1,
+            "existingCount": 0,
+            "createCount": 1,
+            "conflictCount": 0
+          }
+        ]
+      },
+      "import": {
+        "kind": "androidBackupEnvelope",
+        "counts": {
+          "bookSources": 1,
+          "ttsEngines": 1,
+          "replaceRules": 1,
+          "readerAppearances": 2,
+          "bookmarks": 1,
+          "readProgressRecords": 1,
+          "searchHistories": 1,
+          "directLinkUploadRules": 1,
+          "coverRules": 1,
+          "androidPreferenceFiles": 1,
+          "androidPreferenceEntries": 2,
+          "keyboardAssists": 1,
+          "diffEntries": 0
+        }
+      },
+      "conflictPreview": {
+        "kind": "androidBackupEnvelope",
+        "incomingCount": 3,
+        "conflictCount": 3,
+        "assets": [
+          {
+            "label": "Book Sources",
+            "incomingCount": 1,
+            "existingCount": 1,
+            "createCount": 0,
+            "conflictCount": 1
+          },
+          {
+            "label": "TTS Engines",
+            "incomingCount": 1,
+            "existingCount": 1,
+            "createCount": 0,
+            "conflictCount": 1
+          },
+          {
+            "label": "Replace Rules",
+            "incomingCount": 1,
+            "existingCount": 1,
+            "createCount": 0,
+            "conflictCount": 1
+          }
+        ]
+      },
+      "mergeCore": {
+        "bookSources": 0,
+        "ttsEngines": 0,
+        "replaceRules": 0,
+        "diffEntries": 3
+      }
+    },
+    "repository": {
+      "bookSources": 1,
+      "ttsEngines": 1,
+      "replaceRules": 1,
+      "readerAppearances": 2,
+      "bookmarks": 1,
+      "readProgressRecords": 1,
+      "searchHistories": 1,
+      "directLinkUploadRules": 1,
+      "coverRules": 1,
+      "androidPreferenceFiles": 1,
+      "keyboardAssists": 1
+    },
+    "coverSearch": {
+      "request": {
+        "method": "POST",
+        "url": "https://cover.example.invalid/search?name=Migration Book&author=Migration Author&page=2",
+        "headers": {
+          "X-Author": "Migration Author",
+          "X-Book": "Migration Book",
+          "X-Page": "1"
+        },
+        "body": "name=Migration Book&author=Migration Author&page=2",
+        "charset": "gbk"
+      },
+      "result": {
+        "ruleID": "https://cover.example.invalid/search?name={{name}}&author={{author}}&page={{page}}",
+        "bookName": "Migration Book",
+        "author": "Migration Author",
+        "coverURLs": [
+          "https://cover.example.invalid/migration-a.jpg",
+          "https://cover.example.invalid/migration-b.jpg"
+        ]
+      }
+    },
+    "directLinkUpload": {
+      "request": {
+        "method": "POST",
+        "url": "https://upload.example.invalid/file?name=migration.txt&page=4",
+        "headers": {
+          "X-Compress": "true",
+          "X-File": "migration.txt",
+          "X-Size": "14"
+        },
+        "body": "name=migration.txt&size=14&type=text/plain&content=Migration body",
+        "charset": "utf-8"
+      },
+      "result": {
+        "ruleID": "https://upload.example.invalid/file?name={{fileName}}&page={{page}}",
+        "summary": "Migration Upload",
+        "fileName": "migration.txt",
+        "compress": true,
+        "downloadURLs": [
+          "https://download.example.invalid/file/migration.txt"
+        ]
+      }
+    },
+    "keyboard": {
+      "storedCount": 1,
+      "key": "Space",
+      "action": "nextPage",
+      "serialNumber": 2
+    },
+    "bookmarkCreation": {
+      "storedCount": 2,
+      "created": {
+        "bookName": "Migration Book",
+        "bookAuthor": "Migration Author",
+        "chapterIndex": 1,
+        "chapterPosition": 12,
+        "selectedText": "created selection",
+        "content": "created note",
+        "time": "1720013000000"
+      }
+    },
+    "progressPlan": {
+      "storedCount": 1,
+      "plan": {
+        "bookTitle": "Migration Book",
+        "bookAuthor": "Migration Author",
+        "chapterIndex": 1,
+        "chapterTitle": "Chapter Two",
+        "chapterURL": "https://reader.example.invalid/chapter/2",
+        "chapterPosition": 5,
+        "pageIndex": 0,
+        "pageCount": 2,
+        "progress": 0.5,
+        "readAt": "1720011000000",
+        "isChapterClamped": false,
+        "isPositionClamped": false
+      }
+    },
+    "sourceCookies": {
+      "sourceID": "https://migration-source.example.invalid/source",
+      "sourceCount": 1,
+      "names": [
+        "sid"
+      ],
+      "valueCount": 1
+    },
+    "fontAsset": {
+      "storedFontCount": 1,
+      "id": "font:MigrationFont.ttf:9dc7280a2fbb5fc7",
+      "displayName": "Migration Font",
+      "fileName": "MigrationFont.ttf",
+      "format": "ttf",
+      "byteCount": 5,
+      "appearanceKind": "font",
+      "unknownCompatibilityField": "preserve-font"
+    },
+    "exportedFiles": [
+      "bookSource.json",
+      "httpTTS.json",
+      "replaceRule.json",
+      "bookmark.json",
+      "readRecord.json",
+      "searchHistory.json",
+      "directLinkUploadRule.json",
+      "coverRule.json",
+      "config.xml",
+      "keyboardAssists.json",
+      "readerAppearance.json"
+    ]
+  }
+}

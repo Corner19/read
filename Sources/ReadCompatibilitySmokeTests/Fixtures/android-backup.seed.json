@@ -1,0 +1,138 @@
+{
+  "backupVersion": 1,
+  "createdAt": "2026-07-03T00:00:00Z",
+  "bookSources": [
+    {
+      "bookSourceName": "Synthetic Source",
+      "bookSourceUrl": "https://example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "unknownCompatibilityField": {
+        "mustPreserve": true
+      }
+    },
+    {
+      "bookSourceName": "Synthetic Source Two",
+      "bookSourceUrl": "https://two.example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": false,
+      "customOrder": 2
+    }
+  ],
+  "ttsEngines": [
+    {
+      "name": "Synthetic TTS",
+      "url": "https://tts.example.invalid/speak",
+      "method": "POST",
+      "headers": {
+        "X-Test": "compat"
+      },
+      "body": "{\"text\":\"{{text}}\",\"voice\":\"{{voice}}\"}",
+      "contentType": "application/json",
+      "charset": "utf-8",
+      "voice": "seed",
+      "enabled": true,
+      "unknownCompatibilityField": "preserve-me"
+    }
+  ],
+  "replaceRules": [
+    {
+      "name": "Remove synthetic ad marker",
+      "pattern": "[AD]",
+      "replacement": "",
+      "isRegex": false,
+      "enabled": true,
+      "scope": "content",
+      "order": 10,
+      "unknownCompatibilityField": "preserve-me"
+    },
+    {
+      "name": "Disabled sample",
+      "pattern": "SHOULD_NOT_CHANGE",
+      "replacement": "changed",
+      "isRegex": false,
+      "enabled": false,
+      "scope": "content",
+      "order": 20
+    }
+  ],
+  "searchHistories": [
+    {
+      "keyword": "synthetic backup keyword",
+      "time": 1720007000000,
+      "sourceName": "Synthetic Source",
+      "unknownCompatibilityField": "preserve-search-history"
+    }
+  ],
+  "ruleSubscriptions": [
+    {
+      "id": 31,
+      "name": "Synthetic Rule Subscription",
+      "url": "https://subscription.example.invalid/rules.json",
+      "type": 0,
+      "customOrder": 4,
+      "autoUpdate": true,
+      "update": 1720008000000,
+      "sourceUrl": "https://example.invalid/source",
+      "unknownCompatibilityField": "preserve-source-sub"
+    }
+  ],
+  "rssStars": [
+    {
+      "origin": "https://rss.example.invalid/source",
+      "sort": "synthetic",
+      "title": "Synthetic Starred RSS Item",
+      "starTime": 1720008500000,
+      "link": "https://rss.example.invalid/item/1",
+      "pubDate": "2026-07-03T00:00:00Z",
+      "description": "synthetic RSS description",
+      "content": "synthetic RSS content",
+      "image": "https://rss.example.invalid/image.jpg",
+      "group": "Synthetic Group",
+      "variable": "{\"token\":\"synthetic\"}",
+      "type": 0,
+      "durPos": 12,
+      "unknownCompatibilityField": "preserve-rss-star"
+    }
+  ],
+  "serverConfigs": [
+    {
+      "id": 41,
+      "name": "Synthetic Server",
+      "type": "WEBDAV",
+      "config": "{\"url\":\"https://webdav.example.invalid/root\",\"username\":\"synthetic-user\",\"password\":\"\"}",
+      "sortNumber": 7,
+      "unknownCompatibilityField": "preserve-server"
+    }
+  ],
+  "directLinkUploadRules": [
+    {
+      "uploadUrl": "https://upload.example.invalid/file",
+      "downloadUrlRule": "$.download",
+      "summary": "Synthetic direct link upload",
+      "compress": true,
+      "unknownCompatibilityField": "preserve-direct-link"
+    }
+  ],
+  "coverRules": [
+    {
+      "enable": true,
+      "searchUrl": "https://cover.example.invalid/search?name={{name}}",
+      "coverRule": "$.cover",
+      "header": "User-Agent: Synthetic",
+      "unknownCompatibilityField": "preserve-cover-rule"
+    }
+  ],
+  "keyboardAssists": [
+    {
+      "type": 0,
+      "key": "Enter",
+      "value": "synthetic assist",
+      "serialNo": 2,
+      "unknownCompatibilityField": "preserve-keyboard-assist"
+    }
+  ],
+  "unknownBackupField": {
+    "mustPreserve": true
+  }
+}

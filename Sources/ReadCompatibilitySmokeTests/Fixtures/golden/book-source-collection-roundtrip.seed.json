@@ -1,0 +1,79 @@
+{
+  "input": [
+    {
+      "bookSourceName": "Synthetic Source",
+      "bookSourceUrl": "https://example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "searchUrl": "https://example.invalid/search?q={{key}}",
+      "ruleSearch": {
+        "bookList": "$.items[*]",
+        "name": "$.title",
+        "author": "$.author"
+      },
+      "unknownCompatibilityField": {
+        "mustPreserve": true
+      }
+    },
+    {
+      "bookSourceName": "Synthetic Source Two",
+      "bookSourceUrl": "https://two.example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": false,
+      "customOrder": 2,
+      "unknownCompatibilityField": {
+        "nested": [
+          "preserve",
+          "array"
+        ]
+      }
+    }
+  ],
+  "androidExpected": {
+    "root": "array",
+    "sourceCount": 2,
+    "rawPreserved": true,
+    "sources": [
+      {
+        "name": "Synthetic Source",
+        "url": "https://example.invalid/source",
+        "group": "compatibility",
+        "enabled": true,
+        "customOrder": null,
+        "unknownCompatibilityField": {
+          "mustPreserve": true
+        },
+        "rawKeys": [
+          "bookSourceGroup",
+          "bookSourceName",
+          "bookSourceUrl",
+          "enabled",
+          "ruleSearch",
+          "searchUrl",
+          "unknownCompatibilityField"
+        ]
+      },
+      {
+        "name": "Synthetic Source Two",
+        "url": "https://two.example.invalid/source",
+        "group": "compatibility",
+        "enabled": false,
+        "customOrder": 2,
+        "unknownCompatibilityField": {
+          "nested": [
+            "preserve",
+            "array"
+          ]
+        },
+        "rawKeys": [
+          "bookSourceGroup",
+          "bookSourceName",
+          "bookSourceUrl",
+          "customOrder",
+          "enabled",
+          "unknownCompatibilityField"
+        ]
+      }
+    ]
+  }
+}

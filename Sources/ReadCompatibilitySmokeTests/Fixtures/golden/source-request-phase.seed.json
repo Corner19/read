@@ -1,0 +1,43 @@
+{
+  "input": {
+    "purpose": "toc",
+    "bookURL": "https://request.example.invalid/book/1",
+    "page": 4,
+    "source": {
+      "bookSourceName": "Synthetic Phase Request Source",
+      "bookSourceUrl": "https://request.example.invalid/phase-source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "tocUrl": "{{bookUrl}}/toc?page={page}",
+      "tocMethod": "POST",
+      "tocBody": "{\"book\":\"{{bookUrl}}\",\"page\":{page}}",
+      "tocContentType": "application/json",
+      "tocHeader": "X-Book: {{bookUrl}}\nX-Page: {page}",
+      "tocHeaders": [
+        {
+          "name": "X-Phase-Array",
+          "value": "{{bookUrl}}"
+        },
+        "X-Phase-Line: {page}"
+      ],
+      "tocEncoding": "gbk",
+      "charset": "utf-8",
+      "unknownCompatibilityField": {
+        "mustPreserve": true
+      }
+    }
+  },
+  "androidExpected": {
+    "method": "POST",
+    "url": "https://request.example.invalid/book/1/toc?page=4",
+    "headers": {
+      "Content-Type": "application/json; charset=gbk",
+      "X-Book": "https://request.example.invalid/book/1",
+      "X-Page": "4",
+      "X-Phase-Array": "https://request.example.invalid/book/1",
+      "X-Phase-Line": "4"
+    },
+    "body": "{\"book\":\"https://request.example.invalid/book/1\",\"page\":4}",
+    "charset": "gbk"
+  }
+}

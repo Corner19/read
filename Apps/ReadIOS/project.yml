@@ -1,0 +1,51 @@
+name: ReadIOS
+options:
+  bundleIdPrefix: com.huan
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  ReadCompatibilityKit:
+    path: ../..
+targets:
+  ReadIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: ReadIOSApp
+    resources:
+      - path: Resources/Assets.xcassets
+      - path: Resources/PrivacyInfo.xcprivacy
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.huan.read
+      PRODUCT_NAME: Read
+      INFOPLIST_FILE: ReadIOSApp/Info.plist
+      CODE_SIGN_ENTITLEMENTS: ReadIOSApp/ReadIOS.entitlements
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      SWIFT_VERSION: "6.0"
+      SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTS_MACCATALYST: false
+    dependencies:
+      - package: ReadCompatibilityKit
+        product: ReadAppShell
+      - target: ReadShareExtension
+        embed: true
+  ReadShareExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: ReadShareExtension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.huan.read.share
+      PRODUCT_NAME: ReadShareExtension
+      INFOPLIST_FILE: ReadShareExtension/Info.plist
+      CODE_SIGN_ENTITLEMENTS: ReadShareExtension/ReadShareExtension.entitlements
+      SKIP_INSTALL: true
+      SWIFT_VERSION: "6.0"
+      SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+      TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: ReadCompatibilityKit
+        product: ReadShareImport

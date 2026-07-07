@@ -1,0 +1,131 @@
+{
+  "input": {
+    "source": {
+      "bookSourceName": "Explore Golden Source",
+      "bookSourceUrl": "https://explore.example.invalid/source",
+      "enabled": true,
+      "ruleExplore": {
+        "exploreList": "$.items[*]",
+        "title": "$.title",
+        "url": "$.url",
+        "kind": "$.kind",
+        "coverUrl": "$.cover",
+        "intro": "$.intro##\\s+## ",
+        "sectionTitle": "$.section",
+        "nextExploreUrl": "$.next",
+        "itemStyle": "$.itemStyle",
+        "pageStyle": "$.style",
+        "tabList": "$.tabs[*]",
+        "tabTitle": "$.title",
+        "tabUrl": "$.url",
+        "tabStyle": "$.style",
+        "categoryList": "$.categories[*]",
+        "categoryTitle": "$.title",
+        "categoryUrl": "$.url",
+        "categoryStyle": "$.style",
+        "categoryChildren": "$.children[*]"
+      }
+    },
+    "mockResponse": {
+      "section": "Rank Page",
+      "next": "https://explore.example.invalid/rank?page=2",
+      "style": "grid",
+      "items": [
+        {
+          "title": "Explore Book",
+          "url": "https://explore.example.invalid/book/1",
+          "kind": "Rank",
+          "cover": "https://explore.example.invalid/cover.jpg",
+          "intro": "Explore   intro",
+          "itemStyle": "cover"
+        }
+      ],
+      "tabs": [
+        {
+          "title": "Hot",
+          "url": "hot",
+          "style": "chips",
+          "categories": [
+            {
+              "title": "Male",
+              "url": "hot-male",
+              "style": "pill",
+              "children": [
+                {
+                  "title": "Fantasy",
+                  "url": "hot-male-fantasy",
+                  "style": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "title": "All",
+          "url": "all",
+          "style": "segmented",
+          "children": [
+            {
+              "title": "Finished",
+              "url": "all-finished"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "androidExpected": {
+    "items": [
+      {
+        "title": "Explore Book",
+        "url": "https://explore.example.invalid/book/1",
+        "kind": "Rank",
+        "coverURL": "https://explore.example.invalid/cover.jpg",
+        "intro": "Explore intro",
+        "sectionTitle": "Rank Page",
+        "style": "cover"
+      }
+    ],
+    "sectionTitle": "Rank Page",
+    "nextPageURL": "https://explore.example.invalid/rank?page=2",
+    "style": "grid",
+    "tabs": [
+      {
+        "title": "Hot",
+        "url": "hot",
+        "style": "chips",
+        "categories": [
+          {
+            "title": "Male",
+            "url": "hot-male",
+            "style": "pill",
+            "children": [
+              {
+                "title": "Fantasy",
+                "url": "hot-male-fantasy",
+                "style": "text",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "title": "All",
+        "url": "all",
+        "style": "segmented",
+        "children": [
+          {
+            "title": "Finished",
+            "url": "all-finished",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

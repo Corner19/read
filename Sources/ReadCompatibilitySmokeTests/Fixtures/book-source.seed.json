@@ -1,0 +1,26 @@
+{
+  "bookSourceName": "Synthetic Source",
+  "bookSourceUrl": "https://example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "searchUrl": "https://example.invalid/search?q={{key}}",
+  "ruleSearch": {
+    "bookList": "$.items[*]",
+    "name": "$.title",
+    "author": "$.author"
+  },
+  "ruleBookInfo": {
+    "intro": "$.intro"
+  },
+  "ruleToc": {
+    "chapterList": "$.chapters[*]",
+    "chapterName": "$.title"
+  },
+  "ruleContent": {
+    "content": "$.content"
+  },
+  "unknownCompatibilityField": {
+    "mustPreserve": true
+  }
+}
+

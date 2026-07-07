@@ -1,0 +1,170 @@
+{
+  "kind": "source",
+  "input": {
+    "rule": {
+      "rule": "$.missing||$.title##\\s+## &&{{suffix}}",
+      "json": {
+        "title": "Rule   Synthetic"
+      },
+      "variables": {
+        "suffix": "tail"
+      },
+      "successDebugRule": "$.title",
+      "failureDebugRule": "js:java.ajax('https://network.example.invalid')"
+    },
+    "network": {
+      "keyword": "synthetic",
+      "cookieSources": [
+        {
+          "bookSourceName": "Cookie Source A",
+          "bookSourceUrl": "https://cookie-a.example.invalid/source",
+          "enabled": true,
+          "searchUrl": "https://cookie-a.example.invalid/search?q={keyword}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title"
+          }
+        },
+        {
+          "bookSourceName": "Cookie Source B",
+          "bookSourceUrl": "https://cookie-b.example.invalid/source",
+          "enabled": true,
+          "searchUrl": "https://cookie-b.example.invalid/search?q={keyword}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title"
+          }
+        }
+      ],
+      "urlSession": {
+        "method": "POST",
+        "url": "https://network.example.invalid/post",
+        "headers": {
+          "X-Test": "compat"
+        },
+        "body": "café",
+        "charset": "iso-8859-1",
+        "statusCode": 201,
+        "responseText": "{\"ok\":\"café\"}"
+      }
+    }
+  },
+  "androidExpected": {
+    "rule": {
+      "ast": {
+        "raw": "$.missing||$.title##\\s+## &&tail",
+        "roundTripPreserved": true,
+        "fallbackCount": 2,
+        "parserKinds": [
+          "jsonPath",
+          "jsonPath",
+          "defaultRule"
+        ],
+        "firstFallbackFirstKind": "jsonPath",
+        "secondFallbackAtomCount": 2,
+        "firstFilterPattern": "\\s+",
+        "firstFilterReplacement": " ",
+        "templateAtomRaw": "tail"
+      },
+      "evaluation": {
+        "values": [
+          "Rule Synthetictail"
+        ]
+      },
+      "debug": {
+        "success": {
+          "values": [
+            "Rule   Synthetic"
+          ],
+          "message": "success",
+          "parserKinds": [
+            "jsonPath"
+          ],
+          "outputCount": 1,
+          "hasError": false
+        },
+        "failure": {
+          "values": [],
+          "message": "error",
+          "parserKinds": [
+            "javascript"
+          ],
+          "outputCount": 0,
+          "hasError": true
+        }
+      }
+    },
+    "network": {
+      "sourceCookies": {
+        "capturedRequestCount": 4,
+        "credentialHeaderFlags": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "storedSourceIDs": [
+          "https://cookie-a.example.invalid/source",
+          "https://cookie-b.example.invalid/source"
+        ],
+        "storedNameCounts": [
+          1,
+          1
+        ]
+      },
+      "urlSession": {
+        "request": {
+          "method": "POST",
+          "header": "compat",
+          "bodyBytes": [
+            99,
+            97,
+            102,
+            37,
+            69,
+            57
+          ]
+        },
+        "response": {
+          "statusCode": 201,
+          "charset": "iso-8859-1",
+          "normalizedString": "{\"ok\":\"café\"}"
+        }
+      },
+      "failureTaxonomy": {
+        "direct": [
+          {
+            "kind": "httpStatus",
+            "statusCode": 503
+          },
+          {
+            "kind": "decoding",
+            "statusCode": null
+          },
+          {
+            "kind": "emptyContent",
+            "statusCode": null
+          },
+          {
+            "kind": "transport",
+            "statusCode": null
+          },
+          {
+            "kind": "unsupportedRuleSyntax",
+            "statusCode": null
+          },
+          {
+            "kind": "missingRule",
+            "statusCode": null
+          }
+        ],
+        "coordinator": {
+          "failureCount": 1,
+          "kinds": [
+            "transport"
+          ]
+        }
+      }
+    }
+  }
+}

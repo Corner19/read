@@ -1,0 +1,51 @@
+{
+  "input": {
+    "keyword": "synthetic",
+    "source": {
+      "bookSourceName": "Synthetic Source",
+      "bookSourceUrl": "https://example.invalid/source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "searchUrl": "https://example.invalid/search?q={{key}}",
+      "ruleSearch": {
+        "bookList": "$.items[*]",
+        "name": "$.title",
+        "author": "$.author",
+        "kind": "$.kind",
+        "coverUrl": "$.cover",
+        "intro": "$.intro",
+        "wordCount": "$.words",
+        "lastChapter": "$.latest",
+        "bookUrl": "$.url"
+      }
+    },
+    "mockResponse": {
+      "items": [
+        {
+          "title": "Synthetic Book",
+          "author": "Fixture Author",
+          "kind": "Novel",
+          "cover": "https://example.invalid/covers/synthetic.jpg",
+          "intro": "Synthetic intro",
+          "words": "120K",
+          "latest": "Chapter 12",
+          "url": "https://example.invalid/book/synthetic"
+        }
+      ]
+    }
+  },
+  "androidExpected": {
+    "results": [
+      {
+        "name": "Synthetic Book",
+        "author": "Fixture Author",
+        "kind": "Novel",
+        "coverURL": "https://example.invalid/covers/synthetic.jpg",
+        "intro": "Synthetic intro",
+        "wordCount": "120K",
+        "latestChapterTitle": "Chapter 12",
+        "bookURL": "https://example.invalid/book/synthetic"
+      }
+    ]
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "kind": "reader",
+  "input": {
+    "sourceFeed": {
+      "sources": [
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "sourceGroup": "News",
+          "kind": "rss",
+          "enabled": true,
+          "unknownCompatibilityField": "preserve-rss"
+        },
+        {
+          "id": "atom.feed",
+          "title": "Synthetic Atom Feed",
+          "feedUrl": "https://subscription.example.invalid/atom.xml",
+          "group": "News",
+          "kind": "atom",
+          "isEnabled": true,
+          "unknownCompatibilityField": "preserve-atom"
+        },
+        {
+          "id": "json.feed",
+          "sourceName": "Synthetic JSON Feed",
+          "sourceUrl": "https://subscription.example.invalid/feed.json",
+          "groupName": "JSON",
+          "sourceType": "json",
+          "enable": false,
+          "unknownCompatibilityField": "preserve-json"
+        }
+      ],
+      "feeds": {
+        "rss": "<rss><channel><title>Synthetic Channel</title><item><title>First Item</title><link>https://subscription.example.invalid/1</link><description>First summary</description><pubDate>2026-07-03</pubDate></item><item><title>Second Item</title><link>https://subscription.example.invalid/2</link><description>Second summary</description><pubDate>2026-07-04</pubDate></item></channel></rss>",
+        "atom": "<feed><title>Atom Channel</title><entry><title>Atom Item</title><link href=\"https://subscription.example.invalid/a\"/><summary>Atom summary</summary><updated>2026-07-04</updated></entry></feed>",
+        "json": "{\"title\":\"JSON Channel\",\"items\":[{\"title\":\"JSON Item\",\"url\":\"https://subscription.example.invalid/j\",\"summary\":\"JSON summary\",\"publishedAt\":\"2026-07-05\"}]}"
+      }
+    },
+    "androidBackup": {
+      "rssSources": [
+        {
+          "id": "android.rss",
+          "name": "Android RSS Feed",
+          "url": "https://subscription.example.invalid/android/rss.xml",
+          "kind": "rss",
+          "enabled": true,
+          "unknownCompatibilityField": "preserve-android-rss"
+        }
+      ],
+      "sourceSub": [
+        {
+          "id": "rule.sub",
+          "name": "Rule Subscription",
+          "url": "https://subscription.example.invalid/rule-sub.json",
+          "type": 2,
+          "customOrder": 5,
+          "autoUpdate": true,
+          "sourceUrl": "https://subscription.example.invalid/source",
+          "unknownCompatibilityField": "preserve-rule-sub"
+        }
+      ],
+      "rssStar": [
+        {
+          "origin": "android.rss",
+          "title": "Starred Article",
+          "link": "https://subscription.example.invalid/android/star",
+          "group": "Favorites",
+          "starTime": "2026-07-04T08:00:00Z",
+          "pubDate": "2026-07-03",
+          "type": 1,
+          "durPos": 12,
+          "unknownCompatibilityField": "preserve-rss-star"
+        }
+      ]
+    },
+    "opml": {
+      "exportTitle": "Synthetic Export",
+      "document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><opml version=\"2.0\"><head><title>Synthetic OPML</title></head><body><outline text=\"News\"><outline text=\"RSS &amp; One\" title=\"RSS &amp; One\" type=\"rss\" xmlUrl=\"https://subscription.example.invalid/rss.xml\" htmlUrl=\"https://subscription.example.invalid/rss\"/><outline text=\"Atom Two\" type=\"atom\" xmlUrl=\"https://subscription.example.invalid/atom.xml\"/></outline><outline text=\"JSON Three\" type=\"json\" xmlUrl=\"https://subscription.example.invalid/feed.json\" category=\"JSON\"/></body></opml>"
+    },
+    "management": {
+      "sources": [
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "sourceGroup": "News",
+          "kind": "rss",
+          "enabled": true,
+          "unknownCompatibilityField": "preserve-rss"
+        },
+        {
+          "id": "atom.feed",
+          "title": "Synthetic Atom Feed",
+          "feedUrl": "https://subscription.example.invalid/atom.xml",
+          "group": "News",
+          "kind": "atom",
+          "isEnabled": true,
+          "unknownCompatibilityField": "preserve-atom"
+        },
+        {
+          "id": "json.feed",
+          "sourceName": "Synthetic JSON Feed",
+          "sourceUrl": "https://subscription.example.invalid/feed.json",
+          "groupName": "JSON",
+          "sourceType": "json",
+          "enable": false,
+          "unknownCompatibilityField": "preserve-json"
+        }
+      ],
+      "seedItems": {
+        "sourceID": "rss.feed",
+        "fetchedAt": "2026-07-03T10:00:00Z",
+        "items": [
+          {
+            "title": "RSS Item One",
+            "url": "https://subscription.example.invalid/rss/item-1",
+            "summary": "First synthetic item",
+            "publishedAt": "2026-07-03"
+          },
+          {
+            "title": "RSS Item Two",
+            "url": "https://subscription.example.invalid/rss/item-2",
+            "summary": "Second synthetic item",
+            "publishedAt": "2026-07-04"
+          }
+        ]
+      },
+      "itemSearchText": "Item Two",
+      "markReadItemID": "rss.feed::https://subscription.example.invalid/rss/item-1",
+      "readAt": "2026-07-03T10:01:00Z",
+      "unreadAt": "2026-07-03T10:02:00Z",
+      "deleteItemIDs": ["rss.feed::https://subscription.example.invalid/rss/item-2"],
+      "sourceSearchText": "Atom",
+      "enableSourceID": "json.feed",
+      "disableSourceID": "atom.feed",
+      "edit": {
+        "id": "rss.feed",
+        "name": "Synthetic RSS Feed Edited",
+        "url": "https://subscription.example.invalid/rss-edited.xml",
+        "group": "Edited",
+        "kind": "atom",
+        "enabled": true
+      },
+      "previews": {
+        "rss": "<rss><channel><title>RSS Preview</title><item><title>RSS Preview Item</title><link>https://subscription.example.invalid/rss/preview</link></item></channel></rss>",
+        "atom": "<feed><title>Atom Preview</title><entry><title>Atom Preview Item</title><link href=\"https://subscription.example.invalid/atom/preview\"/></entry></feed>",
+        "json": "{\"title\":\"JSON Preview\",\"items\":[{\"title\":\"JSON Preview Item\",\"url\":\"https://subscription.example.invalid/json/preview\"}]}"
+      },
+      "conflicts": [
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed Edited",
+          "url": "https://subscription.example.invalid/conflict.xml",
+          "kind": "rss",
+          "enabled": true
+        },
+        {
+          "id": "new.feed",
+          "name": "New Synthetic Feed",
+          "url": "https://subscription.example.invalid/new.xml",
+          "kind": "rss",
+          "enabled": true
+        }
+      ],
+      "deleteSourceIDs": ["atom.feed"],
+      "singleDocument": {
+        "id": "single.feed",
+        "name": "Single Synthetic Feed",
+        "url": "https://subscription.example.invalid/single.xml",
+        "kind": "rss",
+        "enabled": true
+      }
+    },
+    "refresh": {
+      "sources": [
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "kind": "rss",
+          "enabled": true
+        },
+        {
+          "id": "json.feed",
+          "name": "Synthetic JSON Feed",
+          "url": "https://subscription.example.invalid/feed.json",
+          "kind": "json",
+          "enabled": true
+        },
+        {
+          "id": "disabled.feed",
+          "name": "Disabled Synthetic Feed",
+          "url": "https://subscription.example.invalid/disabled.xml",
+          "kind": "rss",
+          "enabled": false
+        }
+      ],
+      "enqueue": [
+        {
+          "sourceID": "rss.feed",
+          "priority": 1,
+          "enqueuedAt": "2026-07-03T09:00:00Z"
+        },
+        {
+          "sourceID": "json.feed",
+          "priority": 10,
+          "enqueuedAt": "2026-07-03T09:05:00Z"
+        }
+      ],
+      "queueStartedAt": "2026-07-03T10:00:00Z",
+      "queueFinishedAt": "2026-07-03T10:00:05Z",
+      "rssSourceID": "rss.feed",
+      "rssV1FetchedAt": "2026-07-03T10:01:00Z",
+      "rssV2FetchedAt": "2026-07-03T10:03:00Z",
+      "markReadItemID": "rss.feed::https://subscription.example.invalid/rss/1",
+      "readAt": "2026-07-03T10:02:00Z",
+      "disabledSourceID": "disabled.feed",
+      "disabledFetchedAt": "2026-07-03T10:04:00Z",
+      "responses": {
+        "json.feed": "{\"title\":\"Synthetic JSON Feed\",\"items\":[{\"title\":\"JSON Item\",\"url\":\"https://subscription.example.invalid/json/1\",\"summary\":\"Synthetic JSON summary\"}]}",
+        "rssV1": "<rss><channel><title>Synthetic RSS Feed</title><item><title>RSS One</title><link>https://subscription.example.invalid/rss/1</link><description>First summary</description><pubDate>2026-07-03</pubDate></item><item><title>RSS Two</title><link>https://subscription.example.invalid/rss/2</link><description>Second summary</description><pubDate>2026-07-04</pubDate></item></channel></rss>",
+        "rssV2": "<rss><channel><title>Synthetic RSS Feed Updated</title><item><title>RSS One Updated</title><link>https://subscription.example.invalid/rss/1</link><description>First summary updated</description><pubDate>2026-07-05</pubDate></item><item><title>RSS Three</title><link>https://subscription.example.invalid/rss/3</link><description>Third summary</description><pubDate>2026-07-05</pubDate></item></channel></rss>"
+      }
+    }
+  },
+  "androidExpected": {
+    "sourceFeed": {
+      "storedSources": [
+        {
+          "id": "atom.feed",
+          "name": "Synthetic Atom Feed",
+          "url": "https://subscription.example.invalid/atom.xml",
+          "group": "News",
+          "kind": "atom",
+          "isEnabled": true,
+          "unknownCompatibilityField": "preserve-atom",
+          "opmlHtmlURL": null
+        },
+        {
+          "id": "json.feed",
+          "name": "Synthetic JSON Feed",
+          "url": "https://subscription.example.invalid/feed.json",
+          "group": "JSON",
+          "kind": "json",
+          "isEnabled": false,
+          "unknownCompatibilityField": "preserve-json",
+          "opmlHtmlURL": null
+        },
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "group": "News",
+          "kind": "rss",
+          "isEnabled": true,
+          "unknownCompatibilityField": "preserve-rss",
+          "opmlHtmlURL": null
+        }
+      ],
+      "enabledIDs": ["atom.feed", "rss.feed"],
+      "rss": {
+        "title": "Synthetic Channel",
+        "items": [
+          {
+            "title": "First Item",
+            "url": "https://subscription.example.invalid/1",
+            "summary": "First summary",
+            "publishedAt": "2026-07-03"
+          },
+          {
+            "title": "Second Item",
+            "url": "https://subscription.example.invalid/2",
+            "summary": "Second summary",
+            "publishedAt": "2026-07-04"
+          }
+        ]
+      },
+      "atom": {
+        "title": "Atom Channel",
+        "items": [
+          {
+            "title": "Atom Item",
+            "url": "https://subscription.example.invalid/a",
+            "summary": "Atom summary",
+            "publishedAt": "2026-07-04"
+          }
+        ]
+      },
+      "json": {
+        "title": "JSON Channel",
+        "items": [
+          {
+            "title": "JSON Item",
+            "url": "https://subscription.example.invalid/j",
+            "summary": "JSON summary",
+            "publishedAt": "2026-07-05"
+          }
+        ]
+      }
+    },
+    "androidBackup": {
+      "snapshot": {
+        "subscriptionSourceCount": 1,
+        "ruleSubscriptionCount": 1,
+        "rssStarCount": 1
+      },
+      "report": {
+        "importedSubscriptionSourceCount": 1,
+        "importedRuleSubscriptionCount": 1,
+        "importedRssStarCount": 1
+      },
+      "importedSources": [
+        {
+          "id": "android.rss",
+          "name": "Android RSS Feed",
+          "url": "https://subscription.example.invalid/android/rss.xml",
+          "group": null,
+          "kind": "rss",
+          "isEnabled": true,
+          "unknownCompatibilityField": "preserve-android-rss",
+          "opmlHtmlURL": null
+        }
+      ],
+      "ruleSubscriptions": [
+        {
+          "id": "rule.sub",
+          "name": "Rule Subscription",
+          "url": "https://subscription.example.invalid/rule-sub.json",
+          "ruleType": 2,
+          "customOrder": 5,
+          "autoUpdate": true,
+          "sourceURL": "https://subscription.example.invalid/source",
+          "unknownCompatibilityField": "preserve-rule-sub"
+        }
+      ],
+      "rssStars": [
+        {
+          "id": "android.rss::https://subscription.example.invalid/android/star",
+          "origin": "android.rss",
+          "title": "Starred Article",
+          "link": "https://subscription.example.invalid/android/star",
+          "group": "Favorites",
+          "starTime": "2026-07-04T08:00:00Z",
+          "pubDate": "2026-07-03",
+          "type": 1,
+          "durPos": 12,
+          "unknownCompatibilityField": "preserve-rss-star"
+        }
+      ]
+    },
+    "opml": {
+      "importedSources": [
+        {
+          "id": "https://subscription.example.invalid/rss.xml",
+          "name": "RSS & One",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "group": "News",
+          "kind": "rss",
+          "isEnabled": true,
+          "unknownCompatibilityField": null,
+          "opmlHtmlURL": "https://subscription.example.invalid/rss"
+        },
+        {
+          "id": "https://subscription.example.invalid/atom.xml",
+          "name": "Atom Two",
+          "url": "https://subscription.example.invalid/atom.xml",
+          "group": "News",
+          "kind": "atom",
+          "isEnabled": true,
+          "unknownCompatibilityField": null,
+          "opmlHtmlURL": null
+        },
+        {
+          "id": "https://subscription.example.invalid/feed.json",
+          "name": "JSON Three",
+          "url": "https://subscription.example.invalid/feed.json",
+          "group": "JSON",
+          "kind": "json",
+          "isEnabled": true,
+          "unknownCompatibilityField": null,
+          "opmlHtmlURL": null
+        }
+      ],
+      "reimportedURLs": [
+        "https://subscription.example.invalid/rss.xml",
+        "https://subscription.example.invalid/atom.xml",
+        "https://subscription.example.invalid/feed.json"
+      ],
+      "viewModel": {
+        "importedCount": 3,
+        "sourceIDs": [
+          "https://subscription.example.invalid/atom.xml",
+          "https://subscription.example.invalid/feed.json",
+          "https://subscription.example.invalid/rss.xml"
+        ],
+        "documentSourceCount": 3
+      }
+    },
+    "management": {
+      "importedCount": 3,
+      "initialSources": [
+        {
+          "id": "atom.feed",
+          "name": "Synthetic Atom Feed",
+          "url": "https://subscription.example.invalid/atom.xml",
+          "group": "News",
+          "kind": "atom",
+          "isEnabled": true
+        },
+        {
+          "id": "json.feed",
+          "name": "Synthetic JSON Feed",
+          "url": "https://subscription.example.invalid/feed.json",
+          "group": "JSON",
+          "kind": "json",
+          "isEnabled": false
+        },
+        {
+          "id": "rss.feed",
+          "name": "Synthetic RSS Feed",
+          "url": "https://subscription.example.invalid/rss.xml",
+          "group": "News",
+          "kind": "rss",
+          "isEnabled": true
+        }
+      ],
+      "groupSummaries": [
+        {
+          "name": "JSON",
+          "totalCount": 1,
+          "enabledCount": 0
+        },
+        {
+          "name": "News",
+          "totalCount": 2,
+          "enabledCount": 2
+        }
+      ],
+      "initialItems": [
+        {
+          "id": "rss.feed::https://subscription.example.invalid/rss/item-2",
+          "sourceID": "rss.feed",
+          "title": "RSS Item Two",
+          "url": "https://subscription.example.invalid/rss/item-2",
+          "summary": "Second synthetic item",
+          "publishedAt": "2026-07-04",
+          "fetchedAt": "2026-07-03T10:00:00Z",
+          "isRead": false
+        },
+        {
+          "id": "rss.feed::https://subscription.example.invalid/rss/item-1",
+          "sourceID": "rss.feed",
+          "title": "RSS Item One",
+          "url": "https://subscription.example.invalid/rss/item-1",
+          "summary": "First synthetic item",
+          "publishedAt": "2026-07-03",
+          "fetchedAt": "2026-07-03T10:00:00Z",
+          "isRead": false
+        }
+      ],
+      "initialUnreadCount": 2,
+      "filteredItemIDs": ["rss.feed::https://subscription.example.invalid/rss/item-2"],
+      "unreadBeforeReadIDs": [
+        "rss.feed::https://subscription.example.invalid/rss/item-2",
+        "rss.feed::https://subscription.example.invalid/rss/item-1"
+      ],
+      "unreadAfterReadIDs": ["rss.feed::https://subscription.example.invalid/rss/item-2"],
+      "unreadAfterUnreadCount": 2,
+      "deletedItemCount": 1,
+      "remainingItemIDs": ["rss.feed::https://subscription.example.invalid/rss/item-1"],
+      "filteredSourceIDs": ["atom.feed"],
+      "enabledIDs": ["atom.feed", "json.feed", "rss.feed"],
+      "enabledAfterDisableIDs": ["json.feed", "rss.feed"],
+      "editedSource": {
+        "id": "rss.feed",
+        "name": "Synthetic RSS Feed Edited",
+        "url": "https://subscription.example.invalid/rss-edited.xml",
+        "group": "Edited",
+        "kind": "atom",
+        "isEnabled": true,
+        "unknownCompatibilityField": "preserve-rss",
+        "opmlHtmlURL": null
+      },
+      "previews": {
+        "rss": {
+          "sourceID": null,
+          "kind": "rss",
+          "title": "RSS Preview",
+          "items": [
+            {
+              "title": "RSS Preview Item",
+              "url": "https://subscription.example.invalid/rss/preview",
+              "summary": null,
+              "publishedAt": null
+            }
+          ]
+        },
+        "atom": {
+          "sourceID": "rss.feed",
+          "kind": "atom",
+          "title": "Atom Preview",
+          "items": [
+            {
+              "title": "Atom Preview Item",
+              "url": "https://subscription.example.invalid/atom/preview",
+              "summary": null,
+              "publishedAt": null
+            }
+          ]
+        },
+        "json": {
+          "sourceID": null,
+          "kind": "json",
+          "title": "JSON Preview",
+          "items": [
+            {
+              "title": "JSON Preview Item",
+              "url": "https://subscription.example.invalid/json/preview",
+              "summary": null,
+              "publishedAt": null
+            }
+          ]
+        }
+      },
+      "conflicts": [
+        {
+          "id": "rss.feed",
+          "incomingName": "Synthetic RSS Feed Edited",
+          "existingName": "Synthetic RSS Feed Edited",
+          "resolution": "overwrite"
+        },
+        {
+          "id": "new.feed",
+          "incomingName": "New Synthetic Feed",
+          "existingName": null,
+          "resolution": "create"
+        }
+      ],
+      "exportedCount": 3,
+      "documentCount": 3,
+      "sourceCountAfterDelete": 2,
+      "sourceCountAfterSingleImport": 3,
+      "hasErrorAfterInvalidDocument": true
+    },
+    "refresh": {
+      "pendingSourceIDs": ["json.feed", "rss.feed"],
+      "queuedResult": {
+        "sourceID": "json.feed",
+        "fetchedCount": 1,
+        "insertedCount": 1,
+        "updatedCount": 0,
+        "itemIDs": ["json.feed::https://subscription.example.invalid/json/1"]
+      },
+      "succeededRefreshSourceIDs": ["json.feed"],
+      "rssV1": {
+        "sourceID": "rss.feed",
+        "fetchedCount": 2,
+        "insertedCount": 2,
+        "updatedCount": 0,
+        "itemIDs": [
+          "rss.feed::https://subscription.example.invalid/rss/1",
+          "rss.feed::https://subscription.example.invalid/rss/2"
+        ]
+      },
+      "rssV2": {
+        "sourceID": "rss.feed",
+        "fetchedCount": 2,
+        "insertedCount": 1,
+        "updatedCount": 1,
+        "itemIDs": [
+          "rss.feed::https://subscription.example.invalid/rss/1",
+          "rss.feed::https://subscription.example.invalid/rss/3"
+        ]
+      },
+      "unreadTotal": 3,
+      "unreadRSSCount": 2,
+      "readRecord": {
+        "id": "rss.feed::https://subscription.example.invalid/rss/1",
+        "sourceID": "rss.feed",
+        "title": "RSS One Updated",
+        "url": "https://subscription.example.invalid/rss/1",
+        "summary": "First summary updated",
+        "publishedAt": "2026-07-05",
+        "fetchedAt": "2026-07-03T10:03:00Z",
+        "isRead": true,
+        "readAt": "2026-07-03T10:02:00Z"
+      },
+      "unreadRSSIDs": [
+        "rss.feed::https://subscription.example.invalid/rss/3",
+        "rss.feed::https://subscription.example.invalid/rss/2"
+      ],
+      "logs": [
+        {
+          "id": "rss.feed:2026-07-03T10:03:00Z",
+          "sourceID": "rss.feed",
+          "status": "succeeded",
+          "itemCount": 2,
+          "newItemCount": 1,
+          "checkedAt": "2026-07-03T10:03:00Z",
+          "message": "Synthetic RSS Feed Updated"
+        },
+        {
+          "id": "rss.feed:2026-07-03T10:01:00Z",
+          "sourceID": "rss.feed",
+          "status": "succeeded",
+          "itemCount": 2,
+          "newItemCount": 2,
+          "checkedAt": "2026-07-03T10:01:00Z",
+          "message": "Synthetic RSS Feed"
+        }
+      ],
+      "disabledError": "disabledSource(\"disabled.feed\")"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "input": {
+    "sourceID": "https://login.example.invalid/source",
+    "loginURL": "https://login.example.invalid/account",
+    "currentURL": "https://login.example.invalid/home",
+    "completionPolicy": {
+      "successURLContains": ["/home"],
+      "failureURLContains": ["/captcha"],
+      "requiredCookieNames": ["session"]
+    },
+    "initialCookieNames": ["sid"],
+    "webCookieNames": ["session"]
+  },
+  "androidExpected": {
+    "completion": {
+      "status": "completed",
+      "reason": "url+cookies"
+    },
+    "initialCookieCount": 1,
+    "mergedCookieNames": ["session", "sid"],
+    "trace": [
+      {
+        "phase": "request",
+        "title": "GET https://login.example.invalid/account",
+        "detail": "request",
+        "headers": {
+          "Cookie": "<redacted>"
+        },
+        "isError": false
+      },
+      {
+        "phase": "response",
+        "title": "HTTP 0",
+        "detail": "response · 0 bytes",
+        "headers": {
+          "Web-Cookie-Count": "1"
+        },
+        "bodyByteCount": 0,
+        "isError": false
+      },
+      {
+        "phase": "parse",
+        "title": "Parse",
+        "detail": "webLogin:completed:url+cookies",
+        "isError": false
+      }
+    ]
+  }
+}

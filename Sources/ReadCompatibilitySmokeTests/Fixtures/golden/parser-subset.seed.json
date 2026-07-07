@@ -1,0 +1,331 @@
+{
+  "kind": "source",
+  "input": {
+    "json": {
+      "items": [
+        {"title": "First Synthetic", "kind": "book", "rank": 1, "enabled": true},
+        {"title": "Second Synthetic", "kind": "comic", "rank": 2, "enabled": false},
+        {"title": "Third Synthetic", "kind": "book", "rank": 3}
+      ],
+      "nested": {
+        "sections": [
+          {
+            "name": "Section One",
+            "books": [
+              {"title": "Deep First Synthetic"}
+            ]
+          },
+          {
+            "name": "Section Two",
+            "books": [
+              {"title": "Deep Second Synthetic"}
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "alpha": {"label": "Dynamic Alpha"},
+        "beta": {"label": "Dynamic Beta"}
+      },
+      "meta-data": {
+        "display.title": "Bracket Synthetic",
+        "quote'value": "Escaped Quote Synthetic"
+      }
+    },
+    "rootArray": [
+      {"title": "Root First"},
+      {"title": "Root Second"}
+    ],
+    "markup": "<html><body><div class=\"title\">CSS Synthetic Book</div><article class=\"title featured\">CSS Tagged Synthetic Book</article><p id=\"intro\">Synthetic intro</p><p id=\"spaced\">  Spaced <b>Synthetic</b>   Title </p><p id=\"entity\">Entity&nbsp;&amp;&nbsp;Title&#33;</p><div id=\"body\"><p>Line <b>One</b></p></div><div id=\"lines\">First<br/>Second<br><span>Third&nbsp;Line</span></div><ul id=\"rank\"><li><a href=\"https://markup.example.invalid/rank/1\">Rank One</a></li><li><a href=\"https://markup.example.invalid/rank/2\">Rank Two</a></li><li><a href=\"https://markup.example.invalid/rank/3\">Rank Three</a></li></ul><div class=\"card featured\"><a class=\"detail primary\" href=\"https://markup.example.invalid/book/3\">Nested Detail</a><span class=\"title main\">Nested Title</span></div><a class=\"detail\" href=\"https://markup.example.invalid/book/1\">Detail</a><a class=\"detail featured\" data-role=\"primary\" href=\"https://markup.example.invalid/book/2\">Primary</a><a class=\"entity\" href=\"https://markup.example.invalid/entity?a=1&amp;b=2\">Entity Link</a><section data-kind=\"summary\">Attribute selector text</section></body></html>"
+  },
+  "androidExpected": {
+    "rules": [
+      {
+        "root": "json",
+        "rule": "$.items[*].title",
+        "values": ["First Synthetic", "Second Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[1].title",
+        "values": ["Second Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[-1].title",
+        "values": ["Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[0:2].title",
+        "values": ["First Synthetic", "Second Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[-2:].title",
+        "values": ["Second Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[0,2].title",
+        "values": ["First Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[?(@.kind=='book')].title",
+        "values": ["First Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[?(@['kind']!='comic')].title",
+        "values": ["First Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[?(@.rank>=2)].title",
+        "values": ["Second Synthetic", "Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.items[?(@.enabled)].title",
+        "values": ["First Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "@Json:$.items[0].title",
+        "values": ["First Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$['items'][2]['title']",
+        "values": ["Third Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$[\"meta-data\"]['display.title']",
+        "values": ["Bracket Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$..title",
+        "values": [
+          "First Synthetic",
+          "Second Synthetic",
+          "Third Synthetic",
+          "Deep First Synthetic",
+          "Deep Second Synthetic"
+        ]
+      },
+      {
+        "root": "json",
+        "rule": "$..books[0].title",
+        "values": ["Deep First Synthetic", "Deep Second Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$['meta-data']['quote\\'value']",
+        "values": ["Escaped Quote Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$['meta-data']['display.title','quote\\'value']",
+        "values": ["Bracket Synthetic", "Escaped Quote Synthetic"]
+      },
+      {
+        "root": "json",
+        "rule": "$.nested['sections'][1].name",
+        "values": ["Section Two"]
+      },
+      {
+        "root": "json",
+        "rule": "$.dynamic.*.label",
+        "values": ["Dynamic Alpha", "Dynamic Beta"]
+      },
+      {
+        "root": "json",
+        "rule": "$.dynamic[*].label",
+        "values": ["Dynamic Alpha", "Dynamic Beta"]
+      },
+      {
+        "root": "json",
+        "rule": "@@$.items[0].title",
+        "values": ["$.items[0].title"]
+      },
+      {
+        "root": "json",
+        "rule": "@@@Json:$.items[0].title",
+        "values": ["@Json:$.items[0].title"]
+      },
+      {
+        "root": "rootArray",
+        "rule": "$[0].title",
+        "values": ["Root First"]
+      },
+      {
+        "root": "rootArray",
+        "rule": "@JSON:$[1].title",
+        "values": ["Root Second"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:article.title",
+        "values": ["CSS Tagged Synthetic Book"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:article.title.featured",
+        "values": ["CSS Tagged Synthetic Book"]
+      },
+      {
+        "root": "markup",
+        "rule": "@CSS:div.title",
+        "values": ["CSS Synthetic Book"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:p#intro",
+        "values": ["Synthetic intro"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:p#entity",
+        "values": ["Entity & Title!"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:#body@text",
+        "values": ["Line One"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:#lines@text",
+        "values": ["First\nSecond\nThird Line"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:ul#rank li:first",
+        "values": ["Rank One"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:ul#rank li:eq(1)",
+        "values": ["Rank Two"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:ul#rank li:contains('Rank Two')",
+        "values": ["Rank Two"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:ul#rank li:last a@href",
+        "values": ["https://markup.example.invalid/rank/3"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:a:contains('Rank Three')@href",
+        "values": ["https://markup.example.invalid/rank/3"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:a.detail:not(.featured)@href",
+        "values": ["https://markup.example.invalid/book/3", "https://markup.example.invalid/book/1"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:#body@html",
+        "values": ["<p>Line <b>One</b></p>"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:#body@outerHtml",
+        "values": ["<div id=\"body\"><p>Line <b>One</b></p></div>"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:a[data-role='primary']@href",
+        "values": ["https://markup.example.invalid/book/2"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:div.card a.detail.primary@href",
+        "values": ["https://markup.example.invalid/book/3"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:div.card > span.title.main",
+        "values": ["Nested Title"]
+      },
+      {
+        "root": "markup",
+        "rule": "@css:a.entity@href",
+        "values": ["https://markup.example.invalid/entity?a=1&b=2"]
+      },
+      {
+        "root": "markup",
+        "rule": "//div[@id='body']/@html",
+        "values": ["<p>Line <b>One</b></p>"]
+      },
+      {
+        "root": "markup",
+        "rule": "//div[@id='body']/@outerHtml",
+        "values": ["<div id=\"body\"><p>Line <b>One</b></p></div>"]
+      },
+      {
+        "root": "markup",
+        "rule": "//a[contains(@class,'featured')]/@href",
+        "values": ["https://markup.example.invalid/book/2"]
+      },
+      {
+        "root": "markup",
+        "rule": "//section[@data-kind='summary']",
+        "values": ["Attribute selector text"]
+      },
+      {
+        "root": "markup",
+        "rule": "//a[contains(@data-role,'prim')]/@href",
+        "values": ["https://markup.example.invalid/book/2"]
+      },
+      {
+        "root": "markup",
+        "rule": "//li[contains(text(),'Rank Two')]",
+        "values": ["Rank Two"]
+      },
+      {
+        "root": "markup",
+        "rule": "//a[contains(text(),'Rank Three')]/@href",
+        "values": ["https://markup.example.invalid/rank/3"]
+      },
+      {
+        "root": "markup",
+        "rule": "//section[starts-with(@data-kind,'sum')]",
+        "values": ["Attribute selector text"]
+      },
+      {
+        "root": "markup",
+        "rule": "normalize-space(//p[@id='spaced'])",
+        "values": ["Spaced Synthetic Title"]
+      },
+      {
+        "root": "markup",
+        "rule": "//p[normalize-space()='Spaced Synthetic Title']",
+        "values": ["Spaced Synthetic Title"]
+      },
+      {
+        "root": "markup",
+        "rule": "//p[contains(normalize-space(),'Synthetic Title')]",
+        "values": ["Spaced Synthetic Title"]
+      },
+      {
+        "root": "markup",
+        "rule": "//a[@class='entity']/@href",
+        "values": ["https://markup.example.invalid/entity?a=1&b=2"]
+      },
+      {
+        "root": "markup",
+        "rule": "@XPath://p[@id='intro']",
+        "values": ["Synthetic intro"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "input": {
+    "backupVersion": 1,
+    "bookSources": [
+      {
+        "bookSourceName": "Synthetic Source",
+        "bookSourceUrl": "https://example.invalid/source",
+        "enabled": true,
+        "unknownCompatibilityField": {
+          "mustPreserve": true
+        }
+      },
+      {
+        "bookSourceName": "Synthetic Source Two",
+        "bookSourceUrl": "https://two.example.invalid/source",
+        "enabled": false
+      }
+    ],
+    "ttsEngines": [
+      {
+        "name": "Synthetic TTS",
+        "url": "https://tts.example.invalid/speak",
+        "method": "POST",
+        "unknownCompatibilityField": "preserve-tts"
+      }
+    ],
+    "replaceRules": [
+      {
+        "name": "Remove synthetic marker",
+        "pattern": "[AD]",
+        "replacement": "",
+        "enabled": true
+      },
+      {
+        "name": "Disabled sample",
+        "pattern": "SHOULD_NOT_CHANGE",
+        "replacement": "changed",
+        "enabled": false
+      }
+    ],
+    "searchHistories": [
+      {
+        "keyword": "synthetic backup keyword",
+        "time": 1720007000000
+      }
+    ],
+    "ruleSubscriptions": [
+      {
+        "name": "Synthetic Rule Subscription",
+        "url": "https://subscription.example.invalid/rules.json",
+        "type": 0
+      }
+    ],
+    "rssStars": [
+      {
+        "origin": "https://rss.example.invalid/source",
+        "title": "Synthetic Starred RSS Item",
+        "link": "https://rss.example.invalid/item/1"
+      }
+    ],
+    "serverConfigs": [
+      {
+        "name": "Synthetic Server",
+        "type": "WEBDAV",
+        "config": "{\"url\":\"https://webdav.example.invalid/root\",\"username\":\"synthetic-user\",\"password\":\"\"}"
+      }
+    ],
+    "directLinkUploadRules": [
+      {
+        "uploadUrl": "https://upload.example.invalid/file",
+        "downloadUrlRule": "$.download"
+      }
+    ],
+    "coverRules": [
+      {
+        "enable": true,
+        "searchUrl": "https://cover.example.invalid/search?name={{name}}",
+        "coverRule": "$.cover"
+      }
+    ],
+    "keyboardAssists": [
+      {
+        "type": 0,
+        "key": "Enter",
+        "value": "synthetic assist"
+      }
+    ],
+    "unknownBackupField": {
+      "mustPreserve": true
+    }
+  },
+  "androidExpected": {
+    "roundTrip": {
+      "rawPreserved": true,
+      "unknownTopLevelPreserved": true
+    },
+    "migrationReport": {
+      "importedBookSourceCount": 2,
+      "importedTtsEngineCount": 1,
+      "importedReplaceRuleCount": 2,
+      "importedBookshelfGroupCount": 0,
+      "importedShelfBookCount": 0,
+      "importedReaderAppearanceCount": 0,
+      "importedLocalBookCount": 0,
+      "importedSubscriptionSourceCount": 0,
+      "importedWebDAVConfigCount": 0,
+      "importedSettingsCount": 0,
+      "importedBookmarkCount": 0,
+      "importedReadProgressCount": 0,
+      "importedTextTocRuleCount": 0,
+      "importedDictionaryRuleCount": 0,
+      "importedSearchHistoryCount": 1,
+      "importedRuleSubscriptionCount": 1,
+      "importedRssStarCount": 1,
+      "importedServerConfigCount": 1,
+      "importedDirectLinkUploadRuleCount": 1,
+      "importedCoverRuleCount": 1,
+      "importedAndroidPreferenceFileCount": 0,
+      "importedAndroidPreferenceEntryCount": 0,
+      "importedKeyboardAssistCount": 1,
+      "importedCachedImageCount": 0,
+      "preservedTopLevelKeys": [
+        "backupVersion",
+        "bookSources",
+        "coverRules",
+        "directLinkUploadRules",
+        "keyboardAssists",
+        "replaceRules",
+        "rssStars",
+        "ruleSubscriptions",
+        "searchHistories",
+        "serverConfigs",
+        "ttsEngines",
+        "unknownBackupField"
+      ],
+      "preservedFileNames": [],
+      "blockedReasons": [],
+      "diffEntryCount": 0
+    }
+  }
+}

@@ -1,0 +1,3354 @@
+{
+  "androidGoldenManifestStatus": "Awaiting Android Golden Outputs",
+  "rows": [
+    {
+      "androidFeature": "Book source JSON import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-001",
+      "iosRequirement": "Import Android book source JSON without manual edits",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "book-source-roundtrip.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookSourceEnvelope` round-trip fixture"
+    },
+    {
+      "androidFeature": "Source search/detail/toc/content rules",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-002",
+      "iosRequirement": "Produce normalized results from mock responses",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-search.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "JSONPath search golden fixture + HTML CSS list smoke fixture"
+    },
+    {
+      "androidFeature": "Source JSON file import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-003",
+      "iosRequirement": "Accept Android-compatible single-object, array, BOM-trimmed, common wrapped source JSON files, legacy `ruleSearchUrl` / `ruleFindUrl` source JSON, and `sourceUrls` subscription collections when a fetcher is supplied; recover complete prefix items from a truncated top-level source array, and reject invalid/non-source payloads with readable errors",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "book-source-collection-roundtrip.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookSourceCollection` fixture import/export test"
+    },
+    {
+      "androidFeature": "Book detail normalization",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-004",
+      "iosRequirement": "Normalize title, author, category, cover, intro, latest chapter, update time, source name",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-detail.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Detail golden fixture"
+    },
+    {
+      "androidFeature": "TOC normalization",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-005",
+      "iosRequirement": "Normalize chapter title, URL, and order from synthetic chapter list",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-toc.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TOC golden fixture + HTML XPath list smoke fixture"
+    },
+    {
+      "androidFeature": "Content normalization",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-006",
+      "iosRequirement": "Normalize text, next page URL, and image URLs from synthetic content response",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-content.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Content golden fixture"
+    },
+    {
+      "androidFeature": "Multi-source search aggregation",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-007",
+      "iosRequirement": "Aggregate enabled source search hits and keep failures isolated",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-coordinator.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Search coordinator smoke fixture"
+    },
+    {
+      "androidFeature": "Source disabled flag in search",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-008",
+      "iosRequirement": "Skip disabled sources during coordinated search",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-coordinator.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Search coordinator smoke fixture"
+    },
+    {
+      "androidFeature": "Detail/TOC/content request pipeline",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-009",
+      "iosRequirement": "Build phase requests from source templates and normalize mock responses",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Detail/TOC/content request pipeline smoke fixture"
+    },
+    {
+      "androidFeature": "Source golden output diff runner",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-010",
+      "iosRequirement": "Run search/detail/TOC/content fixtures and report normalized output field diffs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceGoldenOutputRunner` smoke fixture"
+    },
+    {
+      "androidFeature": "Search pipeline options",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-011",
+      "iosRequirement": "Filter source groups, skip disabled sources, deduplicate results, and sort by source priority or title",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-coordinator.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSearchCoordinator options` smoke fixture"
+    },
+    {
+      "androidFeature": "Explore/discover pipeline",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-012",
+      "iosRequirement": "Build explore requests and normalize discover item title, URL, kind, cover, and intro",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-explore.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source explore pipeline` smoke fixture + HTML CSS list smoke fixture"
+    },
+    {
+      "androidFeature": "Reading load pipeline",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-013",
+      "iosRequirement": "Load book info, TOC, selected chapter, and chapter content through one pipeline call",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source reading load pipeline` smoke fixture"
+    },
+    {
+      "androidFeature": "Image chapter output",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-014",
+      "iosRequirement": "Classify text/image/mixed/empty content and expose ordered image chapter pages",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source image chapter output` smoke fixture"
+    },
+    {
+      "androidFeature": "Multi-page chapter content merge",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-015",
+      "iosRequirement": "Follow synthetic `nextPageURL` values, merge text/images, preserve unresolved next URL when page limit stops fetching, and prevent loops",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source multi-page content merge` smoke fixture"
+    },
+    {
+      "androidFeature": "Multi-page TOC merge and reverse order",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-016",
+      "iosRequirement": "Follow synthetic TOC next-page URLs, merge chapter pages, reindex chapter order, and optionally reverse merged order",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source multi-page TOC merge` smoke fixture"
+    },
+    {
+      "androidFeature": "Classified source failures and empty content guard",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-017",
+      "iosRequirement": "Classify HTTP, decoding, missing-rule, unsupported-rule, unknown, and empty-content failures for source pipeline diagnostics",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourcePipeline error trace` smoke fixture"
+    },
+    {
+      "androidFeature": "Duplicate source keep-both import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-018",
+      "iosRequirement": "Keep duplicate Android book sources by assigning storage-only IDs while preserving raw source JSON and exportable source URLs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-pipeline-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportRouter core assets` keep-both smoke fixture"
+    },
+    {
+      "androidFeature": "Discover pagination and section headers",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-019",
+      "iosRequirement": "Normalize discover page section titles, follow next-page URLs, merge items across pages, and preserve unresolved next URL when page limit stops fetching",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-explore.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source explore pipeline` pagination smoke fixture"
+    },
+    {
+      "androidFeature": "Discover tabs, nested categories, and style metadata",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SRC-020",
+      "iosRequirement": "Normalize multi-tab discover catalogs, root and tab-scoped nested category trees, and page/tab/category/item style hints from synthetic responses",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-explore.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Source explore pipeline` catalog smoke fixture"
+    },
+    {
+      "androidFeature": "Source switch candidate ranking",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-001",
+      "iosRequirement": "Rank alternate source candidates by Android-style per-book score, cumulative source score, book title, author, chapter match, word count, and source priority",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchMatcher` smoke fixture"
+    },
+    {
+      "androidFeature": "Chapter matching for source switch",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-002",
+      "iosRequirement": "Match exact, numeric-near, contains, and fallback-first chapter titles",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchMatcher` smoke fixture"
+    },
+    {
+      "androidFeature": "Chinese numeral chapter matching",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-003",
+      "iosRequirement": "Match Chinese, traditional, financial, and full-width numeric chapter labels to Arabic-numbered TOC entries during source switch ranking",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchMatcher` Chinese chapter number smoke fixture"
+    },
+    {
+      "androidFeature": "Volume-aware chapter matching",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-004",
+      "iosRequirement": "Prefer matching volume and chapter numbers during source switch while falling back to no-volume candidates when needed",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchMatcher` volume-aware smoke fixture"
+    },
+    {
+      "androidFeature": "Source switch history and rollback",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-005",
+      "iosRequirement": "Persist source switch before/after pointers, update the bookshelf source, replace stale target-source TOC rows, and restore the previous source/book URL through a rollback plan",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchMatcher` history/rollback smoke fixture"
+    },
+    {
+      "androidFeature": "Automatic source switch candidate collection",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-006",
+      "iosRequirement": "Search alternate sources, read search result book URLs, load detail and multi-page TOC, classify candidate failures, and rank confirmable switch candidates",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchCoordinator` automatic candidate smoke fixture"
+    },
+    {
+      "androidFeature": "Source switch confirmation UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-007",
+      "iosRequirement": "Select a ranked candidate, show skipped candidate failures, confirm the source switch, update the bookshelf source/book URL, and rollback from the confirmation surface",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceSwitchConfirmationViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Single-chapter source replacement",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-008",
+      "iosRequirement": "Provide a reader entry for loading a selected chapter from an alternate source, cache the replacement content, preserve target TOC metadata, and leave the bookshelf source/book URL unchanged",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ChapterSourceReplacementResolver` and `TextReaderViewModel` smoke fixtures"
+    },
+    {
+      "androidFeature": "Reader auto source switch fallback",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-009",
+      "iosRequirement": "When a bookshelf book cannot load readable content from its current source, honor Android `autoChangeSource`, search/rank alternates, validate target chapter content before switching, record switch history, cache the readable chapter, migrate progress, append source trace rows, and keep restore-source rollback available",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfAutoSourceSwitchResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf batch source switch",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SWITCH-010",
+      "iosRequirement": "Switch selected bookshelf books to one target source by skipping local/current-source books, precise-searching by title/author, loading detail and TOC, recording normal source-switch history, migrating progress, tracing success/failure rows, exposing bookshelf management source-picker and batch restore-source actions, and preserving restore-source rollback",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-switch.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfBatchSourceSwitchResolver` and `BookshelfManagementViewModel` smoke fixtures"
+    },
+    {
+      "androidFeature": "Rule tokenizer/AST",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-001",
+      "iosRequirement": "Identify parser kind and route rules to parser adapters",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`RuleExpression` smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "JSONPath rule subset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-002",
+      "iosRequirement": "Resolve `$.field` and `$.items[*]` against synthetic JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`JSONPathEvaluator` smoke fixture"
+    },
+    {
+      "androidFeature": "Rule fallback operator",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-003",
+      "iosRequirement": "Use <code>left&#124;&#124;right</code> fallback for empty source fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-search-operators.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Operator golden fixture"
+    },
+    {
+      "androidFeature": "Rule concat operator",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-004",
+      "iosRequirement": "Use `left&&right` to concatenate evaluated rule parts",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-search-operators.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Operator golden fixture"
+    },
+    {
+      "androidFeature": "Rule replace/template subset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-005",
+      "iosRequirement": "Apply `##pattern##replacement` and `{{var}}`/`{var}` template variables",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-search-operators.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Operator golden fixture"
+    },
+    {
+      "androidFeature": "Regex rule subset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-006",
+      "iosRequirement": "Evaluate `regex:<pattern>` on selected text and return first capture group or whole match",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-search-regex.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Regex golden fixture"
+    },
+    {
+      "androidFeature": "CSS rule subset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-007",
+      "iosRequirement": "Extract text by tag, class, or id from synthetic XML-ish markup",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "CSS smoke fixture"
+    },
+    {
+      "androidFeature": "XPath rule subset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-008",
+      "iosRequirement": "Extract text by `//tag`, `//tag[@class='x']`, or `//tag[@id='x']` from synthetic XML-ish markup",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "XPath smoke fixture"
+    },
+    {
+      "androidFeature": "Rule AST serialization",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-009",
+      "iosRequirement": "Parse fallback, concat, replacement filters, template variables, and parser kinds into Codable AST",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`RuleTokenizer AST` smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Expanded parser subsets",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-010",
+      "iosRequirement": "Resolve JSONPath array indexes/slices/unions/object wildcards/simple filters, dot-plus-bracket key selectors, CSS `tag.class`/attribute/descendant/child-chain/multi-class/position/text-contains/`:not(...)` selectors plus `@text`/`@html`/`@outerHtml` outputs, XPath exact/contains/starts-with attribute predicates, text predicates, `normalize-space(...)`, HTML output modes, common HTML entities, and HTML line breaks in text outputs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`parser-subset.seed.json` golden fixture"
+    },
+    {
+      "androidFeature": "JavaScriptCore sandbox and Android shim",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-011",
+      "iosRequirement": "Execute synthetic `js:`/`@js:` expressions with JSON input, variables, Android-style `book.getVariable(key)`/`source.getVariable()`, cross-rule `put/get` persistence, and disabled unsafe shim APIs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "javascript-shim.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`javascript-shim.seed.json` golden fixture + source-variable search smoke fixture"
+    },
+    {
+      "androidFeature": "Expanded rule operators and paging variables",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-012",
+      "iosRequirement": "Preserve escaped operators, multiple replacement filters, concat whitespace, JS <code>&#124;&#124;</code>, and page/pageNo/pageIndex variables",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-operators-expanded.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`rule-operators-expanded.seed.json` golden fixture"
+    },
+    {
+      "androidFeature": "Rule debug trace",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-013",
+      "iosRequirement": "Return rule parser kinds, output counts, and captured errors without exposing response body text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Rule debug trace smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Rule variable cache with `@put`/`@get`",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-014",
+      "iosRequirement": "Store extracted values from one rule and reuse them through `@get:{key}`, `@get:key`, and template variables",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-put-get.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`rule-put-get.seed.json` golden fixture"
+    },
+    {
+      "androidFeature": "Android parser prefixes",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-015",
+      "iosRequirement": "Resolve Android-style `@Json:`, `@JSON:`, `@XPath:`, and uppercase `@CSS:` parser prefixes",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`parser-subset.seed.json` prefixed parser cases"
+    },
+    {
+      "androidFeature": "Escaped default parser prefix",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-016",
+      "iosRequirement": "Treat `@@` as Android-style forced default rule prefix and strip it before returning literal text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`parser-subset.seed.json` escaped default cases"
+    },
+    {
+      "androidFeature": "JSONPath bracket key selectors",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-017",
+      "iosRequirement": "Resolve `$['key']`, `$[\"key\"]`, chained bracket selectors, dotted keys, and escaped quote keys",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`parser-subset.seed.json` bracket selector cases"
+    },
+    {
+      "androidFeature": "JSONPath recursive descent selector",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-018",
+      "iosRequirement": "Resolve `$..field` and recursive array selector chains such as `$..books[0].title` against nested synthetic JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "parser-subset.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`parser-subset.seed.json` recursive descent cases"
+    },
+    {
+      "androidFeature": "Top-level rule operator splitting",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "RULE-019",
+      "iosRequirement": "Avoid splitting <code>&#124;&#124;</code>, `&&`, and `##` markers inside JSONPath bracket keys, quotes, and grouped expressions while still splitting top-level fallback, concat, and replacement filters",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-operators-expanded.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`rule-operators-expanded.seed.json` and `RuleTokenizer AST` smoke fixtures"
+    },
+    {
+      "androidFeature": "Source search request rendering",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-001",
+      "iosRequirement": "Render search method, URL, `header`/`headers`, string or structured JSON body, charset/encoding, `contentType`/`Content-Type`, raw keyword variables, and query-value encoded keyword aliases from source config",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-request-inline.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceRequestBuilder` smoke fixture"
+    },
+    {
+      "androidFeature": "Source transport abstraction",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-002",
+      "iosRequirement": "Execute rendered source requests through a mockable transport",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-coordinator.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourcePipeline` smoke fixture"
+    },
+    {
+      "androidFeature": "Per-source cookie reuse",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-003",
+      "iosRequirement": "Store `Set-Cookie` per source and attach `Cookie` on later requests without cross-source leakage",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Single-source and dual-source cookie isolation smoke fixtures + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Persistent source cookies",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-004",
+      "iosRequirement": "Persist and restore per-source cookies through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Dual-source cookie persistence smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Source phase request rendering",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-005",
+      "iosRequirement": "Render explore, book detail, TOC, and content requests from source templates plus runtime URLs, structured phase bodies, phase headers/header arrays, phase charset/encoding, phase content-type fields, encoded runtime URL aliases, and Android-style relative/scheme-relative URL normalization",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-request-phase.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceRequestBuilder` phase request smoke fixture"
+    },
+    {
+      "androidFeature": "URLSession source transport",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-006",
+      "iosRequirement": "Build URLSession requests with method, headers, body bytes, timeout config, and no shared cookie jar",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "URLSession request smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Source request/response charset",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-007",
+      "iosRequirement": "Encode request body by source charset and normalize non-UTF-8 response JSON before parsing",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "ISO-8859-1 charset smoke fixture + HTML text response fallback smoke fixture + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Source URL inline request options",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-008",
+      "iosRequirement": "Parse Android-style URL suffix request options for method, body, header/headers object or array values, charset, and contentType during request rendering",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-request-inline.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`book-source-request-shorthand.seed.json` smoke fixture"
+    },
+    {
+      "androidFeature": "Source request retry policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-009",
+      "iosRequirement": "Retry configured transport errors and retryable HTTP statuses while leaving non-retryable statuses and default behavior single-attempt",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-retry-trace.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourcePipeline retry policy` smoke fixture"
+    },
+    {
+      "androidFeature": "Source transport failure taxonomy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "NET-010",
+      "iosRequirement": "Classify transport-layer failures separately from HTTP, decoding, rule, empty-content, and unknown failures in pipeline and coordinator diagnostics",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "rule-net-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourcePipeline error trace` and `SourceSearchCoordinator failure isolation` smoke fixtures + `rule-net-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "WKWebView login cookie bridge",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "WEB-001",
+      "iosRequirement": "Inject stored source cookies into a WKWebView login view and merge WebView cookies back into source cookie store",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "web-login.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Web login cookie bridge smoke fixture + `web-login.seed` golden plan"
+    },
+    {
+      "androidFeature": "Web login completion policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "WEB-002",
+      "iosRequirement": "Mark WebView login as completed, failed, pending, or manually completed from success URL, failure URL, and required cookie rules",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "web-login.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Web login completion policy smoke fixture + `web-login.seed` golden plan"
+    },
+    {
+      "androidFeature": "Web login navigation trace and failure diagnostics",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "WEB-003",
+      "iosRequirement": "Record redacted WebView login request/response/parse/error trace events, cookie counts, manual completion, and navigation failure reasons without logging cookie values or page bodies",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "web-login.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Web login trace smoke fixture + `web-login.seed` golden plan"
+    },
+    {
+      "androidFeature": "Source request trace",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TRACE-001",
+      "iosRequirement": "Record request, response, parse, and error trace events without full body text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-retry-trace.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Source trace smoke fixture"
+    },
+    {
+      "androidFeature": "Trace secret redaction",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TRACE-002",
+      "iosRequirement": "Redact Cookie, Set-Cookie, Authorization, token, and API key headers from trace",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-retry-trace.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Trace redaction smoke fixture"
+    },
+    {
+      "androidFeature": "Trace viewer rows",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TRACE-003",
+      "iosRequirement": "Format trace events into UI-safe rows with redacted headers, byte counts, error flags, Android-style printable-row filtering for hidden intermediate states, app-shell multi-run separators, and clearable app-shell storage available from home and search-result surfaces",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "source-retry-trace.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceTraceFormatter` and `ReadSourceTraceStore` smoke fixtures"
+    },
+    {
+      "androidFeature": "Online TTS engine config",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-001",
+      "iosRequirement": "Import Android TTS engine config without manual edits",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-engine-roundtrip.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TtsEngineConfig` round-trip fixture"
+    },
+    {
+      "androidFeature": "TTS HTTP request rendering",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-002",
+      "iosRequirement": "Render method, URL, `headers` object/string/array values, body, charset from config",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Synthetic request rendering fixture"
+    },
+    {
+      "androidFeature": "Android HTTP TTS header field",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-003",
+      "iosRequirement": "Render newline-delimited Android `header` strings and `header`/`headers` arrays into request headers",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android-style TTS header smoke fixture"
+    },
+    {
+      "androidFeature": "Speech playback queue",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-004",
+      "iosRequirement": "Track utterance queue, current item, pause/resume, next/previous, and character progress",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SpeechPlaybackQueue` smoke fixture"
+    },
+    {
+      "androidFeature": "TTS variable rendering",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-005",
+      "iosRequirement": "Render text, query-value encoded text aliases, voice, speaker, speed/rate, pitch, volume, and custom variables",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TTS request smoke fixture"
+    },
+    {
+      "androidFeature": "TTS golden request runner",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-006",
+      "iosRequirement": "Compare rendered TTS request against method, URL, headers, body, and charset golden fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-request.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TtsGoldenRunner` and mock server smoke fixture"
+    },
+    {
+      "androidFeature": "Android TTS field aliases",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-007",
+      "iosRequirement": "Read request method/URL/body, content type, charset, enabled, voice, rate, pitch, and volume aliases without losing unknown fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`tts-engine-android-fields.seed.json` smoke fixture"
+    },
+    {
+      "androidFeature": "System TTS config and sleep timer planning",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-008",
+      "iosRequirement": "Build AVSpeechSynthesizer-ready utterance parameters from iOS speech config and decide queue advance/stop from sleep timer policies",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "System speech config/sleep timer smoke fixture"
+    },
+    {
+      "androidFeature": "TTS engine management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-009",
+      "iosRequirement": "Provide SwiftUI-backed import/export/search/toggle/delete/test-request surface for Android-compatible TTS JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TtsEngineManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "TTS engine editing, conflicts, and debug",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-010",
+      "iosRequirement": "Edit Android-compatible TTS engines while preserving aliases and unknown fields, preview import conflicts, confirm overwrite imports, and debug rendered requests without network execution",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TtsEngineManagementViewModel` editor/debug smoke fixture"
+    },
+    {
+      "androidFeature": "Lock screen and remote command planning",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "TTS-011",
+      "iosRequirement": "Build text-safe Now Playing metadata and remote command enablement plans from speech queue state for the future MediaPlayer adapter",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "tts-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SpeechNowPlayingPlan` smoke fixture"
+    },
+    {
+      "androidFeature": "Replace/purify rules",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-001",
+      "iosRequirement": "Import Android replace rules without manual edits",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-rules-roundtrip.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReplaceRule` round-trip fixture"
+    },
+    {
+      "androidFeature": "Purify execution order",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-002",
+      "iosRequirement": "Apply enabled rules by order to synthetic text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-android-fields.seed",
+        "replace.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Replace golden fixture"
+    },
+    {
+      "androidFeature": "Replace/purify rule scope",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-003",
+      "iosRequirement": "Apply enabled rules only to matching content/title/all scopes, including string/array `scope` or `scopes` aliases and merged string/array `excludeScope`/`excludeScopes` guards",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-scope.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Replace scope smoke fixture + `replace-advanced.seed.json` flag fixture"
+    },
+    {
+      "androidFeature": "Android replace rule flags",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-004",
+      "iosRequirement": "Read `isEnabled`, `scopeTitle`, `scopeContent`, `excludeScope`, and regex option flags such as `caseInsensitive`, `multiline`, and `dotAll`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android-style replace field smoke fixture + `replace-advanced.seed.json` flag fixture"
+    },
+    {
+      "androidFeature": "Simplified/traditional conversion",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-005",
+      "iosRequirement": "Apply optional simplified/traditional conversion after replacement rules",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-conversion.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Purify conversion smoke fixture"
+    },
+    {
+      "androidFeature": "Replace golden runner",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-006",
+      "iosRequirement": "Run replace fixtures and produce text diffs for mismatched output",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReplaceGoldenRunner` smoke fixture"
+    },
+    {
+      "androidFeature": "Android replace field aliases",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-007",
+      "iosRequirement": "Read Android-style `replaceSummary`, `replaceRule`, `replaceWith`, `regex`, and `sortOrder` fields without losing unknown fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-android-fields.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`replace-rules-android-fields.seed.json` smoke fixture"
+    },
+    {
+      "androidFeature": "Replace/purify rule management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-008",
+      "iosRequirement": "Provide SwiftUI-backed import/export/search/toggle/delete/test-output surface for Android-compatible replaceRule JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReplaceRuleManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Replace/purify rule editing, grouping, conflicts, and debug",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PUR-009",
+      "iosRequirement": "Edit Android-compatible replace rules while preserving unknown fields, summarize groups, preview import conflicts, and debug one rule against sample text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "replace-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReplaceRuleManagementViewModel` editor/debug smoke fixture"
+    },
+    {
+      "androidFeature": "Android backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-001",
+      "iosRequirement": "Preserve known and unknown fields through import/export",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-migration.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`AndroidBackupEnvelope` round-trip fixture + `backup-migration.seed` golden plan"
+    },
+    {
+      "androidFeature": "Migration recovery report",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-002",
+      "iosRequirement": "Report imported book source, TTS, replace rule counts and preserved keys",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-migration.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`MigrationReport` smoke fixture + `backup-migration.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android-style backup export",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-003",
+      "iosRequirement": "Rebuild backup envelope from persisted compatibility assets",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-migration.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Repository export/re-import smoke fixture"
+    },
+    {
+      "androidFeature": "Android zip backup file set",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-004",
+      "iosRequirement": "Import/export zip files containing `bookSource.json`, `httpTTS.json`, and `replaceRule.json`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-file-inventory.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`AndroidBackupFileSet` zip round-trip fixture + Android backup inventory audit gate + `backup-file-inventory.seed` golden plan"
+    },
+    {
+      "androidFeature": "Unknown backup files",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-005",
+      "iosRequirement": "Preserve unrecognized backup files while importing/exporting known assets",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-file-inventory.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Repository file set preservation smoke fixture + Android backup inventory audit gate + `backup-file-inventory.seed` golden plan"
+    },
+    {
+      "androidFeature": "Full synthetic backup file set",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-006",
+      "iosRequirement": "Export/import book sources, TTS, replace rules, bookshelf, bookmarks, read progress, search history, source subscriptions, RSS starred articles, server configs, direct link upload rules, cover rules, Android preference XML files, keyboard assists, TXT TOC rules, dictionary rules, themes/layouts, local books, subscriptions, and WebDAV configs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-migration.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Full backup file set smoke fixture + Android backup inventory audit gate + `backup-migration.seed` golden plan"
+    },
+    {
+      "androidFeature": "Backup migration report expansion",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-007",
+      "iosRequirement": "Count restored bookshelf groups/books, bookmarks, read progress, search history, source subscriptions, RSS starred articles, server configs, direct link upload rules, cover rules, Android preference XML files/entries, keyboard assists, TXT TOC rules, dictionary rules, appearance configs, local books, subscriptions, and WebDAV configs",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-migration.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Full backup file set migration report smoke fixture + Android backup inventory audit gate + `backup-migration.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android backup file classification",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-008",
+      "iosRequirement": "Classify observed Android backup files, parsed core files, synthetic compatibility files, and unknown files during zip import",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "backup-file-inventory.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`AndroidBackupFileSet.fileClassifications` smoke fixture + Android backup inventory audit gate + `backup-file-inventory.seed` golden plan"
+    },
+    {
+      "androidFeature": "Core asset import router",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-009",
+      "iosRequirement": "Route Android `bookSource.json`, `httpTTS.json`, `replaceRule.json`, backup envelope JSON, and backup zip data to the correct repository import path",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportRouter` smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Restore preview and strategy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BAK-010",
+      "iosRequirement": "Preview core asset conflicts before persistence and apply overwrite, merge, skip, or keep-both restore strategy",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportRouter` and `CompatibilityImportCenterViewModel` strategy smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "WebDAV config import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-001",
+      "iosRequirement": "Preserve WebDAV raw JSON config and unknown fields through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV repository smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV request builder",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-002",
+      "iosRequirement": "Build PROPFIND, PUT, GET, and DELETE requests with headers and optional basic auth",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV mock transport smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV PROPFIND parsing",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-003",
+      "iosRequirement": "Parse synthetic multistatus href, length, and last-modified fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV parser smoke fixture"
+    },
+    {
+      "androidFeature": "URLSession WebDAV transport",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-004",
+      "iosRequirement": "Execute WebDAV requests through injectable URLSession and normalize HTTP response status, headers, and body",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "URLProtocol-backed URLSession smoke fixture"
+    },
+    {
+      "androidFeature": "Secure WebDAV credentials",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-005",
+      "iosRequirement": "Strip password fields from persisted config and inject credentials from a credential store/Keychain abstraction",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV repository credential store smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV backup sync planning",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-006",
+      "iosRequirement": "Produce upload, download, skip, and conflict plans from local/remote backup versions and last-sync anchors",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV backup sync planner smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV error taxonomy and retry policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-007",
+      "iosRequirement": "Classify auth/permission/missing/conflict/rate-limit/server/network/TLS failures and retry retryable failures only",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV error classifier/retry smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV conflict resolution UI",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-008",
+      "iosRequirement": "Expose manual, prefer local, prefer remote, and keep both decisions through a SwiftUI conflict resolution surface",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV sync conflict ViewModel smoke fixture"
+    },
+    {
+      "androidFeature": "WebDAV backup sync execution",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-009",
+      "iosRequirement": "Execute sync plans by uploading, downloading, skipping, or surfacing conflicts through `WebDAVClient`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "WebDAV backup sync service smoke fixture"
+    },
+    {
+      "androidFeature": "Local WebDAV interoperability",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-010",
+      "iosRequirement": "Exercise URLSession against a localhost WebDAV-compatible server for PUT, PROPFIND, GET, and DELETE",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadWebDAVInteropTests` localhost executable"
+    },
+    {
+      "androidFeature": "Android server config backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "external-webdav-qa-needed",
+      "evidenceGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.local.json>",
+      "id": "WEBDAV-011",
+      "iosRequirement": "Import Android `servers.json` entries as raw-preserving server config rows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable provider account, then validate the sanitized evidence with webdav-provider-evidence-gate.py --evidence-path.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `servers.json` repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android direct link upload rule backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPLOAD-001",
+      "iosRequirement": "Import Android `directLinkUploadRule.json` as a raw-preserving single-object upload rule config",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `directLinkUploadRule.json` repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android direct link upload request and result core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPLOAD-002",
+      "iosRequirement": "Render Android-style direct-link upload URL, method, body, headers, charset, and extract synthetic download URLs through `downloadUrlRule`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "direct-link-upload.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`DirectLinkUploadRequestBuilder` and `DirectLinkUploadResultRenderer` smoke fixture"
+    },
+    {
+      "androidFeature": "Android direct link upload multipart plan",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPLOAD-003",
+      "iosRequirement": "Replace inline body `fileRequest` values with multipart file parts, keep sibling body values as text fields, and plan Android `compress=true` `.zip` metadata without sending network traffic",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "direct-link-upload.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`DirectLinkUploadRequestBuilder.uploadPlan` smoke fixture"
+    },
+    {
+      "androidFeature": "Android cover rule backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COVER-001",
+      "iosRequirement": "Import Android `coverRule.json` as a raw-preserving single-object cover search rule config",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `coverRule.json` repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android cover search request and result core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COVER-002",
+      "iosRequirement": "Render Android-style cover search URL, method, body, headers, charset, and extract synthetic cover URLs through `coverRule`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CoverSearchRequestBuilder` and `CoverSearchResultRenderer` smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Settings group catalog",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-001",
+      "iosRequirement": "Group settings by reading, bookshelf, search, network, cache, TTS, backup, appearance, logs, and privacy",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`AppSettingsCatalog` smoke fixture + Android settings key audit gate"
+    },
+    {
+      "androidFeature": "Settings search",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-002",
+      "iosRequirement": "Search settings by title, Android key, iOS key, and migration notes",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Settings repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android-only setting migration notes",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-003",
+      "iosRequirement": "Report hidden Android-only settings with migration notes instead of silently dropping them",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`floatWindow` migration note smoke fixture + Android settings key audit gate"
+    },
+    {
+      "androidFeature": "Settings backup/restore",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-004",
+      "iosRequirement": "Preserve settings raw JSON through GRDB and synthetic backup file set",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "App settings backup smoke fixture"
+    },
+    {
+      "androidFeature": "Android settings XML backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-005",
+      "iosRequirement": "Import Android `config.xml` as a raw-preserving SharedPreferences snapshot with parsed keys",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-xml.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `config.xml` repository smoke fixture + Android settings key audit gate + `settings-xml.seed` golden plan"
+    },
+    {
+      "androidFeature": "Compliance settings resources",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SET-006",
+      "iosRequirement": "Expose privacy policy, disclaimer, copyright complaint, and support contact entries in Settings and Compliance surfaces",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadComplianceCatalog` app shell smoke fixture"
+    },
+    {
+      "androidFeature": "Android video settings XML backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "VIDEO-001",
+      "iosRequirement": "Import Android `videoConfig.xml` as a raw-preserving SharedPreferences snapshot with parsed keys",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "settings-xml.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `videoConfig.xml` repository smoke fixture + Android settings key audit gate + `settings-xml.seed` golden plan"
+    },
+    {
+      "androidFeature": "iPad navigation policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "IPAD-001",
+      "iosRequirement": "Produce sidebar or three-column layout plans for iPad widths",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Adaptive layout smoke fixture"
+    },
+    {
+      "androidFeature": "External keyboard navigation",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "IPAD-002",
+      "iosRequirement": "Map keyboard shortcuts to reader previous/next actions",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Accessibility catalog smoke fixture"
+    },
+    {
+      "androidFeature": "Android keyboard assists backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "KEY-001",
+      "iosRequirement": "Import Android `keyboardAssists.json` entries as raw-preserving keyboard assist rows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android keyboard assists backup repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android keyboard assist execution core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "KEY-002",
+      "iosRequirement": "Resolve enabled Android keyboard assist entries by type, key, serial ordering, and value aliases into reader navigation actions",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "keyboard-assist.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`KeyboardAssistResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "Reader accessibility labels",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "A11Y-001",
+      "iosRequirement": "Provide labels and hints for previous, next, TOC, bookmark, TTS, and menu controls",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Accessibility descriptor smoke fixture"
+    },
+    {
+      "androidFeature": "Reader performance budget",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "PERF-001",
+      "iosRequirement": "Flag oversized chapters, page counts, and cache byte usage before release",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Performance budget smoke fixture"
+    },
+    {
+      "androidFeature": "Compliance documents",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "release-gate-evidence-needed",
+      "evidenceGate": ".taskmaster/scripts/testflight-gate.sh",
+      "id": "REL-001",
+      "iosRequirement": "Provide privacy policy, disclaimer, and App Review notes for release review",
+      "matrixStatus": "Implemented",
+      "nextAction": "Keep release gates passing and bind any Android-behavior claim to locked artifact/golden evidence plus release evidence gates.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Compliance artifact smoke fixture"
+    },
+    {
+      "androidFeature": "TestFlight readiness gate",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "release-gate-evidence-needed",
+      "evidenceGate": ".taskmaster/scripts/testflight-gate.sh",
+      "id": "REL-002",
+      "iosRequirement": "Validate PRD, build, smoke tests, checkpoint, parity regression, docs, and fixture URL scan",
+      "matrixStatus": "Implemented",
+      "nextAction": "Keep release gates passing and bind any Android-behavior claim to locked artifact/golden evidence plus release evidence gates.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`.taskmaster/scripts/testflight-gate.sh`"
+    },
+    {
+      "androidFeature": "Full parity regression",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "release-gate-evidence-needed",
+      "evidenceGate": ".taskmaster/scripts/testflight-gate.sh",
+      "id": "REL-003",
+      "iosRequirement": "Parse parity matrix and require status, compatibility values, validation evidence, and required module coverage",
+      "matrixStatus": "Implemented",
+      "nextAction": "Keep release gates passing and bind any Android-behavior claim to locked artifact/golden evidence plus release evidence gates.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`.taskmaster/scripts/parity-regression.py`"
+    },
+    {
+      "androidFeature": "Android baseline lock workflow",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "release-gate-evidence-needed",
+      "evidenceGate": ".taskmaster/scripts/testflight-gate.sh",
+      "id": "REL-004",
+      "iosRequirement": "Lock an Android APK checksum or authoritative source baseline fingerprint before any behavior-equivalence claim, while keeping golden output registration gated",
+      "matrixStatus": "Implemented",
+      "nextAction": "Keep release gates passing and bind any Android-behavior claim to locked artifact/golden evidence plus release evidence gates.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`lock-android-artifact.py --dry-run` and Android baseline/golden gates"
+    },
+    {
+      "androidFeature": "Android golden collection bundle",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "release-gate-evidence-needed",
+      "evidenceGate": ".taskmaster/scripts/testflight-gate.sh",
+      "id": "REL-005",
+      "iosRequirement": "Export planned synthetic golden fixtures, Android output placeholders, locked-baseline metadata, collector contract, collector manifest, worksheet, and registration commands for artifact-bound Android behavior collection",
+      "matrixStatus": "Implemented",
+      "nextAction": "Keep release gates passing and bind any Android-behavior claim to locked artifact/golden evidence plus release evidence gates.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`export-android-golden-bundle.py` checkpoint gate"
+    },
+    {
+      "androidFeature": "SwiftUI app shell root",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-001",
+      "iosRequirement": "Provide a root NavigationSplitView with bookshelf, reader, sources, subscriptions, TTS, purify, backup, settings, diagnostics, and compliance sections",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadAppRootView` smoke fixture"
+    },
+    {
+      "androidFeature": "App shell store bootstrap",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-002",
+      "iosRequirement": "Open compatibility storage, seed synthetic demo data, and produce launch snapshot counts",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadAppStore` launch smoke fixture"
+    },
+    {
+      "androidFeature": "App protocol entry",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-003",
+      "iosRequirement": "Provide `ReadAppShellApp` as a SwiftUI `App` entry for future Xcode app target wiring",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Swift package build and app shell smoke fixture"
+    },
+    {
+      "androidFeature": "Buildable SwiftUI executable shell",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-004",
+      "iosRequirement": "Provide `ReadIOSApp` executable target that hosts `ReadAppRootView`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`swift build`"
+    },
+    {
+      "androidFeature": "Xcode app scaffold manifest",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-005",
+      "iosRequirement": "Provide XcodeGen manifest, Info.plist, entitlements, asset catalog placeholders, and app target source",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`.taskmaster/scripts/ios-app-scaffold-gate.sh`"
+    },
+    {
+      "androidFeature": "First-launch compliance gate",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-006",
+      "iosRequirement": "Block the main app shell until the current compliance notice is accepted and persisted in settings",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadAppRootViewModel` compliance launch smoke fixture"
+    },
+    {
+      "androidFeature": "Xcode app build gate",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-007",
+      "iosRequirement": "Validate the Xcode app target on full Xcode machines and record an explicit skip reason on Command Line Tools-only environments",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`.taskmaster/scripts/xcode-app-build-gate.sh`"
+    },
+    {
+      "androidFeature": "Native URL Scheme import handoff",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-008",
+      "iosRequirement": "Register `read`, `readios`, and `legado-ios` URL schemes and hand incoming import URLs to the compliance-gated Backup import center without committing data automatically",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Info.plist` scaffold gate and app shell URL handoff smoke fixture"
+    },
+    {
+      "androidFeature": "Native Share Extension import target",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-009",
+      "iosRequirement": "Provide an iOS Share Extension target that accepts one text, web URL, or file item, writes it to the shared app group import store, and wakes the main app through `read://import?sharedImportID=...` for compliance-gated preview",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReadShareImport` smoke fixture, `ReadAppRootViewModel` shared import handoff smoke fixture, and iOS scaffold gate"
+    },
+    {
+      "androidFeature": "Native QR import handoff",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "APP-010",
+      "iosRequirement": "Scan user-provided QR codes containing inline source JSON, HTTP(S) source URLs, `read://import?...`, or Android-style `legado://import/bookSource?src=...`, then route through the existing compliance-gated import preview",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportQRCodeParser` and import center QR smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf groups",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-001",
+      "iosRequirement": "Persist and sort bookshelf groups",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Bookshelf repository smoke fixture"
+    },
+    {
+      "androidFeature": "Shelf book sorting and pinning",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-002",
+      "iosRequirement": "Persist shelf books and sort by pinned/custom/title/update/read metadata",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Bookshelf repository smoke fixture"
+    },
+    {
+      "androidFeature": "Shelf batch operations",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-003",
+      "iosRequirement": "Batch move books between groups, pin/unpin, reorder, and delete",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Bookshelf repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android bookshelf backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-004",
+      "iosRequirement": "Import Android `bookGroup.json`, array-style `bookshelf.json`, and legacy standalone bookshelf JSON entries into bookshelf groups/books while preserving source metadata and reader progress",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup bookshelf repository smoke fixture + `Bookshelf JSON import/export` legacy bookshelf smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-005",
+      "iosRequirement": "Provide SwiftUI group/book search, sort, edit, pin/unpin, move, reorder, and delete surface backed by bookshelf repository",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Shared URL and reader add-to-bookshelf core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-006",
+      "iosRequirement": "Resolve `read://addBook?url=...`, plain HTTPS shared book URLs, Android URL-option `origin` links by trying the specified source before enabled base-URL and `bookUrlPattern` fallback sources, keep manual bookshelf-management pasted links compatible, require app-shell external add-book handoffs to match a book source before persistence, route app-shell add-book links to Bookshelf with failure traces when unmatched, honor Android `showAddToShelfAlert` / `BookType.notShelf` reader-exit prompting with add/decline callback behavior, and block persistence until compliance is accepted",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfLinkResolver`, `BookshelfManagementViewModel`, `ReadAppRootViewModel`, `BookshelfAddToShelfPromptResolver`, and `BookshelfReaderLifecycleResolver` smoke fixtures"
+    },
+    {
+      "androidFeature": "Search result add-to-bookshelf enrichment",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SHELF-007",
+      "iosRequirement": "Add a source search result to the bookshelf from a standalone search-results page by matching its source, loading detail/TOC when available, saving enriched shelf metadata, replacing stale TOC rows for the same source on repeated adds, preserving trace rows, using Android-style row-level `bookUrl` / title-author / title bookshelf containment for the primary add button, keeping source-origin menu add-state scoped by the source result origin, and falling back to the search row when detail/TOC fails",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookshelf-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfSearchResultAddResolver` and `HomeBookSearchAddStateResolver` smoke fixtures"
+    },
+    {
+      "androidFeature": "Android bookmark backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BOOKMARK-001",
+      "iosRequirement": "Import Android `bookmark.json` entries as raw-preserving reader bookmarks",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android bookmark backup repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Reader bookmark creation from current position",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BOOKMARK-002",
+      "iosRequirement": "Convert rendered reader position snapshots into Android-style bookmark fields and persist through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader rendering/bookmark snapshot smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android bookmark duplicate merge policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BOOKMARK-003",
+      "iosRequirement": "Detect duplicate cross-device bookmarks by normalized book/chapter/position/text key, keep latest or keep all, and report conflicts",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "bookmark-merge.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReaderBookmarkMergeResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "Reader bookmark management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "BOOKMARK-004",
+      "iosRequirement": "Provide SwiftUI list/search/edit/delete and duplicate-merge surface backed by raw-preserving reader bookmark repository",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReaderBookmarkManagementViewModel` smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android reading progress backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PROGRESS-001",
+      "iosRequirement": "Import Android `readRecord.json` entries as raw-preserving reader progress records",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android read record backup repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android reading progress resume plan",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "PROGRESS-002",
+      "iosRequirement": "Select the newest Android read record and resolve chapter, character offset, page index, page count, and clamp flags for reader resume",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-resume.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ReaderProgressResumeResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "Android search history backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SEARCH-001",
+      "iosRequirement": "Import Android `searchHistory.json` string/object entries as raw-preserving search history rows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android search history backup repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android search history suggestions",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SEARCH-002",
+      "iosRequirement": "Preserve duplicate same-keyword histories, deduplicate suggestions case/width-insensitively, and sort by newest search time",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "search-history-suggestions.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SearchHistorySuggestionProvider` smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf update queue",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPDATE-001",
+      "iosRequirement": "Enqueue shelf book refresh work and claim next item by priority and enqueue time",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Book update queue smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf update logs",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPDATE-002",
+      "iosRequirement": "Persist per-book update outcomes, latest chapter changes, timestamps, and failure messages",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Book update log smoke fixture"
+    },
+    {
+      "androidFeature": "Background book update scheduling",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPDATE-003",
+      "iosRequirement": "Plan book update claims with concurrency limits and stale-running cancellation",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Background scheduler planning smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf update execution",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPDATE-004",
+      "iosRequirement": "Refresh an updatable network shelf book by loading detail and TOC, preserving custom metadata, replacing stored TOC, saving the update log, and exposing source trace",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfBookUpdateResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "Bookshelf batch update execution",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "UPDATE-005",
+      "iosRequirement": "Refresh the current shelf list by skipping disabled/local books, updating eligible books, collecting failures, writing per-book logs, exposing combined source trace, and optionally applying Android reader `upToc()` near-end semantics: skip when more than 2 chapters remain, skip checks within 10 minutes, and persist TOC only when chapter count grows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookshelfBookUpdateResolver` batch smoke fixture"
+    },
+    {
+      "androidFeature": "Chapter cache queue",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "CACHE-001",
+      "iosRequirement": "Enqueue, pause, resume, claim, finish, and retry chapter cache work",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Chapter cache queue smoke fixture"
+    },
+    {
+      "androidFeature": "Offline cached chapters",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "CACHE-002",
+      "iosRequirement": "Persist text/mixed chapter content for offline reading lookup by book and chapter URL",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Cached chapter offline reading smoke fixture"
+    },
+    {
+      "androidFeature": "Cache cleanup metadata",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "CACHE-003",
+      "iosRequirement": "Clean cached chapters by book, source, timestamp, and total byte budget",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Cached chapter cleanup smoke fixture"
+    },
+    {
+      "androidFeature": "Chapter cache scheduler retry policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "CACHE-004",
+      "iosRequirement": "Plan cache claims with concurrency limits, exponential retry backoff, max retry guard, and stale-running cancellation",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Background scheduler planning smoke fixture"
+    },
+    {
+      "androidFeature": "Chapter cache management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "CACHE-005",
+      "iosRequirement": "Provide SwiftUI queue/search/status actions, cached chapter edit/delete, and byte-budget prune surface backed by cache repository",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "scheduler-cache-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ChapterCacheManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Text reader rendering",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-001",
+      "iosRequirement": "Paginate normalized chapter text into deterministic pages, lines, and progress values",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader rendering smoke fixture"
+    },
+    {
+      "androidFeature": "Reader navigation interaction",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-002",
+      "iosRequirement": "Map paged/scroll tap zones and swipe gestures to previous/next/control actions",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader interaction mapper smoke fixture"
+    },
+    {
+      "androidFeature": "Text reader SwiftUI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-003",
+      "iosRequirement": "Provide a minimal SwiftUI text reader view model and view over rendered pages",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TextReaderViewModel smoke fixture"
+    },
+    {
+      "androidFeature": "Android dictionary rule backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-004",
+      "iosRequirement": "Import Android `dictRule.json` entries as raw-preserving dictionary lookup rules",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android dictionary rule backup repository smoke fixture"
+    },
+    {
+      "androidFeature": "Reader position snapshot and progress persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-005",
+      "iosRequirement": "Convert rendered page position into Android-style reading progress fields and persist through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader rendering/progress snapshot smoke fixture"
+    },
+    {
+      "androidFeature": "Dictionary lookup request and result core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "READER-006",
+      "iosRequirement": "Render Android-style dictionary lookup URL, method, body, headers, charset, and extract synthetic definition output through `showRule`",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "reader-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`DictionaryLookupRequestBuilder` and `DictionaryLookupResultRenderer` smoke fixture"
+    },
+    {
+      "androidFeature": "Reader theme/font/layout import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "THEME-001",
+      "iosRequirement": "Preserve Android-style reader appearance JSON while exposing known font/layout/theme fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader appearance round-trip smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Reader appearance persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "THEME-002",
+      "iosRequirement": "Persist raw theme/font/layout configs through GRDB without unknown field loss",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader appearance repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android read/theme backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "THEME-003",
+      "iosRequirement": "Import Android `themeConfig.json`, `readConfig.json`, and `shareReadConfig.json` as reader appearance configs while preserving raw fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup read/theme config smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Reader font file import and persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "THEME-004",
+      "iosRequirement": "Import synthetic TTF/OTF/WOFF/WOFF2 font files from Files/folder resources, preserve metadata and binary bytes, and persist through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Reader font asset repository smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "TXT local book import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-001",
+      "iosRequirement": "Import UTF-8 TXT and split synthetic chapter headings into ordered local chapters",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TXT import smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB local book import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-002",
+      "iosRequirement": "Import synthetic EPUB zip, read container/OPF/spine, and normalize XHTML body text",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB import smoke fixture"
+    },
+    {
+      "androidFeature": "Local book persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-003",
+      "iosRequirement": "Persist local TXT/EPUB metadata and chapters through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Local book repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android TXT TOC rule backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-004",
+      "iosRequirement": "Import Android `txtTocRule.json` entries as raw-preserving TXT TOC rules",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android TXT TOC rule backup repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android TXT TOC rule execution core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-005",
+      "iosRequirement": "Apply enabled Android TXT TOC regex rules by serial order to split local TXT chapters before falling back to the default importer",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TextTocRuleTXTImporter` smoke fixture"
+    },
+    {
+      "androidFeature": "TXT common Chinese encoding detection",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-006",
+      "iosRequirement": "Import synthetic TXT data encoded as GB18030 or Big5 and split chapters without manual transcoding",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TXT GB18030/Big5 import smoke fixture"
+    },
+    {
+      "androidFeature": "Local folder import and resource mapping",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-007",
+      "iosRequirement": "Import synthetic local folders containing TXT/EPUB books, map image/CSS/font resources, skip unsupported files, and report failed book files without aborting the folder",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Local folder import/resource mapping smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB cover, navigation, and resources",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-008",
+      "iosRequirement": "Import synthetic EPUB cover image, nav.xhtml chapter titles, CSS/navigation resources, and persist local book metadata through GRDB",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB cover/nav/resource repository smoke fixture"
+    },
+    {
+      "androidFeature": "TXT long chapter splitting",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-009",
+      "iosRequirement": "Split synthetic oversized TXT chapters into stable character-bounded parts while preserving joined body text and sequential order",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "TXT long chapter splitting smoke fixture"
+    },
+    {
+      "androidFeature": "TXT TOC rule diagnostics",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-010",
+      "iosRequirement": "Report disabled, empty, invalid-regex, no-match, and matched TXT TOC rule attempts while preserving selected-rule import behavior",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TextTocRuleTXTImporter` diagnostics smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB navigation link metadata",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-011",
+      "iosRequirement": "Extract synthetic EPUB `toc`, `landmarks`, `page-list`, and `footnotes` links from nav.xhtml and persist them through GRDB metadata",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB navigation link repository smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB remote resource references",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-012",
+      "iosRequirement": "Record synthetic EPUB manifest and XHTML remote resource URLs, roles, content types, and reference locations without fetching network content",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB remote resource metadata smoke fixture"
+    },
+    {
+      "androidFeature": "TXT TOC rule management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-013",
+      "iosRequirement": "Manage Android-compatible TXT TOC rules with SwiftUI import/export/search/toggle/edit/delete and local split diagnostics",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`TextTocRuleManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB encryption metadata detection",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-014",
+      "iosRequirement": "Detect synthetic EPUB `META-INF/encryption.xml`, record encrypted resource paths and algorithm URIs, and persist unsupported protection metadata without decrypting or bypassing DRM",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB protection metadata smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB nested navigation metadata",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-015",
+      "iosRequirement": "Preserve synthetic EPUB nested `nav.xhtml` TOC section level, parent title, and parent href metadata without changing flat spine chapter loading",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB nested navigation metadata smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB reader destinations",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-016",
+      "iosRequirement": "Resolve synthetic EPUB navigation links, including nested fragment sections, into chapter index, page index, character offset, and parent metadata for reader jumps",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`LocalBookReaderDestinationResolver` smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB anchor offset metadata",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-017",
+      "iosRequirement": "Extract synthetic EPUB `id`/`name` anchors into chapter-level character offsets, persist them through GRDB, and prefer anchor offsets for fragment reader destinations",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "EPUB anchor offset repository smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB remote resource cache policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-018",
+      "iosRequirement": "Plan synthetic EPUB remote stylesheet/image/font cache states as cached, pending, or blocked by scheme, role, and pending limit without fetching network content",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`LocalBookRemoteResourceCachePlanner` smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB remote resource cache execution",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-019",
+      "iosRequirement": "Execute synthetic EPUB pending remote-resource cache plans through an injected fetcher and persist fetched bytes through the existing cache repository without real network access",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`LocalBookRemoteResourceCacheExecutor` mock fetcher smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB remote resource URLSession fetcher",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-020",
+      "iosRequirement": "Fetch synthetic EPUB remote resources through injectable URLSession GET requests, validate HTTP status, Content-Type, and byte limits, and persist successful responses through cache execution without real network tests",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`LocalBookRemoteResourceURLSessionFetcher` URLProtocol smoke fixture"
+    },
+    {
+      "androidFeature": "EPUB remote resource retry policy",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "LOCAL-021",
+      "iosRequirement": "Retry synthetic EPUB remote-resource fetches on configured HTTP status and transport failures while avoiding retries for invalid URLs, oversized bodies, and incompatible Content-Type responses",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "local-books-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`LocalBookRemoteResourceRetryingFetcher` URLProtocol smoke fixture"
+    },
+    {
+      "androidFeature": "Comic image reader model",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-001",
+      "iosRequirement": "Build comic reader page state and preload window from image chapters",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Comic reader smoke fixture"
+    },
+    {
+      "androidFeature": "Image binary cache",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-002",
+      "iosRequirement": "Persist image bytes and metadata, query by URL/source, and prune by byte budget",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Image cache smoke fixture"
+    },
+    {
+      "androidFeature": "Comic image cache coordination",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-003",
+      "iosRequirement": "Produce current preload-window cache states and pending image URLs from cached URL sets",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Comic reader/image cache smoke fixture"
+    },
+    {
+      "androidFeature": "Long image slicing plan",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-004",
+      "iosRequirement": "Split synthetic long comic image dimensions into stable viewport-sized slices with y offsets and total-slice metadata",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ComicLongImageSlicer` smoke fixture"
+    },
+    {
+      "androidFeature": "Image cache disk pressure pruning",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-005",
+      "iosRequirement": "Plan and execute normal, warning, and critical image cache byte-budget pruning while preserving newest cached images first",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ImageCacheDiskPressurePruner` smoke fixture"
+    },
+    {
+      "androidFeature": "Comic image cache execution",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-006",
+      "iosRequirement": "Execute comic preload plans through the shared injectable URLSession/retry fetcher, skip cached pages, and persist fetched image bytes into GRDB image cache without real network tests",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ComicImageCacheExecutor` URLProtocol smoke fixture"
+    },
+    {
+      "androidFeature": "Comic reader SwiftUI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-007",
+      "iosRequirement": "Provide a SwiftUI-backed comic reader ViewModel and surface with page navigation, zoom clamping, cache-state refresh, tap zones, vertical swipes, and RTL gestures",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ComicReaderViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Image progressive loading and memory cache",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-008",
+      "iosRequirement": "Load comic images from memory first, then GRDB disk cache, report network-required misses, and maintain a deterministic byte-limited LRU memory cache",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ImageProgressiveLoader` and `ImageMemoryCache` smoke fixture"
+    },
+    {
+      "androidFeature": "Cached image size decoding and slicing bridge",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-009",
+      "iosRequirement": "Decode synthetic cached image bytes into dimensions with ImageIO, feed decoded sizes into long-image slice plans, and report undecodable or missing cached pages without logging image bodies",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CachedImageSizeDecoder` and `ComicCachedImageSlicePlanner` smoke fixture"
+    },
+    {
+      "androidFeature": "Comic cached image rendering surface",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-010",
+      "iosRequirement": "Inject cached image assets into the SwiftUI comic reader ViewModel, display decodable cached image bytes through platform image views, and retain placeholder fallback for pending or undecodable pages",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ComicReaderViewModel` rendered cached image smoke fixture"
+    },
+    {
+      "androidFeature": "Image cache backup opt-in",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-011",
+      "iosRequirement": "Export and restore cached image assets through synthetic `imageCache.json` only when explicitly requested, classify the payload as synthetic compatibility, and count restored images in migration reports",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`Image cache backup opt-in` smoke fixture"
+    },
+    {
+      "androidFeature": "UIScrollView zoom and double-tap bridge",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "COMIC-012",
+      "iosRequirement": "Add iOS-only UIScrollView zoom hosting for comic pages, expose clampable zoom configuration, and support double-tap zoom in/reset through the reader ViewModel",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "comic-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`ComicReaderViewModel` scroll configuration smoke fixture"
+    },
+    {
+      "androidFeature": "Subscription source import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-001",
+      "iosRequirement": "Preserve subscription source JSON and unknown fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Subscription source repository smoke fixture"
+    },
+    {
+      "androidFeature": "RSS/Atom/JSON subscription parsing",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-002",
+      "iosRequirement": "Parse synthetic RSS, Atom, and JSON feed items into normalized subscription items",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Subscription feed parser smoke fixture"
+    },
+    {
+      "androidFeature": "Android RSS backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-003",
+      "iosRequirement": "Import Android `rssSources.json` backup entries as subscription sources while preserving raw fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `rssSources.json` repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android source subscription backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-004",
+      "iosRequirement": "Import Android `sourceSub.json` entries as raw-preserving rule/source subscription rows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `sourceSub.json` repository smoke fixture"
+    },
+    {
+      "androidFeature": "Android RSS starred article backup import",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-005",
+      "iosRequirement": "Import Android `rssStar.json` entries as raw-preserving RSS starred article rows",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "Android backup `rssStar.json` repository smoke fixture"
+    },
+    {
+      "androidFeature": "Subscription management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-006",
+      "iosRequirement": "Manage Android-compatible subscription sources with SwiftUI search, toggle, import, export, edit, delete, conflict preview, and local RSS/Atom/JSON feed preview while preserving raw fields",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SubscriptionManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Subscription refresh queue and unread state",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-007",
+      "iosRequirement": "Queue subscription refresh work, parse mock RSS/JSON feed responses into persistent items, preserve read state across refreshes, and record refresh logs without storing full response bodies",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SubscriptionRefreshService` and scheduler smoke fixture"
+    },
+    {
+      "androidFeature": "Subscription item management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-008",
+      "iosRequirement": "Show refreshed subscription items, filter unread entries, mark items read/unread, and delete item rows from the subscription management surface",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SubscriptionManagementViewModel` item management smoke fixture"
+    },
+    {
+      "androidFeature": "OPML subscription import/export",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "SUB-009",
+      "iosRequirement": "Import OPML outlines into Android-compatible subscription source envelopes, preserve outline attributes, and export current subscription sources as OPML",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "subscription-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SubscriptionOPMLCodec` and `SubscriptionManagementViewModel` OPML smoke fixture"
+    },
+    {
+      "androidFeature": "Compatibility asset persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "DATA-001",
+      "iosRequirement": "Persist book sources, TTS engines, replace rules, and Android backups with raw JSON fidelity",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "GRDB repository round-trip smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Source cookie persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "DATA-002",
+      "iosRequirement": "Store source cookies independently from compatibility asset JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "GRDB cookie store smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Android backup file persistence",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "android-golden-planned",
+      "evidenceGate": ".taskmaster/scripts/android-golden-plan.py",
+      "id": "DATA-003",
+      "iosRequirement": "Persist raw backup files as base64 rows keyed by backup id and path",
+      "matrixStatus": "Implemented",
+      "nextAction": "Collect and register Android output from the locked baseline for the planned case id(s).",
+      "plannedAndroidGoldenCases": [
+        "migration-assets-advanced.seed"
+      ],
+      "registeredAndroidGoldenCases": [],
+      "validation": "GRDB backup file set smoke fixture + `migration-assets-advanced.seed` golden plan"
+    },
+    {
+      "androidFeature": "Book source management UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-001",
+      "iosRequirement": "Provide SwiftUI list/search/toggle/import/export/delete surface backed by compatibility repository",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookSourceManagementViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Book source JSON document integration",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-002",
+      "iosRequirement": "Provide SwiftUI `FileDocument`, file importer, and file exporter for Android-compatible source JSON",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookSourceJSONDocument` smoke fixture"
+    },
+    {
+      "androidFeature": "Trace viewer UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-003",
+      "iosRequirement": "Provide SwiftUI read-only source trace viewer rows without response body rendering, use Android-style printable trace rows in source debug surfaces, and preserve/clear appended app-shell trace runs from home and search-result surfaces",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`SourceTraceViewer` and `ReadSourceTraceStore` smoke fixtures"
+    },
+    {
+      "androidFeature": "Compatibility import center UI core",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-004",
+      "iosRequirement": "Provide SwiftUI-backed file import surface over `CompatibilityImportRouter` for core assets and backup payloads",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportCenterViewModel` smoke fixture"
+    },
+    {
+      "androidFeature": "Import compliance confirmation",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-005",
+      "iosRequirement": "Require explicit authorized-content confirmation before importing user-controlled source, TTS, replace, or backup payloads",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportCenterViewModel` compliance smoke fixture"
+    },
+    {
+      "androidFeature": "Book source editing, grouping, conflicts, check, and debug",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-006",
+      "iosRequirement": "Edit Android-compatible book sources while preserving rule fields and unknown fields, summarize groups, persist Android-style source variables for `source.getVariable()`, preview/confirm overwrite imports, check sources with Android-style source-specific `ruleSearch.checkKeyWord`, info → TOC → content gating, Android-style invalid/prompt group cleanup, `js失效` versus `网站失效` failure grouping, final failure summaries, `respondTime`, and optional `wSourceComment` error-comment writeback, preview rendered search requests without network execution, and run Android-style source debug keys through search/detail/TOC/content pipeline traces",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`BookSourceManagementViewModel` editor/debug/source-variable smoke fixture + `BookSourceCheck runner` smoke fixture"
+    },
+    {
+      "androidFeature": "Import center per-asset conflict details",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-007",
+      "iosRequirement": "Show create/overwrite details for each incoming book source, TTS engine, and replace rule before commit, and expose migration-note counts after keep-both or merge imports",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportCenterViewModel` detail smoke fixture"
+    },
+    {
+      "androidFeature": "Import center non-file ingress",
+      "behaviorCompatible": "No",
+      "evidenceBucket": "full-xcode-device-qa-needed",
+      "evidenceGate": "READ_IOS_RELEASE_EVIDENCE_PATH=<ios-release-evidence.local.json> .taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "UI-008",
+      "iosRequirement": "Route share-extension data, URL Scheme payloads, clipboard text, and remote URL payloads through the same compliance-gated preview/commit path using injected remote fetchers",
+      "matrixStatus": "Implemented",
+      "nextAction": "Run full Xcode/device QA, then validate sanitized release evidence with ios-release-evidence-gate.py through READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "plannedAndroidGoldenCases": [],
+      "registeredAndroidGoldenCases": [],
+      "validation": "`CompatibilityImportCenterViewModel` ingress smoke fixture"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceMatrix": "docs/compatibility/parity-matrix.md",
+  "sourcePlannedCases": "docs/compatibility/android-golden/planned-cases.json",
+  "summary": {
+    "behaviorCompatibleRows": 0,
+    "buckets": {
+      "android-golden-planned": 189,
+      "external-webdav-qa-needed": 11,
+      "full-xcode-device-qa-needed": 22,
+      "release-gate-evidence-needed": 5
+    },
+    "equivalentRows": 0,
+    "plannedAndroidGoldenRows": 189,
+    "registeredAndroidGoldenRows": 0,
+    "rowsAwaitingExternalEvidence": 38,
+    "rowsStillNeedingBehaviorEvidencePlan": 0,
+    "rowsWithoutAndroidGoldenPlan": 38,
+    "totalRows": 227
+  }
+}

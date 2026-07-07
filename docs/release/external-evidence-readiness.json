@@ -1,0 +1,124 @@
+{
+  "asOf": "2026-07-04",
+  "checks": [
+    {
+      "evidence": {
+        "missingScripts": []
+      },
+      "gate": "test -x <gate-script>",
+      "id": "local-gates-ready",
+      "nextAction": "Restore or regenerate the missing gate scripts before collecting external evidence.",
+      "status": "complete",
+      "title": "Local evidence gates are present and executable"
+    },
+    {
+      "evidence": {
+        "plannedAndroidGoldenRows": 188,
+        "rowsAwaitingExternalEvidence": 38,
+        "rowsStillNeedingBehaviorEvidencePlan": 0,
+        "totalRows": 226
+      },
+      "gate": ".taskmaster/scripts/behavior-evidence-backlog.py --check",
+      "id": "behavior-evidence-plan-ready",
+      "nextAction": "Add Android golden planned cases or a documented external evidence route for every uncovered row.",
+      "status": "complete",
+      "title": "Every parity row has a behavior evidence route"
+    },
+    {
+      "evidence": {
+        "artifactLocked": true,
+        "artifactStatus": "Locked",
+        "artifactType": "apk",
+        "hasSha256OrFingerprint": true
+      },
+      "gate": ".taskmaster/scripts/android-artifact-evidence-gate.py",
+      "id": "android-artifact-locked",
+      "nextAction": "Lock an approved APK/source baseline with lock-android-artifact.py after local intake review.",
+      "status": "complete",
+      "title": "Android APK/source baseline is locked"
+    },
+    {
+      "evidence": {
+        "completeGateOutput": null,
+        "completeGatePassed": false,
+        "manifestStatus": "Awaiting Android Golden Outputs",
+        "registeredCases": 0
+      },
+      "gate": ".taskmaster/scripts/android-golden-complete-gate.py --mark-verified",
+      "id": "android-golden-verified",
+      "nextAction": "Collect Android outputs from the locked baseline, register them, then run android-golden-complete-gate.py --mark-verified.",
+      "status": "incomplete",
+      "title": "Android golden outputs are verified against the locked baseline"
+    },
+    {
+      "evidence": {
+        "gatePassed": false,
+        "provided": false,
+        "status": "missing"
+      },
+      "gate": ".taskmaster/scripts/android-device-apk-preflight-evidence-gate.py --evidence-path <android-device-apk-preflight.json>",
+      "id": "android-device-apk-preflight-evidence",
+      "nextAction": "Run android-device-apk-preflight.py --json on the Android evidence device and validate the saved JSON with android-device-apk-preflight-evidence-gate.py.",
+      "status": "incomplete",
+      "title": "Android evidence device APK preflight evidence is supplied and passed"
+    },
+    {
+      "evidence": {
+        "allBehaviorEquivalent": false,
+        "behaviorCompatibleRows": 0,
+        "equivalentRows": 0,
+        "totalRows": 226
+      },
+      "gate": ".taskmaster/scripts/promote-android-behavior-parity.py",
+      "id": "parity-behavior-promoted",
+      "nextAction": "Promote only verified rows with promote-android-behavior-parity.py after Android golden verification.",
+      "status": "incomplete",
+      "title": "Parity matrix behavior rows are promoted only after verified evidence"
+    },
+    {
+      "evidence": {
+        "gatePassed": false,
+        "provided": false,
+        "status": "missing"
+      },
+      "gate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path <provider-evidence.json>",
+      "id": "webdav-provider-evidence",
+      "nextAction": "Run WebDAV provider QA against a disposable provider account and pass the sanitized evidence path to this gate.",
+      "status": "incomplete",
+      "title": "External WebDAV provider evidence is supplied and passed"
+    },
+    {
+      "evidence": {
+        "gatePassed": false,
+        "provided": false,
+        "status": "missing"
+      },
+      "gate": ".taskmaster/scripts/ios-release-evidence-gate.py",
+      "id": "ios-release-evidence",
+      "nextAction": "Run full Xcode build/signing/device/screenshot/App Store/TestFlight QA and provide READ_IOS_RELEASE_EVIDENCE_PATH.",
+      "status": "incomplete",
+      "title": "Full Xcode/device/TestFlight release evidence is supplied and passed"
+    }
+  ],
+  "complete": false,
+  "inputs": {
+    "androidDevicePreflightEvidenceProvided": false,
+    "iosReleaseEvidenceProvided": false,
+    "webDAVProviderEvidenceProvided": false
+  },
+  "readyForExternalEvidenceCollection": true,
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "summary": {
+    "checks": 8,
+    "completeChecks": 3,
+    "incomplete": [
+      "android-golden-verified",
+      "android-device-apk-preflight-evidence",
+      "parity-behavior-promoted",
+      "webdav-provider-evidence",
+      "ios-release-evidence"
+    ],
+    "incompleteChecks": 5
+  }
+}

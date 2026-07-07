@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "status": "SyntheticCoverageOnly",
+  "checkedAt": "2026-07-06",
+  "description": "Machine-checked Android settings key audit for currently implemented synthetic coverage. This is not a locked real Android backup key inventory.",
+  "sourceEvidence": {
+    "androidBaselineEvidence": "docs/compatibility/android-baseline-evidence.json",
+    "artifactRequiredForCompleteAudit": true,
+    "currentEvidenceLimit": "No locked Android APK/source baseline or real Android backup artifact is available, so this file records implemented mapping coverage and synthetic XML preference coverage only."
+  },
+  "catalogKeys": [
+    {
+      "androidKey": "screenOrientation",
+      "iosKey": "reader.screenOrientation",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "keep_light",
+      "iosKey": "reader.keepLightSeconds",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "hideStatusBar",
+      "iosKey": "reader.hideStatusBar",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "hideNavigationBar",
+      "iosKey": "reader.hideNavigationBar",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "pageMode",
+      "iosKey": "reader.pageMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "textSize",
+      "iosKey": "reader.textSize",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "textAccentColor",
+      "iosKey": "reader.textAccentColor",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "underlineMode",
+      "iosKey": "reader.underlineMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "titleSize",
+      "iosKey": "reader.titleSize",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "titleTopSpacing",
+      "iosKey": "reader.titleTopSpacing",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "titleBottomSpacing",
+      "iosKey": "reader.titleBottomSpacing",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "paddingTop",
+      "iosKey": "reader.paddingTop",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "paddingBottom",
+      "iosKey": "reader.paddingBottom",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "paddingLeft",
+      "iosKey": "reader.paddingLeft",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "paddingRight",
+      "iosKey": "reader.paddingRight",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "headerPaddingTop",
+      "iosKey": "reader.headerPaddingTop",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "headerPaddingBottom",
+      "iosKey": "reader.headerPaddingBottom",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "headerPaddingLeft",
+      "iosKey": "reader.headerPaddingLeft",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "headerPaddingRight",
+      "iosKey": "reader.headerPaddingRight",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "footerPaddingTop",
+      "iosKey": "reader.footerPaddingTop",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "footerPaddingBottom",
+      "iosKey": "reader.footerPaddingBottom",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "footerPaddingLeft",
+      "iosKey": "reader.footerPaddingLeft",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "footerPaddingRight",
+      "iosKey": "reader.footerPaddingRight",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "showHeaderLine",
+      "iosKey": "reader.showHeaderLine",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "showFooterLine",
+      "iosKey": "reader.showFooterLine",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "tipColor",
+      "iosKey": "reader.tipColor",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "tipDividerColor",
+      "iosKey": "reader.tipDividerColor",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "readBodyToLh",
+      "iosKey": "reader.readBodyToDisplayCutout",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "paddingDisplayCutouts",
+      "iosKey": "reader.paddingDisplayCutouts",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "readBarStyleFollowPage",
+      "iosKey": "reader.readBarStyleFollowPage",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "showReadTitleAddition",
+      "iosKey": "reader.showReadTitleAddition",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "readUrlInBrowser",
+      "iosKey": "reader.readUrlInBrowser",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "pageTouchSlop",
+      "iosKey": "reader.pageTouchSlop",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "pageTouchClick",
+      "iosKey": "reader.pageTouchClick",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "clickRegionalConfig",
+      "iosKey": "reader.tapActions",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "showBrightnessView",
+      "iosKey": "reader.showBrightnessView",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "clickImgWay",
+      "iosKey": "reader.imageClickMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "optimizeRender",
+      "iosKey": "reader.optimizeRender",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "noAnimScrollPage",
+      "iosKey": "reader.noAnimScrollPage",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "expandTextMenu",
+      "iosKey": "reader.expandTextMenu",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "contentReadAloudMod",
+      "iosKey": "reader.contentSelectSpeakMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "customPageKey",
+      "iosKey": "reader.customPageKeys",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "doubleHorizontalPage",
+      "iosKey": "reader.doublePageMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "progressBarBehavior",
+      "iosKey": "reader.progressBarBehavior",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "useZhLayout",
+      "iosKey": "reader.useZhLayout",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "chineseConverterType",
+      "iosKey": "reader.chineseConversionMode",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "textFullJustify",
+      "iosKey": "reader.textFullJustify",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "textBottomJustify",
+      "iosKey": "reader.textBottomJustify",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "adaptSpecialStyle",
+      "iosKey": "reader.adaptsSpecialStyle",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "mouseWheelPage",
+      "iosKey": "reader.mouseWheelPageEnabled",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "volumeKeyPage",
+      "iosKey": "reader.volumeKeyPageEnabled",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "volumeKeyPageOnPlay",
+      "iosKey": "reader.volumeKeyPageDuringReadAloud",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "keyPageOnLongPress",
+      "iosKey": "reader.keyPageOnLongPress",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "selectText",
+      "iosKey": "reader.textSelectionEnabled",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "disableReturnKey",
+      "iosKey": "reader.disableReturnKey",
+      "group": "reading",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "bookSort",
+      "iosKey": "bookshelf.sort",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "changeSourceCheckAuthor",
+      "iosKey": "sourceSwitch.checkAuthor",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "changeSourceLoadInfo",
+      "iosKey": "sourceSwitch.loadInfo",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "changeSourceLoadToc",
+      "iosKey": "sourceSwitch.loadToc",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "changeSourceLoadWordCount",
+      "iosKey": "sourceSwitch.loadWordCount",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "autoChangeSource",
+      "iosKey": "sourceSwitch.autoChangeSource",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "batchChangeSourceDelay",
+      "iosKey": "sourceSwitch.batchDelaySeconds",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "searchGroup",
+      "iosKey": "sourceSwitch.searchGroup",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "showAddToShelfAlert",
+      "iosKey": "bookshelf.showAddToShelfAlert",
+      "group": "bookshelf",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "searchConcurrent",
+      "iosKey": "search.concurrentLimit",
+      "group": "search",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "timeout",
+      "iosKey": "network.timeout",
+      "group": "network",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "cacheSize",
+      "iosKey": "cache.chapterByteLimit",
+      "group": "cache",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "ttsSpeechRate",
+      "iosKey": "tts.speed",
+      "group": "tts",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "streamReadAloudAudio",
+      "iosKey": "reader.streamReadAloudAudio",
+      "group": "tts",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "webDavConfig",
+      "iosKey": "backup.webDAV",
+      "group": "backup",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "syncBookProgress",
+      "iosKey": "backup.syncBookProgress",
+      "group": "backup",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "syncBookProgressPlus",
+      "iosKey": "backup.syncBookProgressPlus",
+      "group": "backup",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "themeMode",
+      "iosKey": "appearance.theme",
+      "group": "appearance",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "recordLog",
+      "iosKey": "logs.traceEnabled",
+      "group": "logs",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "disclaimerAccepted",
+      "iosKey": "privacy.disclaimerAccepted",
+      "group": "privacy",
+      "disposition": "mapped",
+      "source": "AppSettingsCatalog.defaultItems"
+    },
+    {
+      "androidKey": "floatWindow",
+      "iosKey": "unsupported.floatWindow",
+      "group": "reading",
+      "disposition": "androidOnly",
+      "source": "AppSettingsCatalog.defaultItems",
+      "migrationNote": "Android overlay permission has no iOS equivalent; preserve as migration note and do not expose as a normal iOS setting."
+    }
+  ],
+  "sharedPreferenceFiles": [
+    {
+      "fileName": "config.xml",
+      "coverage": "syntheticFixture",
+      "keys": [
+        {
+          "key": "launcherIcon",
+          "valueTypes": ["string"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "readStyleSelect",
+          "valueTypes": ["int"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "hideStatusBar",
+          "valueTypes": ["boolean"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "hideNavigationBar",
+          "valueTypes": ["boolean"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        }
+      ]
+    },
+    {
+      "fileName": "videoConfig.xml",
+      "coverage": "syntheticFixture",
+      "keys": [
+        {
+          "key": "decoder",
+          "valueTypes": ["string"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "lastPosition",
+          "valueTypes": ["long"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "hardwareDecode",
+          "valueTypes": ["boolean"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        },
+        {
+          "key": "playbackRate",
+          "valueTypes": ["float"],
+          "disposition": "rawPreserved",
+          "source": "ReadCompatibilitySmokeTests XML fixture"
+        }
+      ]
+    }
+  ],
+  "completionRequirements": [
+    "Lock an Android APK or authoritative source baseline.",
+    "Collect config.xml and videoConfig.xml from a sanitized real Android backup artifact.",
+    "Merge real observed keys into this audit with source evidence.",
+    "Add Android golden outputs before changing any settings row to Behavior Compatible = Yes."
+  ]
+}

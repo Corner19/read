@@ -1,0 +1,4 @@
+{
+  "input": "hello [AD] synthetic SHOULD_NOT_CHANGE",
+  "androidExpected": "hello  synthetic SHOULD_NOT_CHANGE"
+}

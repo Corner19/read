@@ -1,0 +1,74 @@
+{
+  "input": {
+    "files": [
+      {
+        "fileName": "bookSource.json",
+        "content": "[]"
+      },
+      {
+        "fileName": "httpTTS.json",
+        "content": "[]"
+      },
+      {
+        "fileName": "replaceRule.json",
+        "content": "[]"
+      },
+      {
+        "fileName": "config.xml",
+        "content": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n  <string name=\"launcherIcon\">default</string>\n</map>\n"
+      },
+      {
+        "fileName": "readerAppearance.json",
+        "content": "[]"
+      },
+      {
+        "fileName": "unknown-extra.bin",
+        "content": "synthetic unknown bytes"
+      }
+    ]
+  },
+  "androidExpected": {
+    "fileNames": [
+      "bookSource.json",
+      "config.xml",
+      "httpTTS.json",
+      "readerAppearance.json",
+      "replaceRule.json",
+      "unknown-extra.bin"
+    ],
+    "fileCount": 6,
+    "classifications": [
+      {
+        "fileName": "bookSource.json",
+        "kind": "coreCompatibility",
+        "isParsedByCompatibilityCore": true
+      },
+      {
+        "fileName": "config.xml",
+        "kind": "observedAndroid",
+        "isParsedByCompatibilityCore": true
+      },
+      {
+        "fileName": "httpTTS.json",
+        "kind": "coreCompatibility",
+        "isParsedByCompatibilityCore": true
+      },
+      {
+        "fileName": "readerAppearance.json",
+        "kind": "syntheticCompatibility",
+        "isParsedByCompatibilityCore": true
+      },
+      {
+        "fileName": "replaceRule.json",
+        "kind": "coreCompatibility",
+        "isParsedByCompatibilityCore": true
+      },
+      {
+        "fileName": "unknown-extra.bin",
+        "kind": "unknown",
+        "isParsedByCompatibilityCore": false
+      }
+    ],
+    "preservedObservedAndroidFileNames": []
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "bookSourceName": "Synthetic Source",
+    "bookSourceUrl": "https://example.invalid/source",
+    "bookSourceGroup": "compatibility",
+    "enabled": true,
+    "searchUrl": "https://example.invalid/search?q={{key}}",
+    "ruleSearch": {
+      "bookList": "$.items[*]",
+      "name": "$.title",
+      "author": "$.author"
+    },
+    "unknownCompatibilityField": {
+      "mustPreserve": true
+    }
+  },
+  {
+    "bookSourceName": "Synthetic Source Two",
+    "bookSourceUrl": "https://two.example.invalid/source",
+    "bookSourceGroup": "compatibility",
+    "enabled": false,
+    "customOrder": 2,
+    "unknownCompatibilityField": {
+      "nested": [
+        "preserve",
+        "array"
+      ]
+    }
+  }
+]

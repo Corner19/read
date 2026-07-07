@@ -1,0 +1,19 @@
+{
+  "input": {
+    "keyword": "synthetic",
+    "mockResponse": {
+      "items": [
+        {
+          "rawTitle": "Book: Regex Synthetic"
+        }
+      ]
+    }
+  },
+  "androidExpected": {
+    "results": [
+      {
+        "name": "Regex Synthetic"
+      }
+    ]
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "status": "Awaiting Android Golden Outputs",
+  "description": "Synthetic Android golden cases to collect from the locked Android Legado artifact.",
+  "cases": [
+    {
+      "id": "bookmark-merge.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/bookmark-merge.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/bookmark-merge.seed.android.json",
+      "parityRows": ["BOOKMARK-003"]
+    },
+    {
+      "id": "backup-file-inventory.seed",
+      "kind": "backup",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/backup-file-inventory.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/backup-file-inventory.seed.android.json",
+      "parityRows": ["BAK-004", "BAK-005", "BAK-008"]
+    },
+    {
+      "id": "backup-migration.seed",
+      "kind": "backup",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/backup-migration.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/backup-migration.seed.android.json",
+      "parityRows": ["BAK-001", "BAK-002", "BAK-003", "BAK-006", "BAK-007"]
+    },
+    {
+      "id": "migration-assets-advanced.seed",
+      "kind": "backup",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/migration-assets-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/migration-assets-advanced.seed.android.json",
+      "parityRows": ["BAK-009", "BAK-010", "UPLOAD-001", "COVER-001", "COVER-002", "KEY-001", "BOOKMARK-001", "BOOKMARK-002", "BOOKMARK-004", "PROGRESS-001", "SEARCH-001", "THEME-001", "THEME-002", "THEME-003", "THEME-004", "DATA-001", "DATA-002", "DATA-003"]
+    },
+    {
+      "id": "bookshelf-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/bookshelf-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/bookshelf-advanced.seed.android.json",
+      "parityRows": ["SHELF-001", "SHELF-002", "SHELF-003", "SHELF-004", "SHELF-005", "SHELF-006", "SHELF-007"]
+    },
+    {
+      "id": "book-source-roundtrip.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/book-source-roundtrip.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/book-source-roundtrip.seed.android.json",
+      "parityRows": ["SRC-001"]
+    },
+    {
+      "id": "book-source-collection-roundtrip.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/book-source-collection-roundtrip.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/book-source-collection-roundtrip.seed.android.json",
+      "parityRows": ["SRC-003"]
+    },
+    {
+      "id": "direct-link-upload.seed",
+      "kind": "upload",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/direct-link-upload.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/direct-link-upload.seed.android.json",
+      "parityRows": ["UPLOAD-002", "UPLOAD-003"]
+    },
+    {
+      "id": "javascript-shim.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/javascript-shim.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/javascript-shim.seed.android.json",
+      "parityRows": ["RULE-011"]
+    },
+    {
+      "id": "keyboard-assist.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/keyboard-assist.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/keyboard-assist.seed.android.json",
+      "parityRows": ["KEY-002"]
+    },
+    {
+      "id": "parser-subset.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/parser-subset.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/parser-subset.seed.android.json",
+      "parityRows": ["RULE-002", "RULE-007", "RULE-008", "RULE-010", "RULE-015", "RULE-016", "RULE-017", "RULE-018"]
+    },
+    {
+      "id": "rule-net-advanced.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/rule-net-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/rule-net-advanced.seed.android.json",
+      "parityRows": ["RULE-001", "RULE-009", "RULE-013", "NET-003", "NET-004", "NET-006", "NET-007", "NET-010"]
+    },
+    {
+      "id": "replace.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace.seed.android.json",
+      "parityRows": ["PUR-002"]
+    },
+    {
+      "id": "replace-android-fields.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace-android-fields.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace-android-fields.seed.android.json",
+      "parityRows": ["PUR-002", "PUR-004", "PUR-007"]
+    },
+    {
+      "id": "replace-scope.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace-scope.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace-scope.seed.android.json",
+      "parityRows": ["PUR-003"]
+    },
+    {
+      "id": "replace-conversion.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace-conversion.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace-conversion.seed.android.json",
+      "parityRows": ["PUR-005"]
+    },
+    {
+      "id": "replace-rules-roundtrip.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace-rules-roundtrip.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace-rules-roundtrip.seed.android.json",
+      "parityRows": ["PUR-001"]
+    },
+    {
+      "id": "replace-advanced.seed",
+      "kind": "replace",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/replace-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/replace-advanced.seed.android.json",
+      "parityRows": ["PUR-006", "PUR-008", "PUR-009"]
+    },
+    {
+      "id": "rule-operators-expanded.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/rule-operators-expanded.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/rule-operators-expanded.seed.android.json",
+      "parityRows": ["RULE-012", "RULE-019"]
+    },
+    {
+      "id": "rule-put-get.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/rule-put-get.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/rule-put-get.seed.android.json",
+      "parityRows": ["RULE-014"]
+    },
+    {
+      "id": "reader-resume.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/reader-resume.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/reader-resume.seed.android.json",
+      "parityRows": ["PROGRESS-002"]
+    },
+    {
+      "id": "reader-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/reader-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/reader-advanced.seed.android.json",
+      "parityRows": ["READER-001", "READER-002", "READER-003", "READER-004", "READER-005", "READER-006"]
+    },
+    {
+      "id": "search-history-suggestions.seed",
+      "kind": "search",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/search-history-suggestions.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/search-history-suggestions.seed.android.json",
+      "parityRows": ["SEARCH-002"]
+    },
+    {
+      "id": "source-content.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-content.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-content.seed.android.json",
+      "parityRows": ["SRC-006"]
+    },
+    {
+      "id": "source-coordinator.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-coordinator.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-coordinator.seed.android.json",
+      "parityRows": ["NET-002", "SRC-007", "SRC-008", "SRC-011"]
+    },
+    {
+      "id": "source-request-inline.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-request-inline.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-request-inline.seed.android.json",
+      "parityRows": ["NET-001", "NET-008"]
+    },
+    {
+      "id": "source-request-phase.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-request-phase.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-request-phase.seed.android.json",
+      "parityRows": ["NET-005"]
+    },
+    {
+      "id": "source-retry-trace.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-retry-trace.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-retry-trace.seed.android.json",
+      "parityRows": ["NET-009", "TRACE-001", "TRACE-002", "TRACE-003"]
+    },
+    {
+      "id": "source-pipeline-advanced.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-pipeline-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-pipeline-advanced.seed.android.json",
+      "parityRows": ["SRC-009", "SRC-010", "SRC-013", "SRC-014", "SRC-015", "SRC-016", "SRC-017", "SRC-018"]
+    },
+    {
+      "id": "source-switch.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-switch.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-switch.seed.android.json",
+      "parityRows": ["SWITCH-001", "SWITCH-002", "SWITCH-003", "SWITCH-004", "SWITCH-005", "SWITCH-006", "SWITCH-007", "SWITCH-008", "SWITCH-009", "SWITCH-010"]
+    },
+    {
+      "id": "source-detail.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-detail.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-detail.seed.android.json",
+      "parityRows": ["SRC-004"]
+    },
+    {
+      "id": "source-explore.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-explore.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-explore.seed.android.json",
+      "parityRows": ["SRC-012", "SRC-019", "SRC-020"]
+    },
+    {
+      "id": "source-search-operators.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-search-operators.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-search-operators.seed.android.json",
+      "parityRows": ["RULE-003", "RULE-004", "RULE-005"]
+    },
+    {
+      "id": "source-search-regex.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-search-regex.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-search-regex.seed.android.json",
+      "parityRows": ["RULE-006"]
+    },
+    {
+      "id": "source-search.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-search.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-search.seed.android.json",
+      "parityRows": ["SRC-002"]
+    },
+    {
+      "id": "source-toc.seed",
+      "kind": "source",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/source-toc.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/source-toc.seed.android.json",
+      "parityRows": ["SRC-005"]
+    },
+    {
+      "id": "tts-request.seed",
+      "kind": "tts",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/tts-request.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/tts-request.seed.android.json",
+      "parityRows": ["TTS-006"]
+    },
+    {
+      "id": "tts-advanced.seed",
+      "kind": "tts",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/tts-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/tts-advanced.seed.android.json",
+      "parityRows": ["TTS-004", "TTS-008", "TTS-009", "TTS-010", "TTS-011"]
+    },
+    {
+      "id": "tts-engine-roundtrip.seed",
+      "kind": "tts",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/tts-engine-roundtrip.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/tts-engine-roundtrip.seed.android.json",
+      "parityRows": ["TTS-001"]
+    },
+    {
+      "id": "tts-android-fields.seed",
+      "kind": "tts",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/tts-android-fields.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/tts-android-fields.seed.android.json",
+      "parityRows": ["TTS-002", "TTS-003", "TTS-005", "TTS-007"]
+    },
+    {
+      "id": "scheduler-cache-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/scheduler-cache-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/scheduler-cache-advanced.seed.android.json",
+      "parityRows": ["UPDATE-001", "UPDATE-002", "UPDATE-003", "UPDATE-004", "UPDATE-005", "CACHE-001", "CACHE-002", "CACHE-003", "CACHE-004", "CACHE-005"]
+    },
+    {
+      "id": "subscription-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/subscription-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/subscription-advanced.seed.android.json",
+      "parityRows": ["SUB-001", "SUB-002", "SUB-003", "SUB-004", "SUB-005", "SUB-006", "SUB-007", "SUB-008", "SUB-009"]
+    },
+    {
+      "id": "comic-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/comic-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/comic-advanced.seed.android.json",
+      "parityRows": ["COMIC-001", "COMIC-002", "COMIC-003", "COMIC-004", "COMIC-005", "COMIC-006", "COMIC-007", "COMIC-008", "COMIC-009", "COMIC-010", "COMIC-011", "COMIC-012"]
+    },
+    {
+      "id": "local-books-advanced.seed",
+      "kind": "reader",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/local-books-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/local-books-advanced.seed.android.json",
+      "parityRows": ["LOCAL-001", "LOCAL-002", "LOCAL-003", "LOCAL-004", "LOCAL-005", "LOCAL-006", "LOCAL-007", "LOCAL-008", "LOCAL-009", "LOCAL-010", "LOCAL-011", "LOCAL-012", "LOCAL-013", "LOCAL-014", "LOCAL-015", "LOCAL-016", "LOCAL-017", "LOCAL-018", "LOCAL-019", "LOCAL-020", "LOCAL-021"]
+    },
+    {
+      "id": "settings-xml.seed",
+      "kind": "settings",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/settings-xml.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/settings-xml.seed.android.json",
+      "parityRows": ["SET-005", "VIDEO-001"]
+    },
+    {
+      "id": "settings-advanced.seed",
+      "kind": "settings",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/settings-advanced.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/settings-advanced.seed.android.json",
+      "parityRows": ["SET-001", "SET-002", "SET-003", "SET-004", "SET-006"]
+    },
+    {
+      "id": "web-login.seed",
+      "kind": "web",
+      "fixturePath": "Sources/ReadCompatibilitySmokeTests/Fixtures/golden/web-login.seed.json",
+      "plannedOutputPath": "docs/compatibility/android-golden/outputs/web-login.seed.android.json",
+      "parityRows": ["WEB-001", "WEB-002", "WEB-003"]
+    }
+  ]
+}

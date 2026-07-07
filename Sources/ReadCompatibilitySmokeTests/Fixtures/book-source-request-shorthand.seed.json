@@ -1,0 +1,11 @@
+{
+  "bookSourceName": "Synthetic Request Shorthand Source",
+  "bookSourceUrl": "https://request.example.invalid/shorthand-source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "searchUrl": "https://request.example.invalid/inline-search, {'method':'POST','body':'q={{key}}&page={page}','headers':{'X-Inline':'{page}'},'header':[{'name':'X-Inline-Array','value':'{{keyword}}'}],'charset':'gbk','contentType':'application/x-www-form-urlencoded','bodyJs':'JSON.stringify({items:JSON.parse(result).data})'}",
+  "header": "User-Agent: ReadCompatibility/{keyword}",
+  "unknownCompatibilityField": {
+    "mustPreserve": true
+  }
+}

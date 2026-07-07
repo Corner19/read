@@ -1,0 +1,14 @@
+.build/
+build/
+.swiftpm/
+DerivedData/
+Apps/ReadIOS/build/
+.DS_Store
+__pycache__/
+*.pyc
+*.xcuserstate
+xcuserdata/
+*.xcuserdata/
+*.xcuserdatad/
+docs/release/*.local.json
+docs/release/*.local/

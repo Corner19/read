@@ -1,0 +1,37 @@
+{
+  "bookSourceName": "Synthetic Request Source",
+  "bookSourceUrl": "https://request.example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "searchUrl": "https://request.example.invalid/search?q={{key}}&page={page}",
+  "searchMethod": "POST",
+  "searchBody": "{\"q\":\"{{key}}\",\"page\":{page}}",
+  "searchContentType": "application/json",
+  "exploreUrl": "https://request.example.invalid/explore/{{explore}}?page={page}",
+  "bookUrl": "{{bookUrl}}?detail=1",
+  "tocUrl": "{{bookUrl}}/toc?page={page}",
+  "tocMethod": "POST",
+  "tocBody": "{\"book\":\"{{bookUrl}}\",\"page\":{page}}",
+  "tocEncoding": "gbk",
+  "tocContentType": "application/json",
+  "tocHeaders": [
+    {
+      "name": "X-Phase-Array",
+      "value": "{{bookUrl}}"
+    },
+    "X-Phase-Line: {page}"
+  ],
+  "contentUrl": "{{chapterUrl}}?page={page}",
+  "contentHeader": "X-Chapter: {{chapterUrl}}",
+  "charset": "utf-8",
+  "header": {
+    "User-Agent": "ReadCompatibility/{{keyword}}",
+    "X-Page": "{page}"
+  },
+  "headers": {
+    "X-Global-Alias": "global-{page}"
+  },
+  "unknownCompatibilityField": {
+    "mustPreserve": true
+  }
+}

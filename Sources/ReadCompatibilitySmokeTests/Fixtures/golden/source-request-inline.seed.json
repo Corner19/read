@@ -1,0 +1,31 @@
+{
+  "input": {
+    "purpose": "search",
+    "keyword": "synthetic",
+    "page": 2,
+    "source": {
+      "bookSourceName": "Synthetic Request Shorthand Source",
+      "bookSourceUrl": "https://request.example.invalid/shorthand-source",
+      "bookSourceGroup": "compatibility",
+      "enabled": true,
+      "searchUrl": "https://request.example.invalid/inline-search, {'method':'POST','body':'q={{key}}&page={page}','headers':{'X-Inline':'{page}'},'header':[{'name':'X-Inline-Array','value':'{{keyword}}'}],'charset':'gbk','contentType':'application/x-www-form-urlencoded','bodyJs':'JSON.stringify({items:JSON.parse(result).data})'}",
+      "header": "User-Agent: ReadCompatibility/{keyword}",
+      "unknownCompatibilityField": {
+        "mustPreserve": true
+      }
+    }
+  },
+  "androidExpected": {
+    "method": "POST",
+    "url": "https://request.example.invalid/inline-search",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded; charset=gbk",
+      "User-Agent": "ReadCompatibility/synthetic",
+      "X-Inline": "2",
+      "X-Inline-Array": "synthetic"
+    },
+    "body": "q=synthetic&page=2",
+    "charset": "gbk",
+    "bodyJs": "JSON.stringify({items:JSON.parse(result).data})"
+  }
+}

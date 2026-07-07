@@ -1,0 +1,790 @@
+{
+  "input": {
+    "request": {
+      "currentSourceID": "source-a",
+      "bookTitle": "Synthetic Book",
+      "author": "Fixture Author",
+      "currentChapterTitle": "第001章 开始",
+      "allowsCurrentSource": false
+    },
+    "chapterSets": {
+      "basic": [
+        {
+          "title": "序章",
+          "url": "https://switch.example.invalid/chapter/0",
+          "order": 0
+        },
+        {
+          "title": "第1章 开始",
+          "url": "https://switch.example.invalid/chapter/1",
+          "order": 1
+        },
+        {
+          "title": "第2章 继续",
+          "url": "https://switch.example.invalid/chapter/2",
+          "order": 2
+        }
+      ],
+      "chineseNumbers": [
+        {
+          "title": "第12章 风起",
+          "url": "https://switch.example.invalid/chapter/12",
+          "order": 12
+        },
+        {
+          "title": "第20回 暗涌",
+          "url": "https://switch.example.invalid/chapter/20",
+          "order": 20
+        },
+        {
+          "title": "第102章 归途",
+          "url": "https://switch.example.invalid/chapter/102",
+          "order": 102
+        },
+        {
+          "title": "第200节 尾声",
+          "url": "https://switch.example.invalid/chapter/200",
+          "order": 200
+        }
+      ],
+      "volume": [
+        {
+          "title": "第一卷 第12章 风起",
+          "url": "https://switch.example.invalid/chapter/v1-12",
+          "order": 1
+        },
+        {
+          "title": "第二卷 第12章 风起",
+          "url": "https://switch.example.invalid/chapter/v2-12",
+          "order": 2
+        },
+        {
+          "title": "第二卷 第13章 余波",
+          "url": "https://switch.example.invalid/chapter/v2-13",
+          "order": 3
+        },
+        {
+          "title": "第12章 无卷候选",
+          "url": "https://switch.example.invalid/chapter/12",
+          "order": 4
+        }
+      ],
+      "fallbackOnly": [
+        {
+          "title": "番外",
+          "order": 0
+        }
+      ],
+      "empty": []
+    },
+    "chapterCases": [
+      {
+        "id": "numeric-padding",
+        "title": "第001章 开始",
+        "chaptersRef": "basic"
+      },
+      {
+        "id": "contains",
+        "title": "开始",
+        "chaptersRef": "basic"
+      },
+      {
+        "id": "fallback",
+        "title": "不存在的章节",
+        "chaptersRef": "basic"
+      },
+      {
+        "id": "missing",
+        "title": "不存在的章节",
+        "chaptersRef": "empty"
+      },
+      {
+        "id": "chinese-twelve",
+        "title": "第十二章 风起",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "chinese-twenty",
+        "title": "第二十回 暗涌",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "chinese-hundred",
+        "title": "第一百零二章 归途",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "traditional-chinese",
+        "title": "第兩百節 尾声",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "financial-chinese",
+        "title": "第壹佰零贰章 归途",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "digit-style-chinese",
+        "title": "第一〇二章 归途",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "full-width-digit",
+        "title": "第０１２章 风起",
+        "chaptersRef": "chineseNumbers"
+      },
+      {
+        "id": "non-chapter-ordinal",
+        "title": "第一次相遇",
+        "chaptersRef": "basic"
+      },
+      {
+        "id": "same-volume",
+        "title": "第二卷 第十二章 风起",
+        "chaptersRef": "volume"
+      },
+      {
+        "id": "no-volume-request",
+        "title": "第十二章 风起",
+        "chaptersRef": "volume"
+      },
+      {
+        "id": "no-volume-fallback",
+        "title": "第三卷 第十二章 风起",
+        "chaptersRef": "volume"
+      }
+    ],
+    "candidates": [
+      {
+        "sourceID": "source-a",
+        "sourceName": "Current Source",
+        "sourceOrder": 0,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "chaptersRef": "basic"
+      },
+      {
+        "sourceID": "source-b",
+        "sourceName": "Lower Priority Source",
+        "sourceOrder": 5,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "chaptersRef": "basic"
+      },
+      {
+        "sourceID": "source-c",
+        "sourceName": "Higher Priority Source",
+        "sourceGroup": "primary",
+        "sourceOrder": 1,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "bookURL": "https://switch.example.invalid/book",
+        "chaptersRef": "basic"
+      },
+      {
+        "sourceID": "source-d",
+        "sourceName": "Fallback Source",
+        "sourceOrder": 0,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "chaptersRef": "fallbackOnly"
+      },
+      {
+        "sourceID": "source-e",
+        "sourceName": "Wrong Book",
+        "sourceOrder": 0,
+        "bookName": "Different Book",
+        "author": "Fixture Author",
+        "chaptersRef": "basic"
+      }
+    ],
+    "repositoryBook": {
+      "id": "switch-book",
+      "title": "Synthetic Book",
+      "author": "Fixture Author",
+      "sourceID": "source-a",
+      "sourceName": "Current Source",
+      "bookURL": "https://switch-a.example.invalid/book"
+    },
+    "history": {
+      "targetSourceID": "source-c",
+      "historyID": "switch-history-1",
+      "switchedAt": "2026-07-04T13:00:00Z",
+      "currentChapter": {
+        "chaptersRef": "basic",
+        "index": 1
+      }
+    },
+    "automatic": {
+      "request": {
+        "currentSourceID": "source-a",
+        "bookTitle": "Synthetic Book",
+        "author": "Fixture Author",
+        "currentChapterTitle": "第001章 开始",
+        "allowsCurrentSource": false
+      },
+      "currentChapter": {
+        "chaptersRef": "basic",
+        "index": 1
+      },
+      "options": {
+        "searchOptions": {
+          "page": 1,
+          "deduplicatesResults": false
+        },
+        "maxSearchHits": 10,
+        "maxTOCPages": 1,
+        "loadsBookInfoWhenAvailable": true
+      },
+      "sources": [
+        {
+          "bookSourceName": "Current Source",
+          "bookSourceUrl": "source-a",
+          "customOrder": 0,
+          "enabled": true,
+          "searchUrl": "https://auto-current.example.invalid/search?q={keyword}",
+          "bookInfoUrl": "https://auto-current.example.invalid/detail/{bookUrl}",
+          "tocUrl": "https://auto-current.example.invalid/toc/{bookUrl}?page={pageNo}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title",
+            "author": "$.author",
+            "bookUrl": "$.url"
+          },
+          "ruleBookInfo": {
+            "name": "$.title",
+            "author": "$.author"
+          },
+          "ruleToc": {
+            "chapterList": "$.chapters[*]",
+            "chapterName": "$.title",
+            "chapterUrl": "$.url"
+          }
+        },
+        {
+          "bookSourceName": "Automatic Target Source",
+          "bookSourceUrl": "source-f",
+          "customOrder": 1,
+          "enabled": true,
+          "searchUrl": "https://auto-target.example.invalid/search?q={keyword}",
+          "bookInfoUrl": "https://auto-target.example.invalid/detail/{bookUrl}",
+          "tocUrl": "https://auto-target.example.invalid/toc/{bookUrl}?page={pageNo}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title",
+            "author": "$.author",
+            "bookUrl": "$.url"
+          },
+          "ruleBookInfo": {
+            "name": "$.title",
+            "author": "$.author"
+          },
+          "ruleToc": {
+            "chapterList": "$.chapters[*]",
+            "chapterName": "$.title",
+            "chapterUrl": "$.url"
+          }
+        },
+        {
+          "bookSourceName": "Automatic Missing URL Source",
+          "bookSourceUrl": "source-g",
+          "customOrder": 2,
+          "enabled": true,
+          "searchUrl": "https://auto-missing-url.example.invalid/search?q={keyword}",
+          "bookInfoUrl": "https://auto-missing-url.example.invalid/detail/{bookUrl}",
+          "tocUrl": "https://auto-missing-url.example.invalid/toc/{bookUrl}?page={pageNo}",
+          "ruleSearch": {
+            "bookList": "$.items[*]",
+            "name": "$.title",
+            "author": "$.author"
+          },
+          "ruleBookInfo": {
+            "name": "$.title",
+            "author": "$.author"
+          },
+          "ruleToc": {
+            "chapterList": "$.chapters[*]",
+            "chapterName": "$.title",
+            "chapterUrl": "$.url"
+          }
+        }
+      ],
+      "mockResponses": {
+        "https://auto-target.example.invalid/search?q=Synthetic Book": {
+          "statusCode": 200,
+          "body": {
+            "items": [
+              {
+                "title": "Synthetic Book",
+                "author": "Fixture Author",
+                "url": "book-1"
+              }
+            ]
+          }
+        },
+        "https://auto-target.example.invalid/detail/book-1": {
+          "statusCode": 200,
+          "body": {
+            "title": "Synthetic Book",
+            "author": "Fixture Author"
+          }
+        },
+        "https://auto-target.example.invalid/toc/book-1?page=1": {
+          "statusCode": 200,
+          "body": {
+            "chapters": [
+              {
+                "title": "第1章 开始",
+                "url": "chapter-1"
+              },
+              {
+                "title": "第2章 继续",
+                "url": "chapter-2"
+              }
+            ]
+          }
+        },
+        "https://auto-missing-url.example.invalid/search?q=Synthetic Book": {
+          "statusCode": 200,
+          "body": {
+            "items": [
+              {
+                "title": "Synthetic Book",
+                "author": "Fixture Author"
+              }
+            ]
+          }
+        }
+      },
+      "confirmation": {
+        "historyID": "switch-history-2",
+        "switchedAt": "2026-07-04T14:00:00Z"
+      }
+    }
+  },
+  "androidExpected": {
+    "chapterMatches": [
+      {
+        "id": "numeric-padding",
+        "match": {
+          "requestedTitle": "第001章 开始",
+          "matchedTitle": "第1章 开始",
+          "matchedURL": "https://switch.example.invalid/chapter/1",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "contains",
+        "match": {
+          "requestedTitle": "开始",
+          "matchedTitle": "第1章 开始",
+          "matchedURL": "https://switch.example.invalid/chapter/1",
+          "score": 0.7,
+          "kind": "contains"
+        }
+      },
+      {
+        "id": "fallback",
+        "match": {
+          "requestedTitle": "不存在的章节",
+          "matchedTitle": "序章",
+          "matchedURL": "https://switch.example.invalid/chapter/0",
+          "score": 0.1,
+          "kind": "fallbackFirst"
+        }
+      },
+      {
+        "id": "missing",
+        "match": {
+          "requestedTitle": "不存在的章节",
+          "matchedTitle": null,
+          "matchedURL": null,
+          "score": 0,
+          "kind": "missing"
+        }
+      },
+      {
+        "id": "chinese-twelve",
+        "match": {
+          "requestedTitle": "第十二章 风起",
+          "matchedTitle": "第12章 风起",
+          "matchedURL": "https://switch.example.invalid/chapter/12",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "chinese-twenty",
+        "match": {
+          "requestedTitle": "第二十回 暗涌",
+          "matchedTitle": "第20回 暗涌",
+          "matchedURL": "https://switch.example.invalid/chapter/20",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "chinese-hundred",
+        "match": {
+          "requestedTitle": "第一百零二章 归途",
+          "matchedTitle": "第102章 归途",
+          "matchedURL": "https://switch.example.invalid/chapter/102",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "traditional-chinese",
+        "match": {
+          "requestedTitle": "第兩百節 尾声",
+          "matchedTitle": "第200节 尾声",
+          "matchedURL": "https://switch.example.invalid/chapter/200",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "financial-chinese",
+        "match": {
+          "requestedTitle": "第壹佰零贰章 归途",
+          "matchedTitle": "第102章 归途",
+          "matchedURL": "https://switch.example.invalid/chapter/102",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "digit-style-chinese",
+        "match": {
+          "requestedTitle": "第一〇二章 归途",
+          "matchedTitle": "第102章 归途",
+          "matchedURL": "https://switch.example.invalid/chapter/102",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "full-width-digit",
+        "match": {
+          "requestedTitle": "第０１２章 风起",
+          "matchedTitle": "第12章 风起",
+          "matchedURL": "https://switch.example.invalid/chapter/12",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "non-chapter-ordinal",
+        "match": {
+          "requestedTitle": "第一次相遇",
+          "matchedTitle": "序章",
+          "matchedURL": "https://switch.example.invalid/chapter/0",
+          "score": 0.1,
+          "kind": "fallbackFirst"
+        }
+      },
+      {
+        "id": "same-volume",
+        "match": {
+          "requestedTitle": "第二卷 第十二章 风起",
+          "matchedTitle": "第二卷 第12章 风起",
+          "matchedURL": "https://switch.example.invalid/chapter/v2-12",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "no-volume-request",
+        "match": {
+          "requestedTitle": "第十二章 风起",
+          "matchedTitle": "第一卷 第12章 风起",
+          "matchedURL": "https://switch.example.invalid/chapter/v1-12",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      },
+      {
+        "id": "no-volume-fallback",
+        "match": {
+          "requestedTitle": "第三卷 第十二章 风起",
+          "matchedTitle": "第12章 无卷候选",
+          "matchedURL": "https://switch.example.invalid/chapter/12",
+          "score": 0.85,
+          "kind": "numeric"
+        }
+      }
+    ],
+    "rankedCandidates": [
+      {
+        "sourceID": "source-d",
+        "sourceName": "Fallback Source",
+        "sourceGroup": null,
+        "sourceOrder": 0,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "bookURL": null,
+        "chapterCount": 1,
+        "matchedChapter": {
+          "requestedTitle": "第001章 开始",
+          "matchedTitle": "番外",
+          "matchedURL": null,
+          "score": 0.1,
+          "kind": "fallbackFirst"
+        },
+        "bookTitleScore": 1,
+        "authorScore": 1,
+        "totalScore": 0.8650000000000001
+      },
+      {
+        "sourceID": "source-c",
+        "sourceName": "Higher Priority Source",
+        "sourceGroup": "primary",
+        "sourceOrder": 1,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "bookURL": "https://switch.example.invalid/book",
+        "chapterCount": 3,
+        "matchedChapter": {
+          "requestedTitle": "第001章 开始",
+          "matchedTitle": "第1章 开始",
+          "matchedURL": "https://switch.example.invalid/chapter/1",
+          "score": 0.85,
+          "kind": "numeric"
+        },
+        "bookTitleScore": 1,
+        "authorScore": 1,
+        "totalScore": 0.9775
+      },
+      {
+        "sourceID": "source-b",
+        "sourceName": "Lower Priority Source",
+        "sourceGroup": null,
+        "sourceOrder": 5,
+        "bookName": "Synthetic Book",
+        "author": "Fixture Author",
+        "bookURL": null,
+        "chapterCount": 3,
+        "matchedChapter": {
+          "requestedTitle": "第001章 开始",
+          "matchedTitle": "第1章 开始",
+          "matchedURL": "https://switch.example.invalid/chapter/1",
+          "score": 0.85,
+          "kind": "numeric"
+        },
+        "bookTitleScore": 1,
+        "authorScore": 1,
+        "totalScore": 0.9775
+      }
+    ],
+    "bestCandidateID": "source-d",
+    "manualHistory": {
+      "history": {
+        "id": "switch-history-1",
+        "bookID": "switch-book",
+        "bookTitle": "Synthetic Book",
+        "author": "Fixture Author",
+        "from": {
+          "sourceID": "source-a",
+          "sourceName": "Current Source",
+          "bookURL": "https://switch-a.example.invalid/book",
+          "chapterTitle": "第1章 开始",
+          "chapterURL": "https://switch.example.invalid/chapter/1",
+          "chapterIndex": 1
+        },
+        "to": {
+          "sourceID": "source-c",
+          "sourceName": "Higher Priority Source",
+          "bookURL": "https://switch.example.invalid/book",
+          "chapterTitle": "第1章 开始",
+          "chapterURL": "https://switch.example.invalid/chapter/1",
+          "chapterIndex": 1
+        },
+        "matchedChapterKind": "numeric",
+        "score": 0.9775,
+        "switchedAt": "2026-07-04T13:00:00Z"
+      },
+      "storedHistoryCount": 1,
+      "bookAfterSwitch": {
+        "id": "switch-book",
+        "title": "Synthetic Book",
+        "author": "Fixture Author",
+        "sourceID": "source-c",
+        "sourceName": "Higher Priority Source",
+        "bookURL": "https://switch.example.invalid/book"
+      },
+      "rollbackPlan": {
+        "historyID": "switch-history-1",
+        "bookID": "switch-book",
+        "restored": {
+          "sourceID": "source-a",
+          "sourceName": "Current Source",
+          "bookURL": "https://switch-a.example.invalid/book",
+          "chapterTitle": "第1章 开始",
+          "chapterURL": "https://switch.example.invalid/chapter/1",
+          "chapterIndex": 1
+        }
+      },
+      "bookAfterRollback": {
+        "id": "switch-book",
+        "title": "Synthetic Book",
+        "author": "Fixture Author",
+        "sourceID": "source-a",
+        "sourceName": "Current Source",
+        "bookURL": "https://switch-a.example.invalid/book"
+      }
+    },
+    "automatic": {
+      "searchSkippedSourceIDs": [
+        "source-a"
+      ],
+      "rankedResults": [
+        {
+          "sourceID": "source-f",
+          "sourceName": "Automatic Target Source",
+          "sourceGroup": null,
+          "sourceOrder": 1,
+          "bookName": "Synthetic Book",
+          "author": "Fixture Author",
+          "bookURL": "book-1",
+          "chapterCount": 2,
+          "matchedChapter": {
+            "requestedTitle": "第001章 开始",
+            "matchedTitle": "第1章 开始",
+            "matchedURL": "chapter-1",
+            "score": 0.85,
+            "kind": "numeric"
+          },
+          "bookTitleScore": 1,
+          "authorScore": 1,
+          "totalScore": 0.9775
+        }
+      ],
+      "candidateFailures": [
+        {
+          "sourceID": "source-g",
+          "sourceName": "Automatic Missing URL Source",
+          "message": "missingBookURL",
+          "statusCode": null,
+          "kind": "missingRule"
+        }
+      ],
+      "capturedRequests": [
+        {
+          "method": "GET",
+          "url": "https://auto-target.example.invalid/search?q=Synthetic Book",
+          "headers": {},
+          "body": null,
+          "charset": "utf-8"
+        },
+        {
+          "method": "GET",
+          "url": "https://auto-missing-url.example.invalid/search?q=Synthetic Book",
+          "headers": {},
+          "body": null,
+          "charset": "utf-8"
+        },
+        {
+          "method": "GET",
+          "url": "https://auto-target.example.invalid/detail/book-1",
+          "headers": {},
+          "body": null,
+          "charset": "utf-8"
+        },
+        {
+          "method": "GET",
+          "url": "https://auto-target.example.invalid/toc/book-1?page=1",
+          "headers": {},
+          "body": null,
+          "charset": "utf-8"
+        }
+      ],
+      "confirmation": {
+        "selectedCandidateID": "source-f\u001Fbook-1",
+        "candidates": [
+          {
+            "id": "source-f\u001Fbook-1",
+            "sourceID": "source-f",
+            "sourceName": "Automatic Target Source",
+            "sourceGroup": null,
+            "sourceOrder": 1,
+            "bookName": "Synthetic Book",
+            "author": "Fixture Author",
+            "bookURL": "book-1",
+            "latestChapterTitle": null,
+            "matchedChapterTitle": "第1章 开始",
+            "matchedChapterKind": "numeric",
+            "chapterWordCountText": null,
+            "chapterWordCount": null,
+            "wordCountElapsedMilliseconds": null,
+            "userScore": 0,
+            "sourceScore": 0,
+            "score": 0.9775
+          }
+        ],
+        "candidateFailures": [
+          {
+            "sourceID": "source-g",
+            "sourceName": "Automatic Missing URL Source",
+            "message": "missingBookURL",
+            "statusCode": null,
+            "kind": "missingRule"
+          }
+        ],
+        "confirmedHistory": {
+          "id": "switch-history-2",
+          "bookID": "switch-book",
+          "bookTitle": "Synthetic Book",
+          "author": "Fixture Author",
+          "from": {
+            "sourceID": "source-a",
+            "sourceName": "Current Source",
+            "bookURL": "https://switch-a.example.invalid/book",
+            "chapterTitle": "第1章 开始",
+            "chapterURL": "https://switch.example.invalid/chapter/1",
+            "chapterIndex": 1
+          },
+          "to": {
+            "sourceID": "source-f",
+            "sourceName": "Automatic Target Source",
+            "bookURL": "book-1",
+            "chapterTitle": "第1章 开始",
+            "chapterURL": "chapter-1",
+            "chapterIndex": 0
+          },
+          "matchedChapterKind": "numeric",
+          "score": 0.9775,
+          "switchedAt": "2026-07-04T14:00:00Z"
+        },
+        "bookAfterConfirm": {
+          "id": "switch-book",
+          "title": "Synthetic Book",
+          "author": "Fixture Author",
+          "sourceID": "source-f",
+          "sourceName": "Automatic Target Source",
+          "bookURL": "book-1"
+        },
+        "rollbackPlan": {
+          "historyID": "switch-history-2",
+          "bookID": "switch-book",
+          "restored": {
+            "sourceID": "source-a",
+            "sourceName": "Current Source",
+            "bookURL": "https://switch-a.example.invalid/book",
+            "chapterTitle": "第1章 开始",
+            "chapterURL": "https://switch.example.invalid/chapter/1",
+            "chapterIndex": 1
+          }
+        },
+        "bookAfterRollback": {
+          "id": "switch-book",
+          "title": "Synthetic Book",
+          "author": "Fixture Author",
+          "sourceID": "source-a",
+          "sourceName": "Current Source",
+          "bookURL": "https://switch-a.example.invalid/book"
+        }
+      }
+    }
+  }
+}

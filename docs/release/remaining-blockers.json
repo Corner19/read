@@ -1,0 +1,211 @@
+{
+  "activeBlockers": [
+    {
+      "evidence": {
+        "completeGateOutput": null,
+        "completeGatePassed": false,
+        "manifestStatus": "Awaiting Android Golden Outputs",
+        "plannedCases": 47,
+        "plannedRows": 189,
+        "registeredCases": 0,
+        "registeredRows": 0
+      },
+      "gates": [
+        ".taskmaster/scripts/android-golden-plan.py",
+        ".taskmaster/scripts/register-android-golden-bundle.py",
+        ".taskmaster/scripts/android-golden-complete-gate.py"
+      ],
+      "id": "android-golden-outputs-unverified",
+      "requiredAction": "Generate outputs from the locked Android baseline, register them with register-android-golden-bundle.py --register, then pass android-golden-complete-gate.py --mark-verified.",
+      "severity": "critical",
+      "title": "Android golden outputs are not verified"
+    },
+    {
+      "evidence": {
+        "artifactSha256": "87c27df3602c94f8c527253ba647919602da62e7bfaaa10b2ce65897e38c3d6e",
+        "artifactType": "apk",
+        "evidenceGateReady": true,
+        "externalReadinessCheck": "android-device-apk-preflight-evidence",
+        "packageNameDefault": "io.legado.app.release",
+        "preflightGateReady": true
+      },
+      "gates": [
+        ".taskmaster/scripts/android-device-apk-preflight.py",
+        ".taskmaster/scripts/android-device-apk-preflight-evidence-gate.py",
+        ".taskmaster/scripts/external-evidence-readiness-gate.py --require-complete"
+      ],
+      "id": "android-device-apk-preflight-evidence-missing",
+      "requiredAction": "Run android-device-apk-preflight.py --json on the Android evidence device before output collection, save the sanitized JSON evidence, and validate it with android-device-apk-preflight-evidence-gate.py.",
+      "severity": "critical",
+      "title": "Android evidence device APK preflight evidence is not supplied"
+    },
+    {
+      "evidence": {
+        "behaviorCompatibleRows": 0,
+        "equivalentRows": 0,
+        "totalRows": 227
+      },
+      "gates": [
+        ".taskmaster/scripts/promote-android-behavior-parity.py",
+        ".taskmaster/scripts/promote-external-behavior-parity.py",
+        ".taskmaster/scripts/parity-regression.py"
+      ],
+      "id": "parity-matrix-behavior-not-complete",
+      "requiredAction": "Promote Android-golden rows only after verified Android outputs, then promote WebDAV/full-Xcode/release-gate rows only after their external evidence gates pass, until every required parity row can honestly be marked Behavior Compatible = Yes / Equivalent.",
+      "severity": "critical",
+      "title": "Parity matrix cannot claim complete Android behavior equivalence"
+    },
+    {
+      "evidence": {
+        "currentGate": ".taskmaster/scripts/xcode-app-build-gate.sh skips on Command Line Tools-only machines unless READ_REQUIRE_FULL_XCODE=1 is set.",
+        "evidenceGate": ".taskmaster/scripts/ios-release-evidence-gate.py accepts sanitized full-Xcode/device/TestFlight evidence through READ_IOS_RELEASE_EVIDENCE_PATH.",
+        "releaseEvidenceDoc": "docs/release/ios-release-qa.md",
+        "xcodeProject": "Apps/ReadIOS/ReadIOS.xcodeproj"
+      },
+      "gates": [
+        ".taskmaster/scripts/xcode-app-build-gate.sh",
+        ".taskmaster/scripts/ios-release-evidence-gate.py",
+        ".taskmaster/scripts/testflight-gate.sh"
+      ],
+      "id": "full-xcode-signing-and-device-qa",
+      "requiredAction": "Run the Xcode build gate on a full Xcode machine with signing assets, then complete device QA, screenshots, App Store Connect metadata, and TestFlight upload checks.",
+      "severity": "high",
+      "title": "Full iOS release validation still requires external Apple tooling"
+    },
+    {
+      "evidence": {
+        "evidenceFileGate": ".taskmaster/scripts/webdav-provider-evidence-gate.py --evidence-path validates sanitized real provider evidence files.",
+        "evidenceGateReady": true,
+        "externalGate": ".taskmaster/scripts/webdav-provider-qa.sh skips until READ_WEBDAV_* credentials are supplied.",
+        "localInterop": "swift run ReadWebDAVInteropTests",
+        "sanitizedEvidence": "READ_WEBDAV_EVIDENCE_PATH writes provider status, hashes, operation names, and redaction flags without credentials or full URLs."
+      },
+      "gates": [
+        "swift run ReadWebDAVInteropTests",
+        ".taskmaster/scripts/webdav-provider-qa.sh",
+        ".taskmaster/scripts/webdav-provider-evidence-gate.py"
+      ],
+      "id": "external-webdav-provider-qa",
+      "requiredAction": "Run webdav-provider-qa.sh with READ_WEBDAV_EVIDENCE_PATH against a disposable real provider account, then validate the sanitized evidence file with webdav-provider-evidence-gate.py --evidence-path before claiming provider-specific interoperability.",
+      "severity": "medium",
+      "title": "External WebDAV provider interoperability is opt-in evidence"
+    }
+  ],
+  "asOf": "2026-07-04",
+  "localReadiness": {
+    "artifactAcquisitionPlan": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-artifact-acquisition-plan.py"
+    },
+    "artifactIntakeChecklist": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-artifact-intake-checklist.py"
+    },
+    "artifactIntakeGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-artifact-intake-gate.py"
+    },
+    "artifactLockDryRunGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-artifact-lock-dry-run-gate.py"
+    },
+    "behaviorEvidenceBacklog": {
+      "executable": true,
+      "script": ".taskmaster/scripts/behavior-evidence-backlog.py"
+    },
+    "deviceApkPreflight": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-device-apk-preflight.py"
+    },
+    "deviceApkPreflightEvidenceGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-device-apk-preflight-evidence-gate.py"
+    },
+    "deviceApkPreflightGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-device-apk-preflight-gate.py"
+    },
+    "externalBehaviorPromoter": {
+      "executable": true,
+      "script": ".taskmaster/scripts/promote-external-behavior-parity.py"
+    },
+    "externalEvidencePacket": {
+      "executable": true,
+      "script": ".taskmaster/scripts/external-evidence-packet.py"
+    },
+    "externalEvidenceReadinessGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/external-evidence-readiness-gate.py"
+    },
+    "externalReadinessCompleteSimulationGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/external-evidence-readiness-complete-simulation-gate.py"
+    },
+    "goldenBundleRegister": {
+      "executable": true,
+      "script": ".taskmaster/scripts/register-android-golden-bundle.py"
+    },
+    "goldenCollectionContract": {
+      "bundlePath": "android-golden-collection-contract.json",
+      "checkedBy": ".taskmaster/scripts/audit-android-golden-collection.py",
+      "generatedBy": ".taskmaster/scripts/export-android-golden-bundle.py",
+      "requiredByDryRun": true
+    },
+    "goldenCollectionDryRun": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-golden-collection-dry-run.py"
+    },
+    "iosReleaseEvidenceGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/ios-release-evidence-gate.py"
+    },
+    "postLockSimulationGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/android-post-lock-simulation-gate.py"
+    },
+    "webDAVProviderEvidenceGate": {
+      "executable": true,
+      "script": ".taskmaster/scripts/webdav-provider-evidence-gate.py"
+    },
+    "webDAVProviderQA": {
+      "executable": true,
+      "script": ".taskmaster/scripts/webdav-provider-qa.sh"
+    }
+  },
+  "postLockSequence": [
+    "Run discover-android-baseline.py to refresh official evidence.",
+    "Run android-artifact-intake-checklist.py against the approved local APK/source candidate.",
+    "Lock an APK/source baseline with lock-android-artifact.py.",
+    "For APK baselines, run android-device-apk-preflight.py --json on the Android evidence device and validate the saved evidence before collection.",
+    "Export the collection bundle with export-android-golden-bundle.py.",
+    "Use android-golden-collection-contract.json as the Android-side output shape and safety contract.",
+    "Generate Android outputs from the locked baseline.",
+    "Audit the output bundle with audit-android-golden-collection.py.",
+    "Register every output with register-android-golden-bundle.py --register, or register individual outputs with register-android-golden-case.py.",
+    "Run android-golden-complete-gate.py --mark-verified.",
+    "Promote verified rows with promote-android-behavior-parity.py.",
+    "Promote externally evidenced rows with promote-external-behavior-parity.py after WebDAV/iOS/release evidence gates pass.",
+    "Run checkpoint-compatibility.sh and testflight-gate.sh."
+  ],
+  "schemaVersion": 1,
+  "summary": {
+    "androidArtifactLocked": true,
+    "androidDeviceApkPreflightEvidencePassed": false,
+    "androidDeviceApkPreflightEvidenceRequired": true,
+    "androidGoldenManifestStatus": "Awaiting Android Golden Outputs",
+    "androidGoldenOutputsVerified": false,
+    "behaviorCompatibleRows": 0,
+    "canClaimCompleteAndroidBehaviorParity": false,
+    "equivalentRows": 0,
+    "formatCompatibleRows": 227,
+    "implementedRows": 227,
+    "plannedAndroidGoldenCases": 47,
+    "plannedAndroidGoldenRows": 189,
+    "policyAllowsBehaviorCompatible": false,
+    "policyAllowsEquivalentStatus": false,
+    "registeredAndroidGoldenCases": 0,
+    "registeredAndroidGoldenRows": 0,
+    "roundTripCompatibleRows": 87,
+    "totalRows": 227
+  }
+}

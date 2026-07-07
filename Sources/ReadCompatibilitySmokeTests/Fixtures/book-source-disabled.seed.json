@@ -1,0 +1,12 @@
+{
+  "bookSourceName": "Synthetic Disabled Source",
+  "bookSourceUrl": "https://disabled.example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": false,
+  "searchUrl": "https://disabled.example.invalid/search?q={{key}}",
+  "ruleSearch": {
+    "bookList": "$.items[*]",
+    "name": "$.title",
+    "author": "$.author"
+  }
+}

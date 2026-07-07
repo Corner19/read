@@ -1,0 +1,36 @@
+{
+  "bookSourceName": "Synthetic Pipeline Source",
+  "bookSourceUrl": "https://pipeline.example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "bookUrl": "{{bookUrl}}?detail=1",
+  "tocUrl": "{{bookUrl}}/toc?page={page}",
+  "contentUrl": "{{chapterUrl}}?page={page}",
+  "ruleBookInfo": {
+    "name": "$.title",
+    "author": "$.author",
+    "kind": "$.category",
+    "coverUrl": "$.cover",
+    "intro": "$.intro##\\s+## ",
+    "latestChapterTitle": "$.latest",
+    "updateTime": "$.updated"
+  },
+  "ruleToc": {
+    "chapterList": "$.chapters[*]",
+    "chapterName": "$.title",
+    "chapterUrl": "$.url",
+    "updateTime": "$.info",
+    "isVip": "$.vip",
+    "isPay": "$.pay",
+    "isVolume": "$.volume",
+    "nextTocUrl": "$.next"
+  },
+  "ruleContent": {
+    "content": "$.paragraphs[*]",
+    "nextContentUrl": "$.next",
+    "imageUrls": "$.images[*]"
+  },
+  "unknownCompatibilityField": {
+    "mustPreserve": true
+  }
+}

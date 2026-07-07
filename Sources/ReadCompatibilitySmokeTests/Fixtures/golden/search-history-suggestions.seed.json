@@ -1,0 +1,50 @@
+{
+  "kind": "search",
+  "input": {
+    "histories": [
+      {
+        "keyword": "Synthetic",
+        "time": 1720000000000,
+        "sourceName": "Older Source",
+        "sourceUrl": "https://older.example.invalid/source",
+        "unknownCompatibilityField": "preserve-older-search"
+      },
+      {
+        "keyword": "synthetic",
+        "time": 1720009000000,
+        "sourceName": "Newer Source",
+        "sourceUrl": "https://newer.example.invalid/source",
+        "unknownCompatibilityField": "preserve-newer-search"
+      },
+      {
+        "keyword": "Another Book",
+        "time": 1720008000000,
+        "sourceName": "Another Source"
+      },
+      {
+        "keyword": "Ｓｙｎｔｈｅｔｉｃ Side Story",
+        "time": 1720007000000,
+        "sourceName": "Wide Source"
+      },
+      "Loose Query"
+    ],
+    "query": "synthetic",
+    "limit": 2
+  },
+  "androidExpected": {
+    "suggestions": [
+      {
+        "keyword": "synthetic",
+        "sourceName": "Newer Source",
+        "searchedAt": "1720009000000",
+        "duplicateCount": 2
+      },
+      {
+        "keyword": "Ｓｙｎｔｈｅｔｉｃ Side Story",
+        "sourceName": "Wide Source",
+        "searchedAt": "1720007000000",
+        "duplicateCount": 1
+      }
+    ]
+  }
+}

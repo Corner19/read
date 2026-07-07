@@ -1,0 +1,64 @@
+{
+  "kind": "reader",
+  "input": {
+    "bookmarks": [
+      {
+        "bookName": "Bookmark Synthetic Book",
+        "bookAuthor": "Bookmark Author",
+        "chapterIndex": 2,
+        "chapterPos": 42,
+        "chapterName": "Chapter Three",
+        "bookText": "same selection",
+        "content": "older note",
+        "time": "1720000000000",
+        "unknownCompatibilityField": "preserve-older-bookmark"
+      },
+      {
+        "bookName": "bookmark synthetic book",
+        "bookAuthor": "Bookmark Author",
+        "chapterIndex": 2,
+        "chapterPos": 42,
+        "chapterName": "Chapter Three",
+        "bookText": "same selection",
+        "content": "newer note",
+        "time": "1720009000000",
+        "unknownCompatibilityField": "preserve-newer-bookmark"
+      },
+      {
+        "bookName": "Bookmark Synthetic Book",
+        "bookAuthor": "Bookmark Author",
+        "chapterIndex": 2,
+        "chapterPos": 80,
+        "chapterName": "Chapter Three",
+        "bookText": "different selection",
+        "content": "independent note",
+        "time": "1720005000000"
+      }
+    ]
+  },
+  "androidExpected": {
+    "keepLatest": {
+      "bookmarks": [
+        {
+          "bookName": "bookmark synthetic book",
+          "chapterPosition": 42,
+          "content": "newer note",
+          "time": "1720009000000"
+        },
+        {
+          "bookName": "Bookmark Synthetic Book",
+          "chapterPosition": 80,
+          "content": "independent note",
+          "time": "1720005000000"
+        }
+      ],
+      "conflicts": [
+        {
+          "duplicateCount": 2,
+          "keptTime": "1720009000000"
+        }
+      ]
+    },
+    "keepAllCount": 3
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "input": {
+    "text": "hello synthetic",
+    "voice": "seed"
+  },
+  "androidExpected": {
+    "method": "POST",
+    "url": "https://tts.example.invalid/speak",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Test": "compat",
+      "X-Voice-Alias": "seed"
+    },
+    "body": "{\"text\":\"hello synthetic\",\"voice\":\"seed\"}"
+  }
+}

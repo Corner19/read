@@ -1,0 +1,20 @@
+{
+  "name": "Synthetic TTS",
+  "url": "https://tts.example.invalid/speak",
+  "method": "POST",
+  "headers": [
+    "X-Test: compat",
+    {
+      "name": "X-Voice-Alias",
+      "value": "{{voice}}"
+    }
+  ],
+  "body": "{\"text\":\"{{text}}\",\"voice\":\"{{voice}}\"}",
+  "contentType": "application/json",
+  "charset": "utf-8",
+  "voice": "seed",
+  "speed": 1.0,
+  "pitch": 1.0,
+  "enabled": true,
+  "unknownCompatibilityField": "preserve-me"
+}

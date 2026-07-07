@@ -1,0 +1,31 @@
+[
+  {
+    "name": "content scoped",
+    "pattern": "[CONTENT]",
+    "replacement": "",
+    "isRegex": false,
+    "enabled": true,
+    "scope": "content",
+    "order": 1
+  },
+  {
+    "name": "title scoped",
+    "pattern": "[TITLE]",
+    "replacement": "",
+    "isRegex": false,
+    "enabled": true,
+    "scope": "title",
+    "order": 2
+  },
+  {
+    "name": "all scoped",
+    "pattern": "[ALL]",
+    "replacement": "",
+    "isRegex": false,
+    "enabled": true,
+    "scope": [
+      "all"
+    ],
+    "order": 3
+  }
+]

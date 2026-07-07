@@ -1,0 +1,11 @@
+{
+  "bookSourceName": "Synthetic Regex Source",
+  "bookSourceUrl": "https://regex.example.invalid/source",
+  "bookSourceGroup": "compatibility",
+  "enabled": true,
+  "searchUrl": "https://regex.example.invalid/search?q={{key}}",
+  "ruleSearch": {
+    "bookList": "$.items[*].rawTitle",
+    "name": "regex:Book: (.+)"
+  }
+}

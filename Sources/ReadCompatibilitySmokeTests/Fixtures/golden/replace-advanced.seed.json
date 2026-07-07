@@ -1,0 +1,277 @@
+{
+  "input": {
+    "replaceFixture": {
+      "input": {
+        "text": "hello [AD] old 繁體",
+        "scope": "content",
+        "conversionMode": "simplified",
+        "rules": [
+          {
+            "name": "Remove synthetic ad marker",
+            "pattern": "[AD]",
+            "replacement": "",
+            "isRegex": false,
+            "enabled": true,
+            "scope": "content",
+            "order": 10
+          },
+          {
+            "name": "Synthetic old marker",
+            "pattern": "old",
+            "replacement": "new",
+            "isRegex": false,
+            "enabled": true,
+            "scope": "content",
+            "order": 20
+          }
+        ]
+      },
+      "androidExpected": "hello  new 繁体"
+    },
+    "flagFixture": {
+      "input": {
+        "text": "Alpha\nbeta\nGAMMA\nskip",
+        "scope": "content",
+        "conversionMode": "none",
+        "rules": [
+          {
+            "name": "Case insensitive synthetic",
+            "pattern": "alpha",
+            "replacement": "A",
+            "regex": true,
+            "caseInsensitive": true,
+            "enabled": true,
+            "scope": "content",
+            "order": 1
+          },
+          {
+            "name": "Multiline synthetic",
+            "pattern": "^beta$",
+            "replacement": "B",
+            "regex": true,
+            "multiline": true,
+            "enabled": true,
+            "scope": "content",
+            "order": 2
+          },
+          {
+            "name": "Dot all synthetic",
+            "pattern": "A.*GAMMA",
+            "replacement": "ABG",
+            "regex": true,
+            "dotAll": true,
+            "enabled": true,
+            "scope": "content",
+            "order": 3
+          },
+          {
+            "name": "Excluded synthetic",
+            "pattern": "skip",
+            "replacement": "SKIPPED",
+            "regex": false,
+            "enabled": true,
+            "scope": ["all"],
+            "excludeScope": ["content"],
+            "order": 4
+          }
+        ]
+      },
+      "androidExpected": "ABG\nskip"
+    },
+    "mismatchExpected": "intentional mismatch",
+    "management": {
+      "initialRules": [
+        {
+          "name": "Remove synthetic ad marker",
+          "pattern": "[AD]",
+          "replacement": "",
+          "isRegex": false,
+          "enabled": true,
+          "scope": "content",
+          "order": 10,
+          "group": "content cleanup",
+          "unknownCompatibilityField": "preserve-me"
+        },
+        {
+          "name": "Disabled sample",
+          "pattern": "SHOULD_NOT_CHANGE",
+          "replacement": "changed",
+          "isRegex": false,
+          "enabled": false,
+          "scope": "content",
+          "order": 20,
+          "group": "disabled samples"
+        }
+      ],
+      "searchText": "ad marker",
+      "toggle": {
+        "id": "10:Remove synthetic ad marker",
+        "enabled": false
+      },
+      "test": {
+        "text": "hello [AD] synthetic SHOULD_NOT_CHANGE",
+        "scope": "content",
+        "conversionMode": "none"
+      },
+      "edit": {
+        "id": "10:Remove synthetic ad marker",
+        "name": "Remove synthetic sponsored marker",
+        "pattern": "[SPONSORED]",
+        "replacement": "",
+        "order": 11,
+        "scopes": ["content", "title"],
+        "group": "content cleanup",
+        "isRegex": false,
+        "isEnabled": true
+      },
+      "debug": {
+        "text": "hello [SPONSORED] synthetic",
+        "scope": "content"
+      },
+      "conflictRules": [
+        {
+          "id": "10:Remove synthetic ad marker",
+          "name": "Incoming overwrite",
+          "pattern": "x",
+          "replacement": "y",
+          "order": 11,
+          "enabled": true
+        },
+        {
+          "name": "New grouped rule",
+          "pattern": "old",
+          "replacement": "new",
+          "order": 99,
+          "enabled": true,
+          "group": "content cleanup"
+        }
+      ],
+      "deleteIDs": ["20:Disabled sample"],
+      "singleDocumentRule": {
+        "replaceSummary": "Single Android Replace",
+        "replaceRule": "foo",
+        "replaceWith": "bar",
+        "regex": false,
+        "isEnabled": true,
+        "scope": "content",
+        "sortOrder": 30
+      }
+    }
+  },
+  "androidExpected": {
+    "goldenRunner": {
+      "isEmpty": true,
+      "diffCount": 0,
+      "flagIsEmpty": true,
+      "flagDiffCount": 0,
+      "mismatchIsEmpty": false,
+      "mismatchDiffCount": 1,
+      "mismatchFirstPath": "$"
+    },
+    "management": {
+      "importedCount": 2,
+      "initialRows": [
+        {
+          "id": "10:Remove synthetic ad marker",
+          "name": "Remove synthetic ad marker",
+          "pattern": "[AD]",
+          "replacement": "",
+          "order": 10,
+          "scopes": ["content"],
+          "group": "content cleanup",
+          "regex": false,
+          "enabled": true
+        },
+        {
+          "id": "20:Disabled sample",
+          "name": "Disabled sample",
+          "pattern": "SHOULD_NOT_CHANGE",
+          "replacement": "changed",
+          "order": 20,
+          "scopes": ["content"],
+          "group": "disabled samples",
+          "regex": false,
+          "enabled": false
+        }
+      ],
+      "filteredRows": [
+        {
+          "id": "10:Remove synthetic ad marker",
+          "name": "Remove synthetic ad marker",
+          "pattern": "[AD]",
+          "replacement": "",
+          "order": 10,
+          "scopes": ["content"],
+          "group": "content cleanup",
+          "regex": false,
+          "enabled": true
+        }
+      ],
+      "toggledEnabled": false,
+      "test": {
+        "input": "hello [AD] synthetic SHOULD_NOT_CHANGE",
+        "output": "hello  synthetic SHOULD_NOT_CHANGE",
+        "scope": "content",
+        "conversionMode": "none"
+      },
+      "edited": {
+        "storageID": "10:Remove synthetic ad marker",
+        "name": "Remove synthetic sponsored marker",
+        "pattern": "[SPONSORED]",
+        "replacement": "",
+        "order": 11,
+        "scopes": ["content", "title"],
+        "group": "content cleanup",
+        "regex": false,
+        "enabled": true,
+        "unknownCompatibilityField": "preserve-me"
+      },
+      "groupSummaries": [
+        {
+          "name": "content cleanup",
+          "totalCount": 1,
+          "enabledCount": 1
+        },
+        {
+          "name": "disabled samples",
+          "totalCount": 1,
+          "enabledCount": 0
+        }
+      ],
+      "debug": {
+        "ruleID": "10:Remove synthetic ad marker",
+        "input": "hello [SPONSORED] synthetic",
+        "output": "hello  synthetic",
+        "scope": "content",
+        "applied": true,
+        "skippedReason": null,
+        "trace": [
+          "rule=Remove synthetic sponsored marker",
+          "scope=content",
+          "regex=false",
+          "changed=true"
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "10:Remove synthetic ad marker",
+          "incomingName": "Incoming overwrite",
+          "existingName": "Remove synthetic sponsored marker",
+          "resolution": "overwrite"
+        },
+        {
+          "id": "99:New grouped rule",
+          "incomingName": "New grouped rule",
+          "existingName": null,
+          "resolution": "create"
+        }
+      ],
+      "exportedCount": 2,
+      "documentExportedCount": 2,
+      "countAfterDelete": 1,
+      "deletedMissing": true,
+      "countAfterSingleDocumentImport": 2,
+      "invalidImportHasError": true
+    }
+  }
+}

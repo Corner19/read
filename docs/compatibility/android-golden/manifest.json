@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "Awaiting Android Golden Outputs",
+  "baseline": {
+    "repositoryHead": "9bb0569269ed557753fc3866250970de6d454fcf",
+    "artifactSha256": "87c27df3602c94f8c527253ba647919602da62e7bfaaa10b2ce65897e38c3d6e",
+    "artifactType": "apk"
+  },
+  "generatedAt": null,
+  "generator": null,
+  "cases": []
+}

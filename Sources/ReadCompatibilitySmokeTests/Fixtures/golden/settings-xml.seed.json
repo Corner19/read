@@ -1,0 +1,57 @@
+{
+  "input": {
+    "files": [
+      {
+        "fileName": "config.xml",
+        "rawXML": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n  <string name=\"launcherIcon\">default</string>\n  <int name=\"readStyleSelect\" value=\"2\" />\n  <boolean name=\"hideStatusBar\" value=\"true\" />\n</map>\n"
+      },
+      {
+        "fileName": "videoConfig.xml",
+        "rawXML": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n  <string name=\"decoder\">system</string>\n  <long name=\"lastPosition\" value=\"128\" />\n</map>\n"
+      }
+    ]
+  },
+  "androidExpected": {
+    "preferenceFiles": [
+      {
+        "fileName": "config.xml",
+        "entryCount": 3,
+        "keys": ["hideStatusBar", "launcherIcon", "readStyleSelect"],
+        "entries": [
+          {
+            "key": "hideStatusBar",
+            "type": "boolean",
+            "value": true
+          },
+          {
+            "key": "launcherIcon",
+            "type": "string",
+            "value": "default"
+          },
+          {
+            "key": "readStyleSelect",
+            "type": "int",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "fileName": "videoConfig.xml",
+        "entryCount": 2,
+        "keys": ["decoder", "lastPosition"],
+        "entries": [
+          {
+            "key": "decoder",
+            "type": "string",
+            "value": "system"
+          },
+          {
+            "key": "lastPosition",
+            "type": "long",
+            "value": 128
+          }
+        ]
+      }
+    ]
+  }
+}

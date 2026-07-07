@@ -1,0 +1,112 @@
+{
+  "kind": "reader",
+  "input": {
+    "txt": {
+      "text": "序言内容\n第1章 开始\n第一章正文\n第2章 继续\n第二章正文",
+      "gb18030Text": "第1章 开始\n简体正文\n第2章 继续\n更多正文",
+      "big5Text": "第1章 開始\n繁體正文\n第2章 繼續\n更多正文",
+      "longBodyUnit": "甲乙丙丁戊",
+      "longBodyRepeat": 3,
+      "maxChapterCharacters": 5
+    },
+    "textToc": {
+      "text": "Synthetic preface\nPart 1: Start\nFirst custom chapter body\nPart 2: Continue\nSecond custom chapter body"
+    },
+    "textTocManagement": {
+      "searchText": "Part",
+      "testText": "Synthetic preface\nSection 1: Start\nFirst body\nSection 2: Continue\nSecond body"
+    }
+  },
+  "androidExpected": {
+    "epub": {
+      "author": "Fixture Author",
+      "blockedReasons": [null, "pendingLimitReached", "insecureHTTP", "unsupportedScheme", "unsupportedRole"],
+      "cachedRemoteByteCount": 3,
+      "chapterTitles": ["Navigation One", "Navigation Two"],
+      "cover": {
+        "byteCount": 6,
+        "path": "OPS/images/cover.png"
+      },
+      "destinationOffsets": [0, 21, 0],
+      "destinationPageIndexes": [0, 1, 0],
+      "executionSavedURLs": ["https://epub.example.invalid/remote-image.jpg"],
+      "executionSkippedURLs": ["https://epub.example.invalid/remote.css"],
+      "executionStatuses": ["skippedCached", "saved"],
+      "firstChapterTextLength": 48,
+      "navigationLevels": [0, 1, 0, 0, 0, 0, 0],
+      "navigationTypes": ["toc", "toc", "toc", "landmarks", "page-list", "page-list", "footnotes"],
+      "protection": {
+        "encryptedPaths": ["OPS/fonts/obfuscated.otf"],
+        "hasEncryptionXML": true,
+        "status": "detectedUnsupported"
+      },
+      "remoteCacheStatuses": ["cached", "pending"],
+      "remoteURLs": [
+        "https://epub.example.invalid/remote.css",
+        "https://epub.example.invalid/remote-image.jpg"
+      ],
+      "resourceRoles": ["cover", "navigation", "stylesheet"],
+      "storedRoundTrip": true,
+      "title": "Synthetic EPUB"
+    },
+    "remoteURLSession": {
+      "errors": {
+        "byteLimit": "responseTooLarge:3/2",
+        "contentType": "unsupportedContentType:text/plain:image",
+        "http": "httpStatus:503"
+      },
+      "execution": {
+        "cachedByteCount": 3,
+        "savedURLs": ["https://epub.example.invalid/remote-image.jpg"],
+        "statuses": ["saved"]
+      },
+      "retry": {
+        "disabledAttempts": 1,
+        "disabledError": "httpStatus:503",
+        "statusAttempts": 2,
+        "statusByteCount": 3
+      },
+      "success": {
+        "acceptPrefix": true,
+        "byteCount": 3,
+        "contentType": "image/jpeg",
+        "method": "GET"
+      }
+    },
+    "textToc": {
+      "attemptChapterCounts": [0, 0, 0, 1, 3],
+      "attemptStatuses": ["skippedDisabled", "skippedEmptyRule", "invalidPattern", "notMatched", "matched"],
+      "attemptedRuleIDs": ["invalid-rule", "miss-rule", "part-rule"],
+      "backupImportedCount": 5,
+      "chapterTitles": ["序章", "Part 1: Start", "Part 2: Continue"],
+      "importedRuleRawPreserved": true,
+      "selectedRuleID": "part-rule"
+    },
+    "textTocManagement": {
+      "countAfterDelete": 2,
+      "countAfterSingleImport": 3,
+      "documentCount": 2,
+      "editedID": "part-rule",
+      "exportedCount": 2,
+      "filteredIDs": ["part-rule"],
+      "importedCount": 2,
+      "rawPreserved": true,
+      "testAttemptStatuses": ["notMatched", "matched"],
+      "testChapterTitles": ["序章", "Section 1: Start", "Section 2: Continue"],
+      "testSelectedRuleID": "part-rule"
+    },
+    "txt": {
+      "big5Titles": ["第1章 開始", "第2章 繼續"],
+      "folderBookTitles": ["01-UTF8", "02-GB18030", "Synthetic EPUB"],
+      "folderFailurePaths": ["ReadFolder/broken.epub"],
+      "folderResourcePaths": ["ReadFolder/cover.PNG"],
+      "folderSkippedPaths": ["ReadFolder/notes.md"],
+      "gb18030Titles": ["第1章 开始", "第2章 继续"],
+      "longPartLengths": [5, 5, 5, 3],
+      "longTitles": ["第1章 长正文 (1/3)", "第1章 长正文 (2/3)", "第1章 长正文 (3/3)", "第2章 短正文"],
+      "storedBookCount": 4,
+      "txtPersisted": true,
+      "txtTitles": ["序章", "第1章 开始", "第2章 继续"]
+    }
+  }
+}

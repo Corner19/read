@@ -1,0 +1,74 @@
+{
+  "input": [
+    {
+      "name": "Remove synthetic ad marker",
+      "pattern": "[AD]",
+      "replacement": "",
+      "isRegex": false,
+      "enabled": true,
+      "scope": "content",
+      "order": 10,
+      "unknownCompatibilityField": "preserve-me"
+    },
+    {
+      "name": "Disabled sample",
+      "pattern": "SHOULD_NOT_CHANGE",
+      "replacement": "changed",
+      "isRegex": false,
+      "enabled": false,
+      "scope": "content",
+      "order": 20
+    }
+  ],
+  "androidExpected": {
+    "ruleCount": 2,
+    "rawPreserved": true,
+    "rules": [
+      {
+        "name": "Remove synthetic ad marker",
+        "id": "10:Remove synthetic ad marker",
+        "pattern": "[AD]",
+        "replacement": "",
+        "regex": false,
+        "enabled": true,
+        "order": 10,
+        "scopes": [
+          "content"
+        ],
+        "unknownCompatibilityField": "preserve-me",
+        "rawKeys": [
+          "enabled",
+          "isRegex",
+          "name",
+          "order",
+          "pattern",
+          "replacement",
+          "scope",
+          "unknownCompatibilityField"
+        ]
+      },
+      {
+        "name": "Disabled sample",
+        "id": "20:Disabled sample",
+        "pattern": "SHOULD_NOT_CHANGE",
+        "replacement": "changed",
+        "regex": false,
+        "enabled": false,
+        "order": 20,
+        "scopes": [
+          "content"
+        ],
+        "unknownCompatibilityField": null,
+        "rawKeys": [
+          "enabled",
+          "isRegex",
+          "name",
+          "order",
+          "pattern",
+          "replacement",
+          "scope"
+        ]
+      }
+    ]
+  }
+}

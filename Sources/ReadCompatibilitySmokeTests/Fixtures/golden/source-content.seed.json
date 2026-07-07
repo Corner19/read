@@ -1,0 +1,21 @@
+{
+  "input": {
+    "mockResponse": {
+      "paragraphs": [
+        "First synthetic paragraph.",
+        "Second synthetic paragraph."
+      ],
+      "next": "https://chapter.example.invalid/1?page=2",
+      "images": [
+        "https://media.example.invalid/page-1.png"
+      ]
+    }
+  },
+  "androidExpected": {
+    "text": "First synthetic paragraph.\nSecond synthetic paragraph.",
+    "nextPageURL": "https://chapter.example.invalid/1?page=2",
+    "imageURLs": [
+      "https://media.example.invalid/page-1.png"
+    ]
+  }
+}

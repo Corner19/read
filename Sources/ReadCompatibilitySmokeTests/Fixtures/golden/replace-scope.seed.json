@@ -1,0 +1,76 @@
+{
+  "input": {
+    "text": "[CONTENT][TITLE][ALL][SCOPES][EXCLUDE][BOTH]",
+    "scope": "title",
+    "rules": [
+      {
+        "name": "content scoped",
+        "pattern": "[CONTENT]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": "content",
+        "order": 1
+      },
+      {
+        "name": "title scoped",
+        "pattern": "[TITLE]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": "title",
+        "order": 2
+      },
+      {
+        "name": "all scoped",
+        "pattern": "[ALL]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": [
+          "all"
+        ],
+        "order": 3
+      },
+      {
+        "name": "scopes alias title",
+        "pattern": "[SCOPES]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scopes": [
+          "title"
+        ],
+        "order": 4
+      },
+      {
+        "name": "exclude scopes alias",
+        "pattern": "[EXCLUDE]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": "all",
+        "excludeScopes": [
+          "title"
+        ],
+        "order": 5
+      },
+      {
+        "name": "merged exclude scope aliases",
+        "pattern": "[BOTH]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": "all",
+        "excludeScope": [
+          "content"
+        ],
+        "excludeScopes": [
+          "title"
+        ],
+        "order": 6
+      }
+    ]
+  },
+  "androidExpected": "[CONTENT][EXCLUDE][BOTH]"
+}

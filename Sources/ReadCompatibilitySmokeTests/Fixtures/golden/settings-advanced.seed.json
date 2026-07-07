@@ -1,0 +1,263 @@
+{
+  "kind": "settings",
+  "input": {
+    "settingsID": "default",
+    "searchQueries": ["webdav", "floatWindow", "trace", "privacy.disclaimerAccepted"],
+    "supportContact": "release-support-contact-redacted"
+  },
+  "androidExpected": {
+    "catalog": {
+      "groupCount": 10,
+      "itemCount": 76,
+      "groups": [
+        {
+          "id": "reading",
+                    "itemIDs": [
+                        "reading.screenOrientation",
+                        "reading.keepLight",
+                        "reading.hideStatusBar",
+                        "reading.hideNavigationBar",
+                        "reading.pageMode",
+                        "reading.textSize",
+                        "reading.textAccentColor",
+                        "reading.underlineMode",
+                        "reading.titleSize",
+                        "reading.titleTopSpacing",
+                        "reading.titleBottomSpacing",
+                        "reading.paddingTop",
+                        "reading.paddingBottom",
+                        "reading.paddingLeft",
+                        "reading.paddingRight",
+                        "reading.headerPaddingTop",
+                        "reading.headerPaddingBottom",
+                        "reading.headerPaddingLeft",
+                        "reading.headerPaddingRight",
+                        "reading.footerPaddingTop",
+                        "reading.footerPaddingBottom",
+                        "reading.footerPaddingLeft",
+                        "reading.footerPaddingRight",
+                        "reading.showHeaderLine",
+                        "reading.showFooterLine",
+                        "reading.tipColor",
+                        "reading.tipDividerColor",
+                        "reading.readBodyToLh",
+                        "reading.paddingDisplayCutouts",
+                        "reading.readBarStyleFollowPage",
+                        "reading.showReadTitleAddition",
+                        "reading.readUrlInBrowser",
+                        "reading.pageTouchSlop",
+                        "reading.pageTouchClick",
+                        "reading.clickRegionalConfig",
+                        "reading.showBrightnessView",
+                        "reading.clickImgWay",
+                        "reading.optimizeRender",
+                        "reading.noAnimScrollPage",
+                        "reading.expandTextMenu",
+                        "reading.contentSelectSpeakMod",
+                        "reading.customPageKey",
+                        "reading.doubleHorizontalPage",
+          "reading.progressBarBehavior",
+          "reading.useZhLayout",
+          "reading.chineseConverterType",
+          "reading.textFullJustify",
+                        "reading.textBottomJustify",
+                        "reading.adaptSpecialStyle",
+                        "reading.mouseWheelPage",
+                        "reading.volumeKeyPage",
+                        "reading.volumeKeyPageOnPlay",
+                        "reading.keyPageOnLongPress",
+                        "reading.selectText",
+                        "reading.disableReturnKey",
+                        "android.floatWindow"
+                    ]
+        },
+        {
+          "id": "bookshelf",
+          "itemIDs": [
+            "bookshelf.sort",
+            "sourceSwitch.checkAuthor",
+            "sourceSwitch.loadInfo",
+            "sourceSwitch.loadToc",
+            "sourceSwitch.loadWordCount",
+            "sourceSwitch.autoChangeSource",
+            "sourceSwitch.batchDelay",
+            "sourceSwitch.searchGroup",
+            "bookshelf.showAddToShelfAlert"
+          ]
+        },
+        {
+          "id": "search",
+          "itemIDs": ["search.concurrent"]
+        },
+        {
+          "id": "network",
+          "itemIDs": ["network.timeout"]
+        },
+        {
+          "id": "cache",
+          "itemIDs": ["cache.chapterLimit"]
+        },
+        {
+          "id": "tts",
+          "itemIDs": ["tts.speed", "tts.streamReadAloudAudio"]
+        },
+        {
+          "id": "backup",
+          "itemIDs": [
+            "backup.webdav",
+            "backup.syncBookProgress",
+            "backup.syncBookProgressPlus"
+          ]
+        },
+        {
+          "id": "appearance",
+          "itemIDs": ["appearance.theme"]
+        },
+        {
+          "id": "logs",
+          "itemIDs": ["logs.trace"]
+        },
+        {
+          "id": "privacy",
+          "itemIDs": ["privacy.disclaimer"]
+        }
+      ],
+      "migrationNotes": [
+                "android.floatWindow: Android floatWindow 悬浮窗权限在 iOS 上没有等价能力；保持隐藏并在迁移报告中说明。"
+      ]
+    },
+    "search": {
+      "catalog": {
+        "webdav": [
+          {
+            "id": "backup.webdav",
+            "group": "backup",
+            "androidKey": "webDavConfig",
+            "iosKey": "backup.webDAV",
+            "title": "WebDAV 备份",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ],
+        "floatWindow": [
+          {
+            "id": "android.floatWindow",
+            "group": "reading",
+            "androidKey": "floatWindow",
+            "iosKey": "unsupported.floatWindow",
+            "title": "Android 悬浮窗",
+            "parityStatus": "androidOnly",
+            "migrationNote": "Android floatWindow 悬浮窗权限在 iOS 上没有等价能力；保持隐藏并在迁移报告中说明。"
+          }
+        ],
+        "trace": [
+          {
+            "id": "logs.trace",
+            "group": "logs",
+            "androidKey": "recordLog",
+            "iosKey": "logs.traceEnabled",
+            "title": "调试追踪日志",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ],
+        "privacy.disclaimerAccepted": [
+          {
+            "id": "privacy.disclaimer",
+            "group": "privacy",
+            "androidKey": "disclaimerAccepted",
+            "iosKey": "privacy.disclaimerAccepted",
+            "title": "免责声明确认",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ]
+      },
+      "repository": {
+        "webdav": [
+          {
+            "id": "backup.webdav",
+            "group": "backup",
+            "androidKey": "webDavConfig",
+            "iosKey": "backup.webDAV",
+            "title": "WebDAV 备份",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ],
+        "floatWindow": [
+          {
+            "id": "android.floatWindow",
+            "group": "reading",
+            "androidKey": "floatWindow",
+            "iosKey": "unsupported.floatWindow",
+            "title": "Android 悬浮窗",
+            "parityStatus": "androidOnly",
+            "migrationNote": "Android floatWindow 悬浮窗权限在 iOS 上没有等价能力；保持隐藏并在迁移报告中说明。"
+          }
+        ],
+        "trace": [
+          {
+            "id": "logs.trace",
+            "group": "logs",
+            "androidKey": "recordLog",
+            "iosKey": "logs.traceEnabled",
+            "title": "调试追踪日志",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ],
+        "privacy.disclaimerAccepted": [
+          {
+            "id": "privacy.disclaimer",
+            "group": "privacy",
+            "androidKey": "disclaimerAccepted",
+            "iosKey": "privacy.disclaimerAccepted",
+            "title": "免责声明确认",
+            "parityStatus": "mapped",
+            "migrationNote": null
+          }
+        ]
+      }
+    },
+    "roundTrip": {
+      "storedID": "default",
+      "rawPreserved": true,
+      "unknownCompatibilityField": "preserve-me",
+      "settingsListCount": 1
+    },
+    "backup": {
+      "hasSettingsFile": true,
+      "migrationReportSettingsCount": 1,
+      "restoredReportSettingsCount": 1,
+      "restoredRawPreserved": true
+    },
+    "compliance": {
+      "resourceKinds": ["privacyPolicy", "disclaimer", "copyrightComplaint", "supportContact"],
+      "resources": [
+        {
+          "kind": "privacyPolicy",
+          "title": "隐私政策",
+          "hasContact": false
+        },
+        {
+          "kind": "disclaimer",
+          "title": "免责声明",
+          "hasContact": false
+        },
+        {
+          "kind": "copyrightComplaint",
+          "title": "版权投诉",
+          "hasContact": true
+        },
+        {
+          "kind": "supportContact",
+          "title": "联系方式",
+          "hasContact": true
+        }
+      ],
+      "copyrightContact": "release-support-contact-redacted",
+      "supportContact": "release-support-contact-redacted"
+    }
+  }
+}

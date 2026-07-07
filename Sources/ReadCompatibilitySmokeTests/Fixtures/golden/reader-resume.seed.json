@@ -1,0 +1,65 @@
+{
+  "kind": "reader",
+  "input": {
+    "progressRecords": [
+      {
+        "bookName": "Resume Synthetic Book",
+        "author": "Resume Author",
+        "durChapterIndex": 1,
+        "durChapterPos": 0,
+        "durChapterTitle": "Chapter Two",
+        "durChapterTime": "1720000000000",
+        "unknownCompatibilityField": "preserve-older-progress"
+      },
+      {
+        "bookName": "Resume Synthetic Book",
+        "author": "Resume Author",
+        "durChapterIndex": 9,
+        "durChapterPos": 12,
+        "durChapterTitle": "Chapter Two",
+        "durChapterTime": "1720009000000",
+        "unknownCompatibilityField": "preserve-newer-progress"
+      }
+    ],
+    "chapters": [
+      {
+        "title": "Chapter One",
+        "url": "https://reader.example.invalid/chapter/1",
+        "order": 0
+      },
+      {
+        "title": "Chapter Two",
+        "url": "https://reader.example.invalid/chapter/2",
+        "order": 1
+      },
+      {
+        "title": "Chapter Three",
+        "url": "https://reader.example.invalid/chapter/3",
+        "order": 2
+      }
+    ],
+    "render": {
+      "bookTitle": "Resume Synthetic Book",
+      "chapterTitle": "Chapter Two",
+      "content": "ABCDEFGHIJ\nKLMNO",
+      "charactersPerLine": 5,
+      "linesPerPage": 2
+    }
+  },
+  "androidExpected": {
+    "plan": {
+      "bookTitle": "Resume Synthetic Book",
+      "bookAuthor": "Resume Author",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter Two",
+      "chapterURL": "https://reader.example.invalid/chapter/2",
+      "chapterPosition": 12,
+      "pageIndex": 1,
+      "pageCount": 2,
+      "progress": 1,
+      "readAt": "1720009000000",
+      "isChapterClamped": true,
+      "isPositionClamped": false
+    }
+  }
+}

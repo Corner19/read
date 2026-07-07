@@ -1,0 +1,23 @@
+{
+  "input": {
+    "mockResponse": {
+      "title": "Synthetic Detail Book",
+      "author": "Fixture Author",
+      "category": "compatibility",
+      "cover": "https://media.example.invalid/cover.png",
+      "intro": "Synthetic   intro",
+      "latest": "Chapter 2",
+      "updated": "2026-07-03"
+    }
+  },
+  "androidExpected": {
+    "name": "Synthetic Detail Book",
+    "author": "Fixture Author",
+    "kind": "compatibility",
+    "coverURL": "https://media.example.invalid/cover.png",
+    "intro": "Synthetic intro",
+    "latestChapterTitle": "Chapter 2",
+    "updateTime": "2026-07-03",
+    "sourceName": "Synthetic Pipeline Source"
+  }
+}

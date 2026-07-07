@@ -1,0 +1,248 @@
+{
+  "kind": "reader",
+  "input": {
+    "render": {
+      "bookTitle": "Reader Synthetic Book",
+      "bookAuthor": "Reader Author",
+      "bookURL": "https://reader.example.invalid/book/1",
+      "chapterTitle": "Chapter 1",
+      "chapterIndex": 3,
+      "snapshotPageIndex": 1,
+      "readAt": "2026-07-04T12:00:00Z",
+      "text": "ABCDEFGHIJ\nKLMNO",
+      "charactersPerLine": 5,
+      "linesPerPage": 2
+    },
+    "interactions": {
+      "pageCount": 2,
+      "taps": [
+        {
+          "label": "paged-leading",
+          "mode": "paged",
+          "x": 10,
+          "y": 50,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "label": "paged-trailing",
+          "mode": "paged",
+          "x": 90,
+          "y": 50,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "label": "paged-center",
+          "mode": "paged",
+          "x": 50,
+          "y": 50,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "label": "vertical-top",
+          "mode": "verticalScroll",
+          "x": 50,
+          "y": 10,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "label": "vertical-bottom",
+          "mode": "verticalScroll",
+          "x": 50,
+          "y": 90,
+          "width": 100,
+          "height": 100
+        }
+      ],
+      "swipes": [
+        {
+          "label": "paged-left",
+          "mode": "paged",
+          "deltaX": -40,
+          "deltaY": 2
+        },
+        {
+          "label": "vertical-up",
+          "mode": "verticalScroll",
+          "deltaX": 0,
+          "deltaY": -40
+        },
+        {
+          "label": "too-small",
+          "mode": "paged",
+          "deltaX": 10,
+          "deltaY": 0
+        }
+      ],
+      "stateActions": ["previousPage", "nextPage", "nextPage", "toggleControls"]
+    },
+    "dictionary": {
+      "rule": {
+        "id": "dict.synthetic",
+        "name": "Synthetic Dictionary",
+        "urlRule": "https://dict.example.invalid/lookup?word={{word}}&page={{page}}",
+        "method": "POST",
+        "body": "word={{word}}&page={{pageNo}}",
+        "headers": {
+          "X-Word": "{{word}}",
+          "X-Page": "{{pageIndex}}"
+        },
+        "charset": "gbk",
+        "showRule": "$.items[0].definition",
+        "sortNumber": 7,
+        "enabled": true,
+        "unknownCompatibilityField": "preserve-dict-lookup"
+      },
+      "word": "synthetic",
+      "page": 2,
+      "response": {
+        "items": [
+          {
+            "definition": "Synthetic definition"
+          }
+        ]
+      }
+    }
+  },
+  "androidExpected": {
+    "render": {
+      "bookTitle": "Reader Synthetic Book",
+      "chapterTitle": "Chapter 1",
+      "contentKind": "text",
+      "imageURLs": [],
+      "pageCount": 2,
+      "pages": [
+        {
+          "index": 0,
+          "chapterTitle": "Chapter 1",
+          "text": "ABCDE\nFGHIJ",
+          "lines": ["ABCDE", "FGHIJ"],
+          "progress": 0.5,
+          "startCharacterOffset": 0,
+          "endCharacterOffset": 11
+        },
+        {
+          "index": 1,
+          "chapterTitle": "Chapter 1",
+          "text": "KLMNO",
+          "lines": ["KLMNO"],
+          "progress": 1,
+          "startCharacterOffset": 12,
+          "endCharacterOffset": 17
+        }
+      ],
+      "snapshot": {
+        "bookTitle": "Reader Synthetic Book",
+        "bookAuthor": "Reader Author",
+        "chapterTitle": "Chapter 1",
+        "chapterIndex": 3,
+        "pageIndex": 1,
+        "pageCount": 2,
+        "chapterPosition": 12,
+        "progress": 1,
+        "readAt": "2026-07-04T12:00:00Z"
+      },
+      "progressEnvelope": {
+        "id": "https://reader.example.invalid/book/1",
+        "bookTitle": "Reader Synthetic Book",
+        "bookAuthor": "Reader Author",
+        "chapterTitle": "Chapter 1",
+        "chapterIndex": 3,
+        "chapterPosition": 12,
+        "pageIndex": 1,
+        "pageCount": 2,
+        "progress": 1,
+        "readAt": "2026-07-04T12:00:00Z"
+      },
+      "storedProgressCount": 1,
+      "storedProgressPositions": [12]
+    },
+    "interactions": {
+      "taps": [
+        {
+          "label": "paged-leading",
+          "action": "previousPage"
+        },
+        {
+          "label": "paged-trailing",
+          "action": "nextPage"
+        },
+        {
+          "label": "paged-center",
+          "action": "toggleControls"
+        },
+        {
+          "label": "vertical-top",
+          "action": "previousPage"
+        },
+        {
+          "label": "vertical-bottom",
+          "action": "nextPage"
+        }
+      ],
+      "swipes": [
+        {
+          "label": "paged-left",
+          "action": "nextPage"
+        },
+        {
+          "label": "vertical-up",
+          "action": "nextPage"
+        },
+        {
+          "label": "too-small",
+          "action": "none"
+        }
+      ],
+      "state": {
+        "pageIndex": 1,
+        "pageCount": 2,
+        "isControlsVisible": true
+      }
+    },
+    "viewModel": {
+      "initialPageText": "ABCDE\nFGHIJ",
+      "afterTapNextPageIndex": 1,
+      "controlsVisibleAfterCenterTap": true,
+      "afterSwipePreviousPageIndex": 0,
+      "pageCount": 2
+    },
+    "dictionary": {
+      "storedRuleCount": 1,
+      "enabledRuleCount": 1,
+      "storedRule": {
+        "id": "dict.synthetic",
+        "name": "Synthetic Dictionary",
+        "urlRule": "https://dict.example.invalid/lookup?word={{word}}&page={{page}}",
+        "showRule": "$.items[0].definition",
+        "method": "POST",
+        "body": "word={{word}}&page={{pageNo}}",
+        "charset": "gbk",
+        "sortNumber": 7,
+        "enabled": true,
+        "unknownCompatibilityField": "preserve-dict-lookup"
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://dict.example.invalid/lookup?word=synthetic&page=2",
+        "headers": {
+          "X-Word": "synthetic",
+          "X-Page": "1"
+        },
+        "body": "word=synthetic&page=2",
+        "charset": "gbk"
+      },
+      "result": {
+        "ruleID": "dict.synthetic",
+        "ruleName": "Synthetic Dictionary",
+        "word": "synthetic",
+        "values": ["Synthetic definition"],
+        "firstValue": "Synthetic definition"
+      },
+      "dataResultFirstValue": "Synthetic definition"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "backup",
+  "input": {
+    "rule": {
+      "uploadUrl": "https://upload.example.invalid/file?name={{fileName}}&page={{page}}",
+      "method": "POST",
+      "body": "name={{fileName}}&size={{size}}&type={{mimeType}}&content={{content}}",
+      "headers": {
+        "X-File": "{{fileName}}",
+        "X-Size": "{{size}}",
+        "X-Compress": "{{compress}}"
+      },
+      "charset": "utf-8",
+      "downloadUrlRule": "$.download",
+      "summary": "Synthetic direct link upload",
+      "compress": true,
+      "unknownCompatibilityField": "preserve-upload-execution"
+    },
+    "upload": {
+      "fileName": "synthetic.txt",
+      "mimeType": "text/plain",
+      "payloadByteCount": 13,
+      "content": "Synthetic body",
+      "page": 2
+    },
+    "mockResponse": {
+      "download": "https://download.example.invalid/file/synthetic.txt"
+    }
+  },
+  "androidExpected": {
+    "request": {
+      "method": "POST",
+      "url": "https://upload.example.invalid/file?name=synthetic.txt&page=2",
+      "headers": {
+        "X-Compress": "true",
+        "X-File": "synthetic.txt",
+        "X-Size": "13"
+      },
+      "body": "name=synthetic.txt&size=13&type=text/plain&content=Synthetic body",
+      "charset": "utf-8"
+    },
+    "result": {
+      "ruleID": "https://upload.example.invalid/file?name={{fileName}}&page={{page}}",
+      "summary": "Synthetic direct link upload",
+      "fileName": "synthetic.txt",
+      "compress": true,
+      "downloadURLs": [
+        "https://download.example.invalid/file/synthetic.txt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "text": "繁體[AD]",
+    "scope": "content",
+    "conversionMode": "simplified",
+    "rules": [
+      {
+        "name": "cleanup",
+        "pattern": "[AD]",
+        "replacement": "",
+        "isRegex": false,
+        "enabled": true,
+        "scope": "content",
+        "order": 1
+      }
+    ]
+  },
+  "androidExpected": "繁体"
+}

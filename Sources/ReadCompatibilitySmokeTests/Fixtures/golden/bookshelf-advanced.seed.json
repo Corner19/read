@@ -1,0 +1,303 @@
+{
+  "kind": "reader",
+  "input": {
+    "groups": [
+      {
+        "id": "default",
+        "name": "Default",
+        "sortOrder": 0
+      },
+      {
+        "id": "archive",
+        "name": "Archive",
+        "sortOrder": 1
+      }
+    ],
+    "books": [
+      {
+        "id": "book-a",
+        "title": "Alpha",
+        "author": "Author A",
+        "sourceID": "source-a",
+        "sourceName": "Source A",
+        "bookURL": "https://bookshelf.example.invalid/a",
+        "groupID": "default",
+        "isPinned": false,
+        "customOrder": 2,
+        "latestChapterTitle": "Chapter 2",
+        "updatedAt": "2026-07-02T00:00:00Z",
+        "lastReadAt": "2026-07-01T00:00:00Z"
+      },
+      {
+        "id": "book-b",
+        "title": "Beta",
+        "author": "Author B",
+        "sourceID": "source-b",
+        "sourceName": "Source B",
+        "bookURL": "https://bookshelf.example.invalid/b",
+        "groupID": "default",
+        "isPinned": true,
+        "customOrder": 1,
+        "latestChapterTitle": "Chapter 1",
+        "updatedAt": "2026-07-03T00:00:00Z",
+        "lastReadAt": "2026-07-02T00:00:00Z"
+      },
+      {
+        "id": "book-c",
+        "title": "Gamma",
+        "author": "Author C",
+        "groupID": "archive",
+        "isPinned": false,
+        "customOrder": 0,
+        "latestChapterTitle": "Chapter 3",
+        "updatedAt": "2026-07-01T00:00:00Z"
+      }
+    ],
+    "operations": {
+      "move": {
+        "ids": ["book-a", "book-b"],
+        "groupID": "archive"
+      },
+      "pin": {
+        "ids": ["book-a"],
+        "isPinned": true
+      },
+      "reorder": ["book-c", "book-a", "book-b"],
+      "delete": ["book-b", "book-c"]
+    },
+    "androidBackup": {
+      "bookGroup": [
+        {
+          "groupId": "7",
+          "groupName": "Android Group",
+          "sortOrder": 7
+        }
+      ],
+      "bookshelf": [
+        {
+          "name": "Android Book",
+          "author": "Android Author",
+          "bookUrl": "https://bookshelf.example.invalid/android/book",
+          "group": "7",
+          "origin": "source-android",
+          "originName": "Android Source",
+          "kind": "Android Kind",
+          "coverUrl": "https://bookshelf.example.invalid/android/cover.jpg",
+          "intro": "Android intro",
+          "wordCount": "880K",
+          "isPinned": true,
+          "order": 4,
+          "latestChapter": "Android Chapter",
+          "latestChapterTime": "2026-07-04T08:00:00Z",
+          "durChapterTime": "2026-07-04T09:00:00Z"
+        }
+      ]
+    },
+    "management": {
+      "searchText": "Alpha",
+      "selectedGroupID": "archive",
+      "editGroupID": "archive",
+      "editGroupName": "Finished",
+      "editGroupSortOrder": 3,
+      "editBookID": "book-a",
+      "editBookTitle": "Alpha Edited",
+      "editBookLatestChapter": "Chapter 9",
+      "editBookPinned": true,
+      "pinIDs": ["book-c"],
+      "pinValue": true,
+      "moveIDs": ["book-a", "book-b"],
+      "moveGroupID": "archive",
+      "deleteGroupID": "archive",
+      "deleteBookIDs": ["book-b"],
+      "sharedAddBookURL": "read://addBook?url=https%3A%2F%2Fbookshelf.example.invalid%2Fshared%2F1&title=Shared%20Book&author=Shared%20Author&sourceName=Shared%20Source&latestChapter=Shared%20Chapter",
+      "plainSharedText": "https://plain-book.example.invalid/novel/Plain%20Title"
+    },
+    "appShell": {
+      "sharedAddBookURL": "read://addBook?url=https%3A%2F%2Fshared-book.example.invalid%2Fbooks%2F42&title=App%20Shared%20Book&sourceName=App%20Shared%20Source",
+      "acceptedAt": "2026-07-04T00:00:00Z",
+      "acceptedLocale": "en_US"
+    }
+  },
+  "androidExpected": {
+    "repository": {
+      "initialGroups": [
+        {
+          "id": "default",
+          "name": "Default",
+          "sortOrder": 0,
+          "bookCount": 2
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "sortOrder": 1,
+          "bookCount": 1
+        }
+      ],
+      "initialCustomOrder": ["book-b", "book-c", "book-a"],
+      "initialTitleOrder": ["book-b", "book-a", "book-c"],
+      "initialUpdatedOrder": ["book-b", "book-a", "book-c"],
+      "initialLastReadOrder": ["book-b", "book-a", "book-c"],
+      "archiveTitleOrderAfterMove": ["book-b", "book-a", "book-c"],
+      "archivePinnedCustomOrder": ["book-b", "book-a", "book-c"],
+      "reorderedCustomOrder": ["book-a", "book-b", "book-c"],
+      "remainingAfterDelete": ["book-a"]
+    },
+    "androidBackup": {
+      "snapshotGroupCount": 1,
+      "snapshotBookCount": 1,
+      "reportGroupCount": 1,
+      "reportBookCount": 1,
+      "importedGroups": [
+        {
+          "id": "7",
+          "name": "Android Group",
+          "sortOrder": 7
+        }
+      ],
+      "importedBooks": [
+        {
+          "id": "https://bookshelf.example.invalid/android/book",
+          "title": "Android Book",
+          "author": "Android Author",
+          "sourceID": "source-android",
+          "sourceName": "Android Source",
+          "bookURL": "https://bookshelf.example.invalid/android/book",
+          "groupID": "7",
+          "kind": "Android Kind",
+          "coverURL": "https://bookshelf.example.invalid/android/cover.jpg",
+          "intro": "Android intro",
+          "wordCount": "880K",
+          "isPinned": true,
+          "customOrder": 4,
+          "latestChapterTitle": "Android Chapter",
+          "updatedAt": "2026-07-04T08:00:00Z",
+          "lastReadAt": "2026-07-04T09:00:00Z"
+        }
+      ]
+    },
+    "management": {
+      "initialGroups": [
+        {
+          "id": "default",
+          "name": "Default",
+          "sortOrder": 0,
+          "bookCount": 2
+        },
+        {
+          "id": "archive",
+          "name": "Archive",
+          "sortOrder": 1,
+          "bookCount": 1
+        }
+      ],
+      "initialBooks": [
+        {
+          "id": "book-b",
+          "title": "Beta",
+          "author": "Author B",
+          "sourceName": "Source B",
+          "groupID": "default",
+          "isPinned": true,
+          "latestChapterTitle": "Chapter 1",
+          "updatedAt": "2026-07-03T00:00:00Z",
+          "lastReadAt": "2026-07-02T00:00:00Z"
+        },
+        {
+          "id": "book-c",
+          "title": "Gamma",
+          "author": "Author C",
+          "sourceName": null,
+          "groupID": "archive",
+          "isPinned": false,
+          "latestChapterTitle": "Chapter 3",
+          "updatedAt": "2026-07-01T00:00:00Z",
+          "lastReadAt": null
+        },
+        {
+          "id": "book-a",
+          "title": "Alpha",
+          "author": "Author A",
+          "sourceName": "Source A",
+          "groupID": "default",
+          "isPinned": false,
+          "latestChapterTitle": "Chapter 2",
+          "updatedAt": "2026-07-02T00:00:00Z",
+          "lastReadAt": "2026-07-01T00:00:00Z"
+        }
+      ],
+      "filteredSearchIDs": ["book-a"],
+      "filteredGroupIDs": ["book-c"],
+      "titleSortIDs": ["book-b", "book-a", "book-c"],
+      "editedGroup": {
+        "id": "archive",
+        "name": "Finished",
+        "sortOrder": 3,
+        "bookCount": 1
+      },
+      "editedBook": {
+        "id": "book-a",
+        "title": "Alpha Edited",
+        "author": "Author A",
+        "sourceID": "source-a",
+        "sourceName": "Source A",
+        "bookURL": "https://bookshelf.example.invalid/a",
+        "groupID": "default",
+        "isPinned": true,
+        "customOrder": 2,
+        "latestChapterTitle": "Chapter 9",
+        "updatedAt": "2026-07-02T00:00:00Z",
+        "lastReadAt": "2026-07-01T00:00:00Z"
+      },
+      "pinnedBookIDs": ["book-a", "book-b", "book-c"],
+      "movedBookIDs": ["book-a", "book-b", "book-c"],
+      "groupsAfterDelete": ["default"],
+      "ungroupedCount": 3,
+      "bookIDsAfterDelete": ["book-c", "book-a"],
+      "reorderedVisibleIDs": ["book-c", "book-a"],
+      "sharedBook": {
+        "id": "shared-link:cc4335a51f398b14",
+        "title": "Shared Book",
+        "author": "Shared Author",
+        "sourceID": "bookshelf.example.invalid",
+        "sourceName": "Shared Source",
+        "bookURL": "https://bookshelf.example.invalid/shared/1",
+        "groupID": null,
+        "isPinned": false,
+        "customOrder": 0,
+        "latestChapterTitle": "Shared Chapter",
+        "updatedAt": null,
+        "lastReadAt": null
+      },
+      "plainSharedBook": {
+        "id": "shared-link:9288bcab3ff7377a",
+        "title": "Plain Title",
+        "author": null,
+        "sourceID": "plain-book.example.invalid",
+        "sourceName": "plain-book.example.invalid",
+        "bookURL": "https://plain-book.example.invalid/novel/Plain%20Title",
+        "groupID": null,
+        "isPinned": false,
+        "customOrder": 0,
+        "latestChapterTitle": null,
+        "updatedAt": null,
+        "lastReadAt": null
+      }
+    },
+    "appShell": {
+      "blocked": {
+        "selectedSection": "bookshelf",
+        "hasBook": false,
+        "hasError": true,
+        "shelfBookCount": 0
+      },
+      "accepted": {
+        "selectedSection": "bookshelf",
+        "hasBook": false,
+        "book": null,
+        "shelfBookCount": 0,
+        "requiresComplianceAcceptance": false
+      }
+    }
+  }
+}

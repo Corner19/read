@@ -1,0 +1,474 @@
+{
+  "kind": "reader",
+  "input": {
+    "reader": {
+      "title": "Synthetic Comic Chapter",
+      "pages": [
+        {
+          "index": 0,
+          "url": "https://comic.example.invalid/1.jpg"
+        },
+        {
+          "index": 1,
+          "url": "https://comic.example.invalid/2.jpg"
+        },
+        {
+          "index": 2,
+          "url": "https://comic.example.invalid/3.jpg"
+        }
+      ],
+      "direction": "vertical",
+      "startIndex": 1,
+      "preloadRadius": 1,
+      "cachedURLs": ["https://comic.example.invalid/2.jpg"],
+      "imageSizesByURL": {
+        "https://comic.example.invalid/1.jpg": {
+          "width": 800,
+          "height": 2500
+        },
+        "https://comic.example.invalid/2.jpg": {
+          "width": 800,
+          "height": 900
+        }
+      },
+      "maxSliceHeight": 1000,
+      "zoomAttempt": 9
+    },
+    "repository": {
+      "images": [
+        {
+          "id": "image-1",
+          "sourceID": "comic-source",
+          "url": "https://comic.example.invalid/1.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [1, 2, 3],
+          "cachedAt": "2026-07-03T10:00:00Z"
+        },
+        {
+          "id": "image-2",
+          "sourceID": "comic-source",
+          "url": "https://comic.example.invalid/2.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [4, 5],
+          "cachedAt": "2026-07-03T11:00:00Z"
+        }
+      ],
+      "cachedLookupURL": "https://comic.example.invalid/1.jpg",
+      "pruneMaxBytes": 2
+    },
+    "diskPressure": {
+      "images": [
+        {
+          "id": "pressure-old",
+          "sourceID": "pressure-source",
+          "url": "https://comic.example.invalid/old.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [1, 1, 1, 1, 1, 1],
+          "cachedAt": "2026-07-03T09:00:00Z"
+        },
+        {
+          "id": "pressure-mid",
+          "sourceID": "pressure-source",
+          "url": "https://comic.example.invalid/mid.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [2, 2, 2, 2],
+          "cachedAt": "2026-07-03T10:00:00Z"
+        },
+        {
+          "id": "pressure-new",
+          "sourceID": "pressure-source",
+          "url": "https://comic.example.invalid/new.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [3, 3, 3],
+          "cachedAt": "2026-07-03T11:00:00Z"
+        }
+      ],
+      "policy": {
+        "normalMaxBytes": 12,
+        "warningMaxBytes": 7,
+        "criticalMaxBytes": 3
+      },
+      "levels": ["warning", "normal", "critical"]
+    },
+    "progressiveLoading": {
+      "diskImage": {
+        "id": "disk-image",
+        "sourceID": "progressive-source",
+        "url": "https://comic.example.invalid/disk.jpg",
+        "contentType": "image/jpeg",
+        "bytes": [3, 3, 3],
+        "cachedAt": "2026-07-04T08:00:00Z"
+      },
+      "memoryImage": {
+        "id": "memory-image",
+        "sourceID": "progressive-source",
+        "url": "https://comic.example.invalid/memory.jpg",
+        "contentType": "image/jpeg",
+        "bytes": [1, 1],
+        "cachedAt": "2026-07-04T09:00:00Z"
+      },
+      "fetchedImage": {
+        "id": "fetched-image",
+        "sourceID": "progressive-source",
+        "url": "https://comic.example.invalid/fetched.jpg",
+        "contentType": "image/jpeg",
+        "bytes": [4, 4],
+        "cachedAt": "2026-07-04T10:00:00Z"
+      },
+      "oversizedImage": {
+        "id": "oversized-image",
+        "sourceID": "progressive-source",
+        "url": "https://comic.example.invalid/oversized.jpg",
+        "contentType": "image/jpeg",
+        "bytes": [9, 9, 9, 9, 9, 9],
+        "cachedAt": "2026-07-04T11:00:00Z"
+      },
+      "memoryMaxBytes": 5,
+      "memoryURL": "https://comic.example.invalid/memory.jpg",
+      "diskURL": "https://comic.example.invalid/disk.jpg",
+      "missingURL": "https://comic.example.invalid/missing.jpg"
+    },
+    "slicePlanner": {
+      "title": "Cached Slice Chapter",
+      "pages": [
+        {
+          "index": 0,
+          "url": "https://comic.example.invalid/long.png"
+        },
+        {
+          "index": 1,
+          "url": "https://comic.example.invalid/invalid.png"
+        },
+        {
+          "index": 2,
+          "url": "https://comic.example.invalid/missing.png"
+        }
+      ],
+      "validImageBase64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAAFCAYAAABvsz2cAAAADklEQVR4nGP4DwUMRDAAgNYn2a2f1rMAAAAASUVORK5CYII=",
+      "invalidImageBytes": [0, 1, 2],
+      "maxSliceHeight": 2
+    },
+    "backup": {
+      "image": {
+        "id": "backup-image-1",
+        "sourceID": "backup-comic-source",
+        "url": "https://comic.example.invalid/backup-image.png",
+        "contentType": "image/png",
+        "bytes": [9, 8, 7, 6],
+        "cachedAt": "2026-07-04T14:00:00Z"
+      }
+    },
+    "executor": {
+      "title": "Downloadable Comic",
+      "pages": [
+        {
+          "index": 0,
+          "url": "https://comic.example.invalid/page-1.jpg"
+        },
+        {
+          "index": 1,
+          "url": "https://comic.example.invalid/page-2.jpg"
+        },
+        {
+          "index": 2,
+          "url": "https://comic.example.invalid/page-3.jpg"
+        }
+      ],
+      "currentIndex": 1,
+      "preloadRadius": 1,
+      "cachedURLs": ["https://comic.example.invalid/page-2.jpg"],
+      "existingImage": {
+        "id": "cached-page-2",
+        "sourceID": "comic-download",
+        "url": "https://comic.example.invalid/page-2.jpg",
+        "contentType": "image/jpeg",
+        "bytes": [2],
+        "cachedAt": "2026-07-04T09:00:00Z"
+      },
+      "sourceID": "comic-download",
+      "cachedAt": "2026-07-04T10:00:00Z",
+      "responses": [
+        {
+          "url": "https://comic.example.invalid/page-1.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [1, 1],
+          "failFirstStatus": 503
+        },
+        {
+          "url": "https://comic.example.invalid/page-3.jpg",
+          "contentType": "image/jpeg",
+          "bytes": [3, 3, 3]
+        }
+      ]
+    },
+    "viewModel": {
+      "title": "Comic UI Chapter",
+      "pages": [
+        {
+          "index": 0,
+          "url": "https://comic.example.invalid/ui-1.jpg"
+        },
+        {
+          "index": 1,
+          "url": "https://comic.example.invalid/ui-2.jpg"
+        },
+        {
+          "index": 2,
+          "url": "https://comic.example.invalid/ui-3.jpg"
+        }
+      ],
+      "direction": "vertical",
+      "rtlDirection": "rightToLeft",
+      "startIndex": 1,
+      "preloadRadius": 1,
+      "cachedImage": {
+        "id": "ui-image-2",
+        "sourceID": "comic-ui",
+        "url": "https://comic.example.invalid/ui-2.jpg",
+        "contentType": "image/png",
+        "bytes": [137, 80, 78, 71, 13, 10, 26, 10],
+        "cachedAt": "2026-07-04T13:00:00Z"
+      },
+      "updatedCachedImage": {
+        "id": "ui-image-3",
+        "sourceID": "comic-ui",
+        "url": "https://comic.example.invalid/ui-3.jpg",
+        "contentType": "image/png",
+        "bytes": [137, 80, 78, 71, 13, 10, 26, 10],
+        "cachedAt": "2026-07-04T13:01:00Z"
+      },
+      "maximumZoomScale": 4,
+      "doubleTapZoomScale": 2.5
+    }
+  },
+  "androidExpected": {
+    "backup": {
+      "classificationKind": "syntheticCompatibility",
+      "defaultEnvelopeImageCount": 0,
+      "defaultIncludesImageCache": false,
+      "envelopeImageCount": 1,
+      "fileSetImageCount": 1,
+      "isParsedByCompatibilityCore": true,
+      "migrationReportImageCount": 1,
+      "optInIncludesImageCache": true,
+      "restoredImageByteCount": 4,
+      "restoredReportImageCount": 1
+    },
+    "diskPressure": {
+      "policy": {
+        "criticalMaxBytes": 3,
+        "normalMaxBytes": 12,
+        "warningMaxBytes": 7
+      },
+      "reports": [
+        {
+          "bytesToFree": 6,
+          "level": "warning",
+          "prunedCount": 1,
+          "remainingByteCount": 7,
+          "remainingImageIDs": ["pressure-new", "pressure-mid"],
+          "targetByteCount": 7
+        },
+        {
+          "bytesToFree": 0,
+          "level": "normal",
+          "prunedCount": 0,
+          "remainingByteCount": 7,
+          "remainingImageIDs": ["pressure-new", "pressure-mid"],
+          "targetByteCount": 12
+        },
+        {
+          "bytesToFree": 4,
+          "level": "critical",
+          "prunedCount": 1,
+          "remainingByteCount": 3,
+          "remainingImageIDs": ["pressure-new"],
+          "targetByteCount": 3
+        }
+      ]
+    },
+    "executor": {
+      "cachedByteCountsByURL": {
+        "https://comic.example.invalid/page-1.jpg": 2,
+        "https://comic.example.invalid/page-2.jpg": 1,
+        "https://comic.example.invalid/page-3.jpg": 3
+      },
+      "entryStatuses": ["saved", "skippedCached", "saved"],
+      "prefetchStatuses": ["pending", "cached", "pending"],
+      "requestCounts": {
+        "https://comic.example.invalid/page-1.jpg": 2,
+        "https://comic.example.invalid/page-3.jpg": 1
+      },
+      "savedURLs": [
+        "https://comic.example.invalid/page-1.jpg",
+        "https://comic.example.invalid/page-3.jpg"
+      ],
+      "skippedURLs": ["https://comic.example.invalid/page-2.jpg"]
+    },
+    "progressiveLoading": {
+      "loadByteCounts": [2, 3, 2, 0],
+      "loadSources": ["memory", "disk", "memory", "networkRequired"],
+      "memoryByteCount": 4,
+      "memoryURLsByMostRecentAccess": [
+        "https://comic.example.invalid/fetched.jpg",
+        "https://comic.example.invalid/memory.jpg"
+      ],
+      "oversizedStored": false
+    },
+    "reader": {
+      "URLsToFetch": [
+        "https://comic.example.invalid/1.jpg",
+        "https://comic.example.invalid/3.jpg"
+      ],
+      "afterMoveAndZoom": {
+        "currentIndex": 2,
+        "zoomScale": 5
+      },
+      "cacheStatuses": ["pending", "cached", "pending"],
+      "initialIndex": 1,
+      "pageCount": 3,
+      "preloadWindowURLs": [
+        "https://comic.example.invalid/1.jpg",
+        "https://comic.example.invalid/2.jpg",
+        "https://comic.example.invalid/3.jpg"
+      ],
+      "sliceHeightsByURL": {
+        "https://comic.example.invalid/1.jpg": [1000, 1000, 500],
+        "https://comic.example.invalid/2.jpg": [900]
+      }
+    },
+    "repository": {
+      "byteCountBeforePrune": 5,
+      "lookupByteCount": 3,
+      "prunedCount": 1,
+      "remainingImageIDs": ["image-2"]
+    },
+    "slicePlanner": {
+      "decodedSize": {
+        "height": 5,
+        "width": 2
+      },
+      "issueReasons": ["undecodableImage", "missingCache"],
+      "issueURLs": [
+        "https://comic.example.invalid/invalid.png",
+        "https://comic.example.invalid/missing.png"
+      ],
+      "issuesHaveDetails": [true, false],
+      "sliceHeights": [2, 2, 1]
+    },
+    "viewModel": {
+      "afterCachedURLRefresh": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": [],
+        "zoomScale": 2.5
+      },
+      "afterCenterTap": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 8,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": [
+          "https://comic.example.invalid/ui-1.jpg",
+          "https://comic.example.invalid/ui-3.jpg"
+        ],
+        "zoomScale": 1
+      },
+      "afterDoubleTapReset": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": ["https://comic.example.invalid/ui-1.jpg"],
+        "zoomScale": 1
+      },
+      "afterDoubleTapZoom": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": ["https://comic.example.invalid/ui-1.jpg"],
+        "zoomScale": 2.5
+      },
+      "afterImageUpdate": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 8,
+        "currentIndex": 2,
+        "pageIndicator": "3/3",
+        "prefetchURLs": [],
+        "zoomScale": 1
+      },
+      "afterRightTap": {
+        "controlsVisible": true,
+        "currentCacheStatus": "pending",
+        "currentImageByteCount": 0,
+        "currentIndex": 2,
+        "pageIndicator": "3/3",
+        "prefetchURLs": ["https://comic.example.invalid/ui-3.jpg"],
+        "zoomScale": 1
+      },
+      "afterVerticalSwipe": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": ["https://comic.example.invalid/ui-1.jpg"],
+        "zoomScale": 1
+      },
+      "afterZoomClamp": {
+        "controlsVisible": true,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": ["https://comic.example.invalid/ui-1.jpg"],
+        "zoomScale": 4
+      },
+      "initial": {
+        "controlsVisible": false,
+        "currentCacheStatus": "cached",
+        "currentImageByteCount": 8,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": [
+          "https://comic.example.invalid/ui-1.jpg",
+          "https://comic.example.invalid/ui-3.jpg"
+        ],
+        "zoomScale": 1
+      },
+      "rtlAfterLeftTap": {
+        "controlsVisible": false,
+        "currentCacheStatus": "pending",
+        "currentImageByteCount": 0,
+        "currentIndex": 2,
+        "pageIndicator": "3/3",
+        "prefetchURLs": [
+          "https://comic.example.invalid/ui-2.jpg",
+          "https://comic.example.invalid/ui-3.jpg"
+        ],
+        "zoomScale": 1
+      },
+      "rtlAfterSwipe": {
+        "controlsVisible": false,
+        "currentCacheStatus": "pending",
+        "currentImageByteCount": 0,
+        "currentIndex": 1,
+        "pageIndicator": "2/3",
+        "prefetchURLs": [
+          "https://comic.example.invalid/ui-1.jpg",
+          "https://comic.example.invalid/ui-2.jpg",
+          "https://comic.example.invalid/ui-3.jpg"
+        ],
+        "zoomScale": 1
+      }
+    }
+  }
+}

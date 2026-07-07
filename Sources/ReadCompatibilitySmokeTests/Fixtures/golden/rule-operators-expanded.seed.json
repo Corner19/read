@@ -1,0 +1,52 @@
+{
+  "kind": "source",
+  "input": {
+    "json": {
+      "title": "Synthetic Chapter",
+      "author": "Fixture Author",
+      "pipe||key": "Pipe Key",
+      "concat&&key": "Concat Key",
+      "hash##title": "Hash Value"
+    },
+    "variables": {
+      "suffix": "Tail"
+    },
+    "page": 3
+  },
+  "androidExpected": {
+    "rules": [
+      {
+        "rule": "$.missing||$.title&& Page {{page}}/{{pageIndex}}",
+        "values": ["Synthetic Chapter Page 3/2"]
+      },
+      {
+        "rule": "$.title##Synthetic##Paged##\\s+##-",
+        "values": ["Paged-Chapter"]
+      },
+      {
+        "rule": "literal \\|| fallback",
+        "values": ["literal || fallback"]
+      },
+      {
+        "rule": "left \\&& right",
+        "values": ["left && right"]
+      },
+      {
+        "rule": "js:input.missing || input.author",
+        "values": ["Fixture Author"]
+      },
+      {
+        "rule": "$['pipe||key']||$.missing",
+        "values": ["Pipe Key"]
+      },
+      {
+        "rule": "$['concat&&key']&& +{{suffix}}",
+        "values": ["Concat Key +Tail"]
+      },
+      {
+        "rule": "$['hash##title']##Value##Replacement",
+        "values": ["Hash Replacement"]
+      }
+    ]
+  }
+}

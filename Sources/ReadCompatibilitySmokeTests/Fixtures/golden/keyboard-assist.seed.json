@@ -1,0 +1,95 @@
+{
+  "kind": "reader",
+  "input": {
+    "assists": [
+      {
+        "type": 1,
+        "key": "Space",
+        "value": "previousPage",
+        "serialNo": 1,
+        "enabled": false,
+        "unknownCompatibilityField": "preserve-disabled-keyboard-assist"
+      },
+      {
+        "type": 1,
+        "key": "Space",
+        "value": "nextPage",
+        "serialNo": 2,
+        "unknownCompatibilityField": "preserve-keyboard-assist"
+      },
+      {
+        "type": 1,
+        "key": "ArrowLeft",
+        "value": "previousPage",
+        "serialNo": 3
+      },
+      {
+        "type": 2,
+        "key": "Space",
+        "value": "toggleControls",
+        "serialNo": 1
+      },
+      {
+        "type": 1,
+        "key": "PageDown",
+        "serialNo": 4
+      }
+    ],
+    "queries": [
+      {
+        "type": 1,
+        "key": "Space"
+      },
+      {
+        "type": 1,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": 2,
+        "key": "Space"
+      },
+      {
+        "type": 1,
+        "key": "PageDown"
+      },
+      {
+        "type": 1,
+        "key": "Unknown"
+      }
+    ]
+  },
+  "androidExpected": {
+    "resolutions": [
+      {
+        "type": 1,
+        "key": "Space",
+        "action": "nextPage",
+        "serialNumber": 2
+      },
+      {
+        "type": 1,
+        "key": "ArrowLeft",
+        "action": "previousPage",
+        "serialNumber": 3
+      },
+      {
+        "type": 2,
+        "key": "Space",
+        "action": "toggleControls",
+        "serialNumber": 1
+      },
+      {
+        "type": 1,
+        "key": "PageDown",
+        "action": "nextPage",
+        "serialNumber": 4
+      },
+      {
+        "type": 1,
+        "key": "Unknown",
+        "action": "none",
+        "serialNumber": null
+      }
+    ]
+  }
+}

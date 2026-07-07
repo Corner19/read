@@ -1,0 +1,22 @@
+{
+  "name": "Android Alias TTS",
+  "requestUrl": "https://tts.example.invalid/alias?voice={voiceName}&q={encodedText}",
+  "requestMethod": "post",
+  "headers": [
+    {
+      "name": "X-Array-Voice",
+      "value": "{voiceName}"
+    },
+    "X-Array-Rate: {speechRate}"
+  ],
+  "header": "X-Voice: {voiceName}\nX-Speed: {speechRate}",
+  "requestBody": "{\"text\":\"{{speakText}}\",\"rate\":\"{{speechRate}}\",\"pitch\":\"{{speechPitch}}\",\"volume\":\"{{speechVolume}}\"}",
+  "content_type": "application/json",
+  "encoding": "utf-8",
+  "voiceName": "aliasVoice",
+  "speechRate": 1.25,
+  "speechPitch": 0.9,
+  "speechVolume": 0.8,
+  "enable": true,
+  "unknownCompatibilityField": "preserve-me"
+}

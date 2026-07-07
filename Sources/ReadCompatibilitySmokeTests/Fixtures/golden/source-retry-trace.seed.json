@@ -1,0 +1,251 @@
+{
+  "input": {
+    "keyword": "synthetic",
+    "source": {
+      "bookSourceName": "Trace Retry Source",
+      "bookSourceUrl": "https://trace-retry.example.invalid/source",
+      "bookSourceGroup": "diagnostics",
+      "enabled": true,
+      "searchUrl": "https://trace-retry.example.invalid/search?q={keyword}",
+      "searchHeader": {
+        "X-Visible": "trace-ok"
+      },
+      "ruleSearch": {
+        "bookList": "$.items[*]",
+        "name": "$.title",
+        "author": "$.author",
+        "kind": "$.kind"
+      }
+    },
+    "responses": [
+      {
+        "statusCode": 503,
+        "headers": {
+          "X-Retry": "first"
+        },
+        "body": {}
+      },
+      {
+        "statusCode": 200,
+        "headers": {
+          "X-Retry": "second"
+        },
+        "body": {
+          "items": [
+            {
+              "title": "Retry Trace Book",
+              "author": "Trace Author",
+              "kind": "Novel"
+            }
+          ]
+        }
+      }
+    ],
+    "retryPolicy": {
+      "maxAttempts": 2,
+      "retryStatusCodes": [
+        503
+      ],
+      "retryTransportErrors": true
+    }
+  },
+  "androidExpected": {
+    "results": [
+      {
+        "name": "Retry Trace Book",
+        "author": "Trace Author",
+        "kind": "Novel",
+        "bookURL": null
+      }
+    ],
+    "capturedRequestCount": 2,
+    "capturedRequestURLs": [
+      "https://trace-retry.example.invalid/search?q=synthetic",
+      "https://trace-retry.example.invalid/search?q=synthetic"
+    ],
+    "traceRows": [
+      {
+        "id": "0-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "⇒开始搜索关键字:synthetic",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "1-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "︾开始解析搜索页",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "2-request",
+        "phase": "request",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "GET https://trace-retry.example.invalid/search?q=synthetic",
+        "detail": "request",
+        "headers": {
+          "X-Trace-Token": "<redacted>",
+          "X-Visible": "trace-ok"
+        },
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "3-response",
+        "phase": "response",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "HTTP 503",
+        "detail": "response · 2 bytes",
+        "headers": {
+          "X-Trace-Token": "<redacted>",
+          "X-Retry": "first"
+        },
+        "bodyByteCount": 2,
+        "isError": false
+      },
+      {
+        "id": "4-error",
+        "phase": "error",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "Error",
+        "detail": "retryHTTPStatus",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": true
+      },
+      {
+        "id": "5-request",
+        "phase": "request",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "GET https://trace-retry.example.invalid/search?q=synthetic",
+        "detail": "request",
+        "headers": {
+          "X-Trace-Token": "<redacted>",
+          "X-Visible": "trace-ok"
+        },
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "6-response",
+        "phase": "response",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "HTTP 200",
+        "detail": "response · 79 bytes",
+        "headers": {
+          "X-Trace-Token": "<redacted>",
+          "X-Retry": "second"
+        },
+        "bodyByteCount": 79,
+        "isError": false
+      },
+      {
+        "id": "7-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "≡获取成功:https://trace-retry.example.invalid/search?q=synthetic",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "8-parse",
+        "phase": "parse",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "Parse",
+        "detail": "json",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "9-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "┌获取书籍列表",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "10-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "└列表大小:1",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "11-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "┌获取书名",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "12-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "└Retry Trace Book",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "13-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "┌获取作者",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "14-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "└Trace Author",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "15-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "◇书籍总数:1",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      },
+      {
+        "id": "16-debug",
+        "phase": "debug",
+        "sourceID": "https://trace-retry.example.invalid/source",
+        "title": "︽搜索页解析完成",
+        "detail": "",
+        "headers": {},
+        "bodyByteCount": null,
+        "isError": false
+      }
+    ]
+  }
+}

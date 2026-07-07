@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "SyntheticCoverageOnly",
+  "checkedAt": "2026-07-04",
+  "description": "Machine-checked inventory for Android backup file names currently recognized by the compatibility core. This is not a locked real-user backup inventory.",
+  "sourceEvidence": {
+    "androidBaselineEvidence": "docs/compatibility/android-baseline-evidence.json",
+    "supplementalSchemaReference": "Public source mirror Backup.kt inventory recorded in docs/compatibility/android-baseline.md",
+    "artifactRequiredForCompleteAudit": true,
+    "currentEvidenceLimit": "No locked Android APK/source baseline or sanitized real Android backup artifact is available, so this file records implemented file-name coverage and parser classification only."
+  },
+  "coreCompatibilityFiles": [
+    "bookSource.json",
+    "httpTTS.json",
+    "replaceRule.json"
+  ],
+  "observedAndroidFiles": [
+    {
+      "fileName": "bookshelf.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into bookshelf books."
+    },
+    {
+      "fileName": "bookmark.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving reader bookmarks."
+    },
+    {
+      "fileName": "bookGroup.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into bookshelf groups."
+    },
+    {
+      "fileName": "bookSource.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Core book source compatibility file."
+    },
+    {
+      "fileName": "rssSources.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed as subscription sources while preserving original file bytes."
+    },
+    {
+      "fileName": "rssStar.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving RSS starred articles."
+    },
+    {
+      "fileName": "replaceRule.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Core purify replace-rule compatibility file."
+    },
+    {
+      "fileName": "readRecord.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving reader progress records."
+    },
+    {
+      "fileName": "searchHistory.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving search histories."
+    },
+    {
+      "fileName": "sourceSub.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving source subscription records."
+    },
+    {
+      "fileName": "txtTocRule.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving TXT TOC rules."
+    },
+    {
+      "fileName": "httpTTS.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Core online TTS compatibility file."
+    },
+    {
+      "fileName": "keyboardAssists.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving keyboard assist records."
+    },
+    {
+      "fileName": "dictRule.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving dictionary lookup rules."
+    },
+    {
+      "fileName": "servers.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving server configuration records."
+    },
+    {
+      "fileName": "directLinkUploadRule.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving direct-link upload rule records."
+    },
+    {
+      "fileName": "readConfig.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed as reader layout appearance config."
+    },
+    {
+      "fileName": "shareReadConfig.json",
+      "parseStatus": "parsed",
+      "coverage": "repositoryRoundTrip",
+      "notes": "Parsed as shared reader layout appearance config."
+    },
+    {
+      "fileName": "themeConfig.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed as reader theme appearance config."
+    },
+    {
+      "fileName": "coverRule.json",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed into raw-preserving cover search rule records."
+    },
+    {
+      "fileName": "config.xml",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed as raw-preserving Android SharedPreferences XML."
+    },
+    {
+      "fileName": "videoConfig.xml",
+      "parseStatus": "parsed",
+      "coverage": "syntheticZipFixture",
+      "notes": "Parsed as raw-preserving Android video SharedPreferences XML."
+    }
+  ],
+  "syntheticCompatibilityFiles": [
+    "readerAppearance.json",
+    "localBook.json",
+    "subscriptionSource.json",
+    "webDAV.json",
+    "settings.json",
+    "imageCache.json"
+  ],
+  "completionRequirements": [
+    "Lock an Android APK or authoritative source baseline.",
+    "Collect a sanitized real Android backup zip generated by that baseline.",
+    "Compare real backup file names with observedAndroidFiles and document additions/removals.",
+    "Add parser coverage or explicit preservation notes for every newly observed Android backup file.",
+    "Add Android golden outputs before changing backup rows to Behavior Compatible = Yes."
+  ]
+}

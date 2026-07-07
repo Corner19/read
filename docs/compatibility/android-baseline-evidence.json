@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-07-04",
+  "officialRepository": {
+    "url": "https://github.com/gedoor/legado",
+    "head": "9bb0569269ed557753fc3866250970de6d454fcf",
+    "sourceTreeUsableAsBehaviorBaseline": false
+  },
+  "officialArtifact": {
+    "artifactLocked": true,
+    "status": "Locked",
+    "artifactType": "apk",
+    "sha256": "87c27df3602c94f8c527253ba647919602da62e7bfaaa10b2ce65897e38c3d6e",
+    "lockedAt": "2026-07-04",
+    "lockedBy": "manual-artifact-lock-script",
+    "releaseEvidence": "Locked reviewed historical maintainer-owned gedoor/release APK 3.22.022719 from https://github.com/gedoor/release branch release because current gedoor/legado GitHub Releases expose no APK; SHA-256 and APK container validated locally on 2026-07-04.",
+    "apkUrl": "https://cdn.jsdelivr.net/gh/gedoor/release@release/legado_app_3.22.022719.apk",
+    "localArtifactName": "legado_app_3.22.022719.apk"
+  },
+  "policy": {
+    "allowBehaviorCompatible": false,
+    "allowEquivalentStatus": false
+  },
+  "latestDiscovery": {
+    "repository": {
+      "url": "https://github.com/gedoor/legado",
+      "head": "9bb0569269ed557753fc3866250970de6d454fcf",
+      "sourceTreeUsableAsBehaviorBaseline": false,
+      "rootEntries": [
+        "README.md",
+        "公告链接.png"
+      ],
+      "androidSourceBuildSignals": []
+    },
+    "githubLatestRelease": {
+      "url": "https://api.github.com/repos/gedoor/legado/releases/latest",
+      "statusCode": 404,
+      "available": false,
+      "apkAssets": []
+    },
+    "githubReleases": {
+      "url": "https://api.github.com/repos/gedoor/legado/releases?per_page=20",
+      "statusCode": 200,
+      "available": true,
+      "releaseCount": 0,
+      "apkAssets": []
+    },
+    "downloadPage": {
+      "url": "https://gedoor.github.io/download",
+      "available": true,
+      "androidVersion": "3.0"
+    },
+    "lockableOfficialApkCandidates": [],
+    "historicalMaintainerApkCandidates": [
+      {
+        "name": "legado_app_3.22.022719.apk",
+        "version": "3.22.022719",
+        "href": "https://cdn.jsdelivr.net/gh/gedoor/release@release/legado_app_3.22.022719.apk",
+        "sha256": "916200c40378598441e2fa3a72c1c91baf120455a8f633c48477d860136692b4",
+        "size": 16419982,
+        "note": "Maintainer-owned historical release repository candidate. It is not the current download-page GitHub Releases asset; download locally, validate the APK container, and review before lock."
+      },
+      {
+        "name": "legado_google_3.22.022719.apk",
+        "version": "3.22.022719",
+        "href": "https://cdn.jsdelivr.net/gh/gedoor/release@release/legado_google_3.22.022719.apk",
+        "sha256": "03e34d07b7316b228fcb047f8ecd77ae52cedb5ccf10bd2ab8bbbe4fcc73c3f4",
+        "size": 16419853,
+        "note": "Maintainer-owned historical release repository candidate. It is not the current download-page GitHub Releases asset; download locally, validate the APK container, and review before lock."
+      }
+    ],
+    "manualArtifactCandidates": [
+      {
+        "channel": "github-releases-page",
+        "text": "Github - Releases",
+        "href": "https://github.com/gedoor/legado/releases/latest",
+        "note": "Official download page link; API discovery currently found no APK assets to hash automatically.",
+        "requiresManualDownload": true,
+        "requiresChecksumCapture": true,
+        "autoLockable": false
+      },
+      {
+        "channel": "coolapk",
+        "text": "Coolapk - 酷安",
+        "href": "https://www.coolapk.com/apk/io.legado.app.release",
+        "note": "Official download page link; requires manual APK capture and local SHA-256 verification.",
+        "requiresManualDownload": true,
+        "requiresChecksumCapture": true,
+        "autoLockable": false
+      },
+      {
+        "channel": "lanzou-beta",
+        "text": "Beta - 蓝奏云",
+        "href": "https://kunfei.lanzoui.com/b0f810h4b",
+        "note": "Official download page beta mirror link; requires manual APK capture and local SHA-256 verification.",
+        "requiresManualDownload": true,
+        "requiresChecksumCapture": true,
+        "autoLockable": false
+      }
+    ],
+    "unavailableManualArtifactLeads": [
+      {
+        "channel": "google-play",
+        "text": "Google play - $1.99",
+        "href": "https://play.google.com/store/apps/details?id=io.legado.play.release",
+        "available": false,
+        "unavailableReason": "Official download page marks this link as unavailable with strikethrough text."
+      }
+    ],
+    "notes": [
+      "No lockable current gedoor/legado GitHub Releases APK artifact or buildable official source baseline was found by automated discovery.",
+      "The reviewed historical maintainer-owned gedoor/release APK candidate is locked as the current artifact baseline; behavior parity still requires Android golden outputs."
+    ]
+  }
+}
